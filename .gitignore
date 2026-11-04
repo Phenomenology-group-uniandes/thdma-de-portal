@@ -1,0 +1,30 @@
+# User material not tracked by this implementation
+*.zip
+*.tar.gz
+THDMa-II/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated output
+results/
+points/out/
+presentation/*.aux
+presentation/*.log
+presentation/*.nav
+presentation/*.out
+presentation/*.snm
+presentation/*.toc
+presentation/*.vrb
+presentation/*.fls
+presentation/*.fdb_latexmk
+presentation/*.synctex.gz
+legacy/THDM-TII_x/
+
+# Claude Code
+.claude/
