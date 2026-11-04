@@ -1,0 +1,389 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{metropolis}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,booktabs,listings,xcolor,slashed}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, text width=35mm, inner sep=2pt, fill=#1!12, draw=#1!70!black},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lab/.style={font=\tiny\itshape, text=gray!70!black}}
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,
+        keywordstyle=\color{blue!60!black},commentstyle=\color{gray}}
+\newcommand{\Lag}{\mathcal{L}}
+% factor 4 w.r.t. the paper draft v2 in Gamma(a -> phi phi): marked until confirmed
+\newcommand{\tocheck}[1]{{\color{red}#1}}
+
+\title{2HDM$+a$ with a dark-energy portal}
+\subtitle{From the potential to SPheno: rescalings, mixing and ``option A''}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Roadmap}
+\begin{enumerate}
+  \item The type-II 2HDM and the pseudoscalar singlet $a^0$ (before EWSB).
+  \item Electroweak symmetry breaking: mass states $h,H,H^\pm$ and $(G^0,A,a)$.
+  \item Physical basis $\leftrightarrow$ Lagrangian basis; theoretical constraints.
+  \item The dark-energy sector: $P(\phi,X)$, $c_s^2$ and the derivative operators.
+  \item Rescalings: $Z_a$ and the normalization of the fluctuations ($\Sigma,\kappa$).
+  \item $\Gamma(a\to\phi\phi)$ and the mixing $a^0\to(A,a)$.
+  \item The proposal: option A (SARAH/SPheno + post-processing with $\xi$).
+  \item Benchmarks and SPC output.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{The model at a glance: $a^0$ as the portal}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[box=blue, text width=30mm, minimum height=28mm, align=left] (sm) at (0.1,0) {%
+    \textbf{Visible sector}\\ \textbf{(SM + 2HDM)}\\[1mm]
+    $h,H,H^\pm,A^0$ from $H_{1,2}$\\
+    $q,\ell$: type-II Yukawas\\
+    $W,Z,\gamma,g$\\[1mm]
+    \checkmark\ SARAH/SPheno};
+  \node[box=orange, text width=22mm, minimum height=20mm] (a0) at (5.0,0) {%
+    \textbf{Mediator $a^0$}\\ CP-odd\\ gauge singlet\\[1mm] \checkmark\ SARAH/SPheno};
+  \node[box=violet, text width=33mm, minimum height=13mm, align=left] (dm) at (10.6,1.45) {%
+    \textbf{Dark matter $\chi$} (Dirac)\\ \checkmark\ stable ($\mathbb{Z}_2$)\\ \checkmark\ SARAH/SPheno};
+  \node[box=teal, text width=37mm, minimum height=20mm, align=left] (de) at (10.6,-1.45) {%
+    \textbf{Dark energy $\phi$}\\
+    \checkmark\ shift symmetry $\phi\to\phi+c$\\
+    \checkmark\ $\mathbb{Z}_2$: $\phi\to-\phi$ (stable)\\
+    \checkmark\ $P(\phi,X)$: $c_s^2,\ \kappa$\\
+    \checkmark\ analytic (post-processing)};
+
+  \draw[very thick, <->] (sm.east) -- (a0.west);
+  \node[above, align=center] at (2.75,0.1) {$b_P\,a^0H_1^\dagger H_2$\\ (mixing $\theta$)};
+  \node[below, align=center] at (2.75,-0.1) {$\lambda_{P1,2}(a^0)^2|H_{1,2}|^2$};
+
+  \draw[very thick, <->] (a0.east) -- (dm.west);
+  \node[anchor=south, align=center] at (7.2,1.05) {$y_\chi\,a^0\bar\chi\gamma_5\chi$};
+
+  \draw[very thick, <->, dashed] (a0.east) -- (de.west);
+  \node[anchor=north, align=center] at (7.3,-1.05) {$\tfrac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$\\[1mm] $\tfrac{C_8}{\Lambda_8^4}\,(\partial\phi)^2(\partial a^0)^2$};
+\end{tikzpicture}
+
+\vspace{3mm}
+\footnotesize No direct SM--$\phi$ or SM--$\chi$ coupling: every dark-sector effect at colliders passes through $a^0$.
+\end{frame}
+
+\section{1. The potential before EWSB}
+
+\begin{frame}{2HDM with softly broken $\mathbb{Z}_2$ symmetry}
+Two doublets $H_{1,2}$ with $Y=1/2$:
+\begin{align*}
+V_{\rm 2HDM} &= m_{11}^2|H_1|^2+m_{22}^2|H_2|^2-m_{12}^2\,(H_1^\dagger H_2+\text{h.c.})\\
+&\quad+\tfrac{\lambda_1}{2}|H_1|^4+\tfrac{\lambda_2}{2}|H_2|^4+\lambda_3|H_1|^2|H_2|^2
++\lambda_4|H_1^\dagger H_2|^2+\tfrac{\lambda_5}{2}\big[(H_1^\dagger H_2)^2+\text{h.c.}\big]
+\end{align*}
+\begin{itemize}
+  \item Type II: $H_1$ couples to $d$ and $\ell$, $H_2$ to $u$ (no tree-level FCNC).
+  \item Conventions of arXiv:2212.14788. In SARAH: $M_{12}\equiv -m_{12}^2$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The pseudoscalar singlet and dark matter}
+\begin{align*}
+V_{a} &= \tfrac12 m_{P}^2 (a^0)^2+\tfrac{\lambda_a}{4}(a^0)^4
++(a^0)^2\big(\lambda_{P1}|H_1|^2+\lambda_{P2}|H_2|^2\big)
++\big(i\,b_P\,a^0 H_1^\dagger H_2+\text{h.c.}\big)\\[2mm]
+\Lag_\chi &= \bar\chi(i\slashed{\partial}-m_\chi)\chi + i\,y_\chi\,a^0\,\bar\chi\gamma_5\chi
+\end{align*}
+\begin{itemize}
+  \item $a^0$ is a gauge singlet: $a^0$, $(a^0)^2$, $a^0\,\bar\chi\gamma_5\chi$ are invariant \alert{before} EWSB.
+  \item $b_P$ (called $\kappa$ in 2212.14788) is the only term mixing $a^0$ with the doublets.
+  \item We rename $\kappa\to b_P$ to avoid confusion with the dark-energy $\kappa\equiv P_X$.
+\end{itemize}
+\end{frame}
+
+\section{2. Electroweak symmetry breaking}
+
+\begin{frame}{VEVs and fields}
+\[
+H_i^0=\frac{1}{\sqrt2}\big(v_i+\phi_i+i\sigma_i\big),\qquad
+v^2=v_1^2+v_2^2,\quad \tan\beta=\frac{v_2}{v_1},\qquad \langle a^0\rangle=0 .
+\]
+\begin{itemize}
+  \item CP-even: $(\phi_1,\phi_2)\xrightarrow{\alpha}(H,h)$ — $a^0$ plays no role.
+  \item Charged: $(H_1^\pm,H_2^\pm)\xrightarrow{\beta}(G^\pm,H^\pm)$.
+  \item CP-odd: $(\sigma_1,\sigma_2,a^0)\xrightarrow{Z^A}(G^0,A,a)$.
+\end{itemize}
+\pause
+Before EWSB $A$, $a$ and $G^0$ \alert{do not exist}: only $\sigma_{1,2}$ (inside the doublets) and $a^0$.
+The mass states are combinations \emph{after} EWSB:
+\[
+a^0=\sum_k Z^A_{k,a^0}\,P_k,\qquad P_k\in\{G^0,A,a\}.
+\]
+\end{frame}
+
+\begin{frame}{The CP-odd sector}
+Intermediate basis: $G^0=c_\beta\sigma_1+s_\beta\sigma_2$, \quad $A^0=-s_\beta\sigma_1+c_\beta\sigma_2$.
+\[
+\mathcal{M}^2_{(A^0,a^0)}=\begin{pmatrix} M^2-\lambda_5 v^2 & -b_P v\\ -b_P v & m_P^2+\lambda_{P1}v_1^2+\lambda_{P2}v_2^2\end{pmatrix},
+\qquad M^2\equiv\frac{m_{12}^2}{s_\beta c_\beta}
+\]
+\begin{itemize}
+  \item $G^0$ decouples and stays massless: $a^0$ is a singlet and does not enter the Goldstone.
+  \item Rotation by angle $\theta$:\quad $A^0=c_\theta A+s_\theta a$,\quad $a^0=-s_\theta A+c_\theta a$.
+  \item $\tan2\theta=\dfrac{2\,b_P v}{M_{A^0}^2-M_{P}^2}$ (up to a convention sign).
+\end{itemize}
+\end{frame}
+
+\section{3. Physical basis and theoretical constraints}
+
+\begin{frame}{From physical masses to Lagrangian parameters}
+Free: $\tan\beta,\ c_{\beta-\alpha},\ M_h,M_H,M_{H^\pm},M_A,M_a,\ \sin\theta,\ \lambda_5,\lambda_{P1},\lambda_{P2},\lambda_a$
+(the extra 2HDM knob is $\lambda_5\!\leftrightarrow\! M^2\!\leftrightarrow\! m_{12}^2$; $\lambda_{1\text{--}4}$ are \emph{derived}).
+\begin{align*}
+M_{A^0}^2&=c_\theta^2M_A^2+s_\theta^2M_a^2,\qquad M^2=M_{A^0}^2+\lambda_5v^2\\
+\lambda_1v^2&=-M^2t_\beta^2+\tfrac{s_\alpha^2}{c_\beta^2}M_h^2+\tfrac{c_\alpha^2}{c_\beta^2}M_H^2,\quad
+\lambda_2v^2=-\tfrac{M^2}{t_\beta^2}+\tfrac{c_\alpha^2}{s_\beta^2}M_h^2+\tfrac{s_\alpha^2}{s_\beta^2}M_H^2\\
+\lambda_3v^2&=-M^2+2M_{H^\pm}^2+\tfrac{\sin2\alpha}{\sin2\beta}(M_H^2-M_h^2),\quad \lambda_4v^2=M^2+M_{A^0}^2-2M_{H^\pm}^2\\
+b_P v&=-(M_A^2-M_a^2)s_\theta c_\theta,\quad
+m_P^2=s_\theta^2M_A^2+c_\theta^2M_a^2-\lambda_{P1}v^2c_\beta^2-\lambda_{P2}v^2s_\beta^2
+\end{align*}
+Masses in, $\lambda$'s solved analytically: positive masses are assumed from the start.
+Implemented in \texttt{src/thdma/physbasis.py}; $m_{11}^2,m_{22}^2$ follow from the tadpoles.
+\end{frame}
+
+\begin{frame}{Are the constraints of 2212.14788 ``before EWSB''?}
+\begin{itemize}
+  \item Perturbative unitarity (eq.~17) and boundedness from below (eq.~18) constrain
+        the \alert{quartic couplings} $\lambda_i,\lambda_{P1,2},\lambda_a$.
+  \item These are the same parameters before and after EWSB: breaking changes the field basis, not the $\lambda$'s.
+  \item Unitarity: limit $s\gg v^2$ (EWSB irrelevant). Boundedness: large-field directions (VEVs irrelevant).
+  \item Hence they \alert{apply to our model}. The only question is \emph{which} $\lambda$'s to use
+        in the presence of a dark-energy background $\Rightarrow$ the effective ones (section 5).
+\end{itemize}
+Implemented in \texttt{src/thdma/constraints.py}; SPheno also computes tree-level unitarity.
+\end{frame}
+
+\section{4. The dark-energy sector}
+
+\begin{frame}{k-essence as an EFT}
+\[
+\Lag_\phi=P(\phi,X),\qquad X\equiv-\tfrac12\partial_\mu\phi\,\partial^\mu\phi,\qquad
+c_s^2=\frac{P_X}{P_X+2XP_{XX}}
+\]
+\begin{itemize}
+  \item Canonical quintessence: $P=X-V$ $\Rightarrow$ $c_s^2=1$.
+  \item General k-essence: $c_s^2\ll1$ possible $\Rightarrow$ dark energy clusters.
+  \item Approximate shift symmetry $\phi\to\phi+c$ $\Rightarrow$ derivative couplings only.
+  \item $\mathbb{Z}_2$: $\phi\to-\phi$ $\Rightarrow$ $\phi$ is stable and shows up as $E_T^{\rm miss}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The two operators, written with the singlet}
+\[
+\Lag_5=\frac{C_5}{\Lambda_5}\,a^0\,(\partial\phi)^2,\qquad
+\Lag_8=\frac{C_8}{\Lambda_8^4}\,(\partial\phi)^2(\partial a^0)^2
+\]
+\begin{itemize}
+  \item With $a^0$ (singlet) both are gauge invariant \alert{before} EWSB.
+  \item Writing them with the physical $a$ is not $SU(2)$ invariant: $a$ contains $\sigma_{1,2}$.
+  \item $\Lag_5$: opens $P_k\to\phi\phi$ for \emph{every} state with an $a^0$ component.
+  \item $\Lag_8$: with a background $\langle(\partial\phi)^2\rangle=-2X$ it rescales the $a^0$ kinetic term.
+  \item $\Lag_5$ violates CP ($a^0$ odd, $(\partial\phi)^2$ even): phenomenological Wilson coefficient.
+\end{itemize}
+\end{frame}
+
+\section{5. Rescalings}
+
+\begin{frame}{Step 1: the background $X$ and $Z_a$}
+\[
+\tfrac12(\partial a^0)^2+\frac{C_8}{\Lambda_8^4}(-2X)(\partial a^0)^2
+=\tfrac12 Z_a(\partial a^0)^2,\qquad Z_a=1-\frac{4XC_8}{\Lambda_8^4}>0
+\]
+Canonical normalization $a^0=\hat a^0/\sqrt{Z_a}$:
+\begin{center}\small\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{lcl}
+\toprule
+$m_P^2$ & $\to$ & $m_P^2/Z_a$\\
+$b_P$ & $\to$ & $b_P/\sqrt{Z_a}$\\
+$\lambda_{P1,2}$ & $\to$ & $\lambda_{P1,2}/Z_a$\\
+$\lambda_a$ & $\to$ & $\lambda_a/Z_a^2$\\
+$y_\chi$ & $\to$ & $y_\chi/\sqrt{Z_a}$\\
+$C_5$ & $\to$ & $C_5/\sqrt{Z_a}$\\
+\midrule
+$Y_u,\,Y_d,\,Y_e$ (SM) & $\to$ & unchanged: $a^0$ has no SM Yukawa\\
+$\lambda_{1\dots5},\ m_{ij}^2,\ g_i$ & $\to$ & unchanged: doublet/gauge sector\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+\begin{frame}{And the couplings of $a$ to SM fermions? Only via mixing}
+\begin{itemize}
+  \item Gauge invariance: SM fermions couple only to the doublets, $\bar Q\tilde H_2u_R$, $\bar QH_1d_R$, $\bar LH_1e_R$.
+        The singlet $a^0$ has no Yukawa $\Rightarrow$ $Y_{u,d,e}$ are \alert{not} rescaled by $Z_a$.
+  \item The physical $a$ couples to $f\bar f$ only through its doublet component:
+  \[
+  \Lag\supset -i\,\frac{m_t}{v}\cot\beta\;\big(c_\theta A+s_\theta a\big)\,\bar t\gamma_5t
+  \;\Rightarrow\; g_t^{(a)}=s_\theta\,\cot\beta\,\frac{m_t}{v}\quad(\text{type II})
+  \]
+  \item $Z_a$ enters only \emph{indirectly}: it rescales $b_P\to b_P/\sqrt{Z_a}$ and $m_P^2\to m_P^2/Z_a$,
+        which shifts $\theta$ and $M_a$ through $\tan2\theta=2\hat b_Pv/(M_{A^0}^2-\hat M_P^2)$.
+  \item Small mixing, $M_A\gg M_a$: $\ s_{\hat\theta}\simeq\dfrac{b_Pv/\sqrt{Z_a}}{M_{A^0}^2-M_P^2/Z_a}\simeq\dfrac{s_\theta}{\sqrt{Z_a}}$
+        $\Rightarrow$ the paper's $g_{t,\rm phys}=g_t/\sqrt{Z_a}$ is recovered \alert{through the mixing};
+        beyond this limit $\theta$ and $M_a$ shift together (exact: diagonalization, done by SPheno).
+  \item In practice: scanning $\sin\theta$ and $M_a$ (hatted) already includes all $Z_a$ effects on $a\bar tt$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Consequence: $Z_a$ is a reparametrization}
+\begin{itemize}
+  \item The 2HDM$+a$ with $Z_a\neq1$ is \alert{the same} 2HDM$+a$ with hatted parameters.
+  \item SARAH/SPheno need not know anything about $Z_a$: we scan the effective parameters.
+  \item Constraints (17)--(18) apply to the $\hat\lambda$'s: $\hat\lambda_a=\lambda_a/Z_a^2$ can violate unitarity
+        even if $\lambda_a$ does not $\Rightarrow$ a real bound on $Z_a$ \emph{if} the bare parameters are fixed.
+  \item For the paper: $Z_a$ is not measurable separately from $(m_a,g_t,g_\chi)$.
+        What is \emph{not} absorbed is the $(c_s^2,\kappa)$ dependence of the $\phi\phi$ channel.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Step 2: normalization of the $\phi$ fluctuations}
+$\phi=\bar\phi(t)+\delta\phi$, \quad $\Sigma\equiv P_X+2\bar XP_{XX}$, \quad $\kappa\equiv P_X$:
+\[
+\Lag^{(2)}=\tfrac12\Sigma(\partial_0\delta\phi)^2-\tfrac12\kappa(\nabla\delta\phi)^2
+\;\Rightarrow\; \omega=c_s|\mathbf k|,\quad c_s^2=\kappa/\Sigma
+\]
+Canonical field $\phi_c=\sqrt\Sigma\,\delta\phi$:
+\[
+\Lag_5\to g\,\hat a^0(\partial\phi_c)^2,\qquad g=\frac{C_5}{\Lambda_5}\frac{c_s^2}{\kappa}\frac{1}{\sqrt{Z_a}}
+\]
+Phase space with $\omega=c_s|\mathbf k|$: $\int d\Phi_2=1/(8\pi c_s^3)$.
+\end{frame}
+
+\section{6. The invisible width and mixing}
+
+\begin{frame}{$\Gamma(a\to\phi\phi)$: all of dark energy in one number}
+\[
+\Gamma(P_k\to\phi\phi)=\frac{\xi}{\tocheck{128}\pi}\,|Z^A_{k,a^0}|^2\,m_k^3,
+\qquad
+\boxed{\ \xi\equiv\frac{C_5^2}{Z_a\Lambda_5^2}\,\frac{(1+c_s^2)^2}{\kappa^2c_s^3}\ }
+\]
+\begin{itemize}
+  \item $c_s=\kappa=Z_a=1$: canonical result $C_5^2m^3/(\tocheck{32}\pi\Lambda_5^2)$ (as $h\to G^0G^0$ in the SM). \tocheck{\footnotesize[red: $4\times$ paper draft, to confirm]}
+  \item $m^3$: fixed by the derivative structure (symmetry), not by a specific $P(X)$.
+  \item The collider measures/bounds $\xi$; each DE model is a curve $\xi(c_s^2,\kappa)$.
+  \item Mixing: $a$ carries $c_\theta^2$ and $A$ carries $s_\theta^2$; $G^0$ does not couple.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Check: the momentum-dependent vertex \tocheck{\small(to confirm)}}
+$\Lag=g\,a\,\partial_\mu\phi\,\partial^\mu\phi$ (canonical case, $g=C_5/\Lambda_5$), \ $a(p)\to\phi(p_1)\phi(p_2)$:
+\begin{itemize}
+  \item each $\partial_\mu\phi$ on an outgoing $\phi$ gives $ip_\mu$; two contractions of the identical $\phi$'s:
+  \[\mathcal M=\tocheck{2}g\,(p_1\!\cdot p_2),\qquad |\mathcal M|^2=\tocheck{4}g^2(p_1\!\cdot p_2)^2,\qquad p_1\!\cdot p_2=\tfrac{m^2}{2}\]
+  \item $\Gamma=\dfrac{1}{2m}\,\dfrac{1}{2!}\,|\mathcal M|^2\,\dfrac{\beta}{8\pi}=\dfrac{g^2m^3}{\tocheck{32}\pi}$\quad (massless $\phi$)
+  \item Cross-check: $h\to G^0G^0$ in the SM, $\Lag\supset\frac{h}{v}(\partial G^0)^2$ $\Rightarrow$ $\Gamma=\frac{m_h^3}{32\pi v^2}$
+        $=\Gamma(h\to ZZ)$ at large $m_h$ (equivalence theorem).
+  \item k-essence: $p_1\!\cdot p_2=\frac{m^2}{4}(1+c_s^{-2})$, $\int d\Phi_2=\frac{1}{8\pi c_s^3}$
+        $\Rightarrow$ $\Gamma=\dfrac{\xi\,m^3}{\tocheck{128}\pi}$.
+  \item \alert{Paper draft v2 misses the factor 2 in $\mathcal M$}: its $1/(128\pi)$ and $1/(512\pi)$
+        are $4\times$ too small. The $c_s$, $\kappa$, $Z_a$ dependence is correct.
+  \item Off shell: $\Gamma_{\phi\phi}(\hat s)=\xi\,\hat s^{3/2}/(\tocheck{128}\pi)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Why $|Z^A_{k,a^0}|^2 m_k^3$? On-shell equivalence}
+Integrating by parts and using $\Box\phi\simeq0$:
+\[
+\frac{C_5}{\Lambda_5}a^0(\partial\phi)^2\simeq\frac{C_5}{2\Lambda_5}\phi^2\,\Box a^0
+\;\overset{\text{EOM}}{=}\;-\frac{C_5}{2\Lambda_5}\phi^2\,\frac{\partial V}{\partial a^0}+\dots
+\]
+\begin{itemize}
+  \item The linear part of $\partial V/\partial a^0$ is the $a^0$ row of the CP-odd mass matrix
+        (including the $b_P$ term that carries the $\sigma$ part).
+  \item In the mass basis: $\sum_k Z^A_{k,a^0}m_k^2P_k$ $\Rightarrow$ vertex $\propto Z^A_{k,a^0}m_k^2$.
+  \item Agrees with the derivative operator: $Z^A_{k,a^0}(p_1\!\cdot p_2)=Z^A_{k,a^0}m_k^2/2$.
+  \item This is the basis of ``option B'' (putting $\phi$ into SARAH); here we use option A.
+\end{itemize}
+\end{frame}
+
+\section{7. The proposal: option A}
+
+\begin{frame}{Workflow}
+\begin{enumerate}
+  \item \textbf{SARAH} (\texttt{model/THDMaII}): type-II 2HDM$+a$ + Dirac $\chi$, effective parameters, no $\phi$.
+  \item \textbf{SPheno}: spectrum, $Z^A$, SM$+\chi\bar\chi$ widths, $S,T,U$, unitarity, HiggsTools blocks.
+  \item \textbf{Parameter scan} (\texttt{cli/scan\_mcmc.py}, \texttt{emcee}):
+  \begin{itemize}
+    \item masses in $\to$ $\lambda$'s solved $\to$ theory cut (unitarity + BFB) \emph{before} SPheno;
+    \item SPheno per point (own temp dir $\Rightarrow$ parallel), reject tachyon/non-convergence;
+    \item likelihood: $S,T,U$ as a 3D Gaussian with the Gfitter correlation matrix;
+    \item streams every point to Parquet (params, $\lambda$'s, $S,T,U$, masses, $Z^A_{k,a^0}$).
+  \end{itemize}
+  \item \textbf{Dark energy} (post-processing, \texttt{cli/run\_points.py}): add $\Gamma(P_k\to\phi\phi)$ as an
+        invisible channel, rescale the BRs, write \texttt{DEINPUT}.
+  \item \textbf{Next}: HiggsTools on the DE-augmented SPC, then MadGraph.
+\end{enumerate}
+$\phi$ carries no EW charge $\Rightarrow$ no one-loop contribution to $S,T,U$: SPheno's $S,T,U$ is correct.
+\end{frame}
+
+\begin{frame}{Flowchart: where each step happens}
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=48mm, y=-12.6mm]
+
+  % column 1: theory (paper)
+  \node[box=violet] (lag) at (0,0) {$\Lag$ before EWSB (with $a^0$):\\ $V_{\rm 2HDM}+V_a+\Lag_\chi+\Lag_5+\Lag_8$};
+  \node[box=violet] (za)  at (0,1) {Background $X$ $\Rightarrow$ $Z_a$ absorbed\\ in $\hat m_P,\hat b_P,\hat\lambda,\hat y_\chi,\hat C_5$};
+  \node[box=violet] (xi)  at (0,3) {Fluctuations $(\Sigma,\kappa,c_s)$:\\ $\xi=\frac{C_5^2}{Z_a\Lambda_5^2}\frac{(1+c_s^2)^2}{\kappa^2c_s^3}$};
+
+  % column 2: python
+  \node[box=orange] (json) at (1,0) {\texttt{benchmarks.json}\\ physical basis + DE};
+  \node[box=orange] (phys) at (1,1) {\texttt{physbasis.py}\\ masses $\to\lambda_i,\ b_P,\ m_P^2$};
+  \node[box=orange] (chk)  at (1,2) {\texttt{constraints.py}\\ eqs.~(17)--(18) on $\hat\lambda$};
+  \node[box=orange] (de)   at (1,3) {\texttt{darkenergy.py}\\ $\Gamma_{\phi\phi}\propto\xi\,|Z^A_{k,a^0}|^2m_k^3$};
+
+  % column 3: HEP tools
+  \node[box=blue]   (sarah) at (2,0) {SARAH \texttt{model/THDMaII}\\ (no $\phi$) $\to$ F90 + UFO};
+  \node[box=blue]   (sph)   at (2,1) {SPheno: masses, $Z^A$, widths,\\ $S,T,U$, unitarity};
+  \node[box=orange] (post)  at (2,2) {\texttt{scan\_mcmc.py}\\ emcee + STU; \texttt{run\_points} adds $\phi\phi$};
+  \node[box=teal]   (spc)   at (2,3) {\texttt{SPheno\_DE.spc}\\ + \texttt{summary.csv}};
+  \node[box=gray]   (next)  at (2,4) {HiggsTools, MadGraph\\ (next step)};
+
+  \draw[arr] (lag.north) -- ++(0,3mm) -| node[lab, pos=0.25, above]{effective Lagrangian $\to$ model files} (sarah.north);
+  \draw[arr] (lag) -- (za);
+  \draw[arr] (za) -- (xi);
+  \draw[arr] (xi) -- node[lab, above]{coded} (de);
+  \draw[arr] (json) -- (phys);
+  \draw[arr] (phys) -- (chk);
+  \draw[arr] (phys) -- node[lab, above]{MINPAR} (sph);
+  \draw[arr] (sarah) -- (sph);
+  \draw[arr] (sph) -- node[lab, right]{$m_k,\ Z^A_{k,a^0}$} (post);
+  \draw[arr] (chk) -- node[lab, above]{checks} (post);
+  \draw[arr] (de.east) -- (post.south west);
+  \draw[arr] (post) -- (spc);
+  \draw[arr] (spc) -- (next);
+
+  \node[lab] at (0,3.75) {theory (paper)};
+  \node[lab] at (1,3.75) {Python (\texttt{src/}, \texttt{cli/})};
+  \node[lab, anchor=south] at (2.0,-0.65) {Mathematica / Fortran};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}[fragile]{The Lagrangian in SARAH}
+\begin{lstlisting}[language=Mathematica]
+LagNoHC = -( M112 conj[H1].H1 + M222 conj[H2].H2
+  + Lambda1/2 conj[H1].H1.conj[H1].H1 + Lambda2/2 conj[H2].H2.conj[H2].H2
+  + Lambda3 conj[H1].H1.conj[H2].H2 + Lambda4 conj[H1].H2.conj[H2].H1
+  + MP2/2 a0.a0 + LambdaA/4 a0.a0.a0.a0
+  + LambdaP1 a0.a0.conj[H1].H1 + LambdaP2 a0.a0.conj[H2].H2 );
+LagHC = -( M12 conj[H1].H2 + Lambda5/2 conj[H1].H2.conj[H1].H2
+  + I BP a0.conj[H1].H2
+  + Yd conj[H1].d.q + Ye conj[H1].e.l - Yu H2.u.q
+  + MChi xL.xR + I Ychi a0.xL.xR );
+(* CP-odd: {{sigma1, sigma2, a00}, {Ah, ZA}} -> Ah = {G0, light, heavy} *)
+\end{lstlisting}
+\end{frame}
+
+\section{8. Benchmarks}
+
+\input{results_table.tex}
+
+
+\end{document}
