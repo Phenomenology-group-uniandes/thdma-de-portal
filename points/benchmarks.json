@@ -1,0 +1,30 @@
+{
+  "_comment": "Type-II 2HDM+a + DE portal. Masses in GeV. 2HDM+a parameters are the canonically normalised (effective) ones; DE parameters: C5, Lambda5 [GeV], cs2, kappa, Za. Common choices follow the LHC DM WG 2HDM+a benchmark (tanb=1, sin(theta)=0.35, lam3=lamP1=lamP2=3) and the paper (mchi=100, g_chi = ychi cos(theta) = 0.25; with tanb=1, sin(theta)=0.35 also g_t ~ 0.25).",
+  "defaults": {
+    "tanb": 1.0, "cba": 0.0, "mh": 125.1,
+    "sintheta": 0.35, "lam5": -2.0, "lamP1": 3.0, "lamP2": 3.0, "lama": 3.0,
+    "mchi": 100.0, "ychi": 0.2669,
+    "C5": 1.0, "Lambda5": 10000.0, "cs2": 1.0, "kappa": 1.0, "Za": 1.0
+  },
+  "points": {
+    "P1_quintessence_ma365": {
+      "ma": 365.0, "mA": 600.0, "mH": 600.0, "mHc": 600.0
+    },
+    "P2_kessence_cs2_0p1_ma365": {
+      "ma": 365.0, "mA": 600.0, "mH": 600.0, "mHc": 600.0,
+      "cs2": 0.1
+    },
+    "P3_kessence_cs2_0p01_kappa0p5_Za0p8_ma365": {
+      "ma": 365.0, "mA": 600.0, "mH": 600.0, "mHc": 600.0,
+      "cs2": 0.01, "kappa": 0.5, "Za": 0.8
+    },
+    "P4_heavy_ma1000_cs2_0p1": {
+      "ma": 1000.0, "mA": 1200.0, "mH": 1200.0, "mHc": 1200.0,
+      "cs2": 0.1
+    },
+    "P5_light_ma250_cs2_0p05": {
+      "ma": 250.0, "mA": 500.0, "mH": 500.0, "mHc": 500.0,
+      "cs2": 0.05
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# 2HDM+a parameter scan (MCMC). A field is either a fixed value or a [min, max] range.
+# Masses in GeV. lam5 is the extra 2HDM knob; the quartics are solved analytically.
+parameters:
+  tanb:     10.0                # fijo
+  mH:       [300.0, 1200.0]
+  mA:       [300.0, 1200.0]     # heavier CP-odd (mostly doublet)
+  mHc:      [300.0, 1200.0]
+  ma:       [100.0, 800.0]      # lighter CP-odd (mostly singlet a)
+  sintheta: [0.0, 0.7]
+  lam5:     [-5.0, 2.0]
+  lamP1:    [0.0, 4.0]
+  lamP2:    [0.0, 4.0]
+  lama:     [0.0, 4.0]
+  cba:      0.0                 # alignment
+  mh:       125.1
+  mchi:     100.0
+  ychi:     0.3
+
+likelihood:
+  mh_window: [125.25, 2.0]      # Gaussian on the loop-corrected m_h; null to disable
+  # theory cut (hard reject before SPheno)
+  use_unitarity: true           # eq. (16) perturbative unitarity
+  use_bfb: true                 # eq. (18) bounded from below
+  use_vacuum_global: false      # panic-vacuum / global minimum: strict, degenerate at tanb=1
+  require_a_lighter: false      # reject m_Ah2 > m_Ah3: labelling only, off
+
+stu:                            # Gfitter 2018 (U free); override if needed
+  central: [0.04, 0.09, -0.02]
+  sigma:   [0.11, 0.14, 0.11]
+  corr:
+    - [1.00,  0.92, -0.68]
+    - [0.92,  1.00, -0.87]
+    - [-0.68, -0.87, 1.00]
+
+mcmc:
+  nwalkers: 64
+  nsteps:   400
+  nproc:    null                # null = all cores
+  seed:     0
+  init_max_tries: 8000          # intentos por walker al inicializar; subir si el
+                                # corte teorico deja poca fraccion viable (p.ej. tanb alto)
+  out:      results/scan_tanb10.parquet
