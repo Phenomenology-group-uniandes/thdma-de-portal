@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Plot the allowed region from a scan Parquet, in the style of arXiv:2212.14788.
+
+One figure per projection: scatter coloured by a third variable, dotted grid,
+batlow colormap (Crameri), tan(beta) on a log axis.
+
+Usage:
+  .venv/bin/python cli/plot_region.py [results/scan_region.parquet] [--out results/figs]
+                                      [--format pdf|png|both]
+"""
+import argparse
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import polars as pl
+from cmcrameri import cm as cmc
+from matplotlib.colors import LogNorm
+
+from thdma.stu import GFITTER_2018 as stu
+
+CHI2_95 = 7.815          # dof = 3
+
+plt.rcParams.update({
+    "font.size": 13,
+    "axes.labelsize": 15,
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "xtick.direction": "in",
+    "ytick.direction": "in",
+    "xtick.top": True,
+    "ytick.right": True,
+    "grid.linestyle": ":",
+    "grid.linewidth": 0.7,
+    "grid.alpha": 0.6,
+    "figure.dpi": 140,
+})
+
+
+def load(path):
+    df = pl.read_parquet(path).filter(pl.col("stage") == 3)
+    chi2 = np.array([stu.chi2(s, t, u) for s, t, u in df.select(["S", "T", "U"]).iter_rows()])
+    df = df.with_columns(pl.Series("chi2_stu", chi2))
+    for a, b, name in [("mHc", "mH", "dmHc_mH"), ("mHc", "mA", "dmHc_mA")]:
+        if a in df.columns and b in df.columns:
+            df = df.with_columns((pl.col(a) - pl.col(b)).alias(name))
+    return df
+
+
+def figure(df, xc, yc, cc, xl, yl, cl, out, fmts,
+           logx=False, logy=False, logc=False, cmap=cmc.batlow, csym=False):
+    x, y, c = df[xc].to_numpy(), df[yc].to_numpy(), df[cc].to_numpy()
+    fig, ax = plt.subplots(figsize=(6.2, 4.6))
+    kw = {}
+    if logc:
+        kw["norm"] = LogNorm(vmin=max(c.min(), 1e-3), vmax=c.max())
+    elif csym:
+        m = np.abs(c).max()
+        kw["vmin"], kw["vmax"] = -m, m
+    sc = ax.scatter(x, y, c=c, s=7, cmap=cmap, alpha=0.75, linewidths=0, rasterized=True, **kw)
+    cb = fig.colorbar(sc, ax=ax, pad=0.02)
+    cb.set_label(cl)
+    cb.solids.set_alpha(1.0)
+    ax.set_xlabel(xl)
+    ax.set_ylabel(yl)
+    if logx:
+        ax.set_xscale("log")
+    if logy:
+        ax.set_yscale("log")
+    ax.grid(True)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    for f in fmts:
+        fig.savefig(f"{out}.{f}", bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("parquet", nargs="?", default="results/scan_region.parquet")
+    ap.add_argument("--out", default="results/figs")
+    ap.add_argument("--format", default="both", choices=["pdf", "png", "both"])
+    a = ap.parse_args()
+    fmts = ["pdf", "png"] if a.format == "both" else [a.format]
+    os.makedirs(a.out, exist_ok=True)
+
+    df = load(a.parquet)
+    al = df.filter(pl.col("chi2_stu") <= CHI2_95)
+    print(f"stage3 = {df.height}   permitidos 95% = {al.height} ({100*al.height/df.height:.1f}%)")
+
+    MH, MA, MHC = r"$M_H$ [GeV]", r"$M_A$ [GeV]", r"$M_{H^\pm}$ [GeV]"
+    MAL, TB, ST = r"$M_a$ [GeV]", r"$\tan\beta$", r"$\sin\theta$"
+    DHC_H = r"$M_{H^\pm}-M_H$ [GeV]"
+    DHC_A = r"$M_{H^\pm}-M_A$ [GeV]"
+
+    p = lambda n: os.path.join(a.out, n)
+    specs = [
+        # mass-mass planes, coloured by tan(beta)   [paper: mH_mA, mA_mHp, mH_mHp]
+        dict(xc="mH", yc="mA",  cc="tanb", xl=MH,  yl=MA,  cl=TB, out=p("mH_mA")),
+        dict(xc="mA", yc="mHc", cc="tanb", xl=MA,  yl=MHC, cl=TB, out=p("mA_mHp")),
+        dict(xc="mH", yc="mHc", cc="tanb", xl=MH,  yl=MHC, cl=TB, out=p("mH_mHp")),
+        # mass vs tan(beta), coloured by the custodial splitting  [paper: mA_tB, ...]
+        dict(xc="mA",  yc="tanb", cc="dmHc_mA", xl=MA,  yl=TB, cl=DHC_A, out=p("mA_tB"),
+             logy=True, cmap=cmc.vik, csym=True),
+        dict(xc="mH",  yc="tanb", cc="dmHc_mH", xl=MH,  yl=TB, cl=DHC_H, out=p("mH_tB"),
+             logy=True, cmap=cmc.vik, csym=True),
+        dict(xc="mHc", yc="tanb", cc="dmHc_mH", xl=MHC, yl=TB, cl=DHC_H, out=p("mHp_tB"),
+             logy=True, cmap=cmc.vik, csym=True),
+        # the +a sector (our addition: singlet-like pseudoscalar and its mixing)
+        dict(xc="ma", yc="sintheta", cc="tanb", xl=MAL, yl=ST,  cl=TB, out=p("ma_sintheta")),
+        dict(xc="mA", yc="ma",       cc="sintheta", xl=MA, yl=MAL, cl=ST, out=p("mA_ma")),
+        # the three doublet masses at once, in its three rotations
+        dict(xc="mH",  yc="mHc", cc="mA",  xl=MH,  yl=MHC, cl=MA,  out=p("mH_mHp_mA")),
+        dict(xc="mA",  yc="mHc", cc="mH",  xl=MA,  yl=MHC, cl=MH,  out=p("mA_mHp_mH")),
+        dict(xc="mH",  yc="mA",  cc="mHc", xl=MH,  yl=MA,  cl=MHC, out=p("mH_mA_mHp")),
+        # the three scalar masses at once: M_H carried by the colour axis
+        dict(xc="mA", yc="ma",       cc="mH", xl=MA, yl=MAL, cl=MH, out=p("mA_ma_mH")),
+        dict(xc="ma", yc="lam5",     cc="sintheta", xl=MAL, yl=r"$\lambda_5$", cl=ST,
+             out=p("ma_lam5")),
+    ]
+    # A parameter held fixed in the scan carries no information: drop the panels
+    # that plot it on an axis and recolour the ones that used it for colour.
+    def constant(col):
+        # a column absent from the Parquet was held fixed in that scan
+        return col not in al.columns or al[col].n_unique() <= 1
+
+    LABEL = {"sintheta": ST, "lam5": r"$\lambda_5$", "ma": MAL, "mH": MH, "mA": MA}
+
+    for s in specs:
+        if constant(s["xc"]) or constant(s["yc"]):
+            print("omitido (fijo):", os.path.basename(s["out"]))
+            continue
+        if constant(s["cc"]):
+            # pick an informative colour variable that is not already on an axis
+            fb = next((c for c in ("sintheta", "lam5", "ma", "mH", "mA")
+                       if c not in (s["xc"], s["yc"]) and not constant(c)), None)
+            if fb is None:
+                print("omitido (sin color util):", os.path.basename(s["out"]))
+                continue
+            s = {**s, "cc": fb, "cl": LABEL[fb], "csym": False, "cmap": cmc.batlow}
+            print(f"  recoloreado por {fb}:", os.path.basename(s["out"]))
+        figure(al, fmts=fmts, **s)
+        print("escrito:", os.path.basename(s["out"]), "." + "/.".join(fmts))
+
+
+if __name__ == "__main__":
+    main()
