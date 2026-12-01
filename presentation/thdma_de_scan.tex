@@ -1,0 +1,376 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{metropolis}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,booktabs,xcolor,slashed}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, text width=35mm, inner sep=2pt, fill=#1!12, draw=#1!70!black},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lab/.style={font=\tiny\itshape, text=gray!70!black}}
+\newcommand{\Lag}{\mathcal{L}}
+% factor 4 w.r.t. the paper draft v2 in Gamma(a -> phi phi): marked until confirmed
+\newcommand{\tocheck}[1]{{\color{red}#1}}
+\graphicspath{{../docs/figs/}}
+\newcommand{\fig}[2][0.32]{\includegraphics[width=#1\textwidth]{#2}}
+
+\title{2HDM$+a$ with a dark-energy portal}
+\subtitle{The allowed parameter space and how dark energy deforms it}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Roadmap}
+\begin{enumerate}
+  \item The pseudoscalar portal: why a CP-odd mediator.
+  \item The dark-energy contribution: one number, $\xi$, and an $m^3$ width.
+  \item The analysis chain: from SPheno to HiggsTools, stage by stage.
+  \item The allowed space in type II and type I.
+  \item How dark energy deforms it, and how that depends on $m_\chi$.
+  \item Dark matter or dark energy? What can (and cannot) tell them apart.
+\end{enumerate}
+\end{frame}
+
+% ------------------------------------------------------------------
+\section{1. The pseudoscalar portal}
+
+\begin{frame}{The model at a glance: $a^0$ as the portal}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[box=blue, text width=30mm, minimum height=28mm, align=left] (sm) at (0.1,0) {%
+    \textbf{Visible sector}\\ \textbf{(SM + 2HDM)}\\[1mm]
+    $h,H,H^\pm,A^0$ from $H_{1,2}$\\
+    $q,\ell$: type-I or type-II\\
+    $W,Z,\gamma,g$};
+  \node[box=orange, text width=22mm, minimum height=20mm] (a0) at (5.0,0) {%
+    \textbf{Mediator $a^0$}\\ CP-odd\\ gauge singlet};
+  \node[box=violet, text width=33mm, minimum height=13mm, align=left] (dm) at (10.6,1.45) {%
+    \textbf{Dark matter $\chi$} (Dirac)\\ stable ($\mathbb{Z}_2$)};
+  \node[box=teal, text width=37mm, minimum height=16mm, align=left] (de) at (10.6,-1.45) {%
+    \textbf{Dark energy $\phi$}\\
+    shift symmetry $\phi\to\phi+c$\\
+    $P(\phi,X)$: $c_s^2,\ \kappa$};
+
+  \draw[very thick, <->] (sm.east) -- (a0.west);
+  \node[above, align=center] at (2.75,0.1) {$b_P\,a^0H_1^\dagger H_2$\\ (mixing $\theta$)};
+  \draw[very thick, <->] (a0.east) -- (dm.west);
+  \node[anchor=south, align=center] at (7.2,1.05) {$y_\chi\,a^0\bar\chi\gamma_5\chi$};
+  \draw[very thick, <->, dashed] (a0.east) -- (de.west);
+  \node[anchor=north, align=center] at (7.3,-1.05) {$\tfrac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$};
+\end{tikzpicture}
+
+\vspace{3mm}
+\footnotesize No direct SM--$\chi$ or SM--$\phi$ coupling: every dark-sector effect at colliders passes through $a^0$.
+\end{frame}
+
+\begin{frame}{Why a pseudoscalar mediator}
+\begin{itemize}
+  \item \textbf{Direct detection is naturally suppressed}: pseudoscalar exchange is spin dependent and
+        $\propto q^4$ in the momentum transfer $\Rightarrow$ no tension with LZ/XENONnT, no tuning.
+  \item \textbf{Annihilation is $s$-wave}: $\chi\bar\chi\to a^*\to f\bar f$ is not velocity suppressed
+        $\Rightarrow$ a thermal relic is natural (testable with indirect detection).
+  \item \textbf{A consistent UV completion}: instead of a free pseudoscalar, $a^0$ mixes with the $A^0$ of a 2HDM
+        (angle $\theta$). Gauge invariant, renormalizable, and it brings $H,A,H^\pm$ that can be constrained.
+  \item \textbf{The same door for dark energy}: the shift-symmetric $\phi$ can only couple derivatively, and the
+        lowest-dimension operator with a singlet is $a^0(\partial\phi)^2$.
+\end{itemize}
+\vspace{2mm}
+\alert{$\Rightarrow$ $a$ is the only state that talks to the visible sector, to DM and to DE:
+its decay pattern is the observable.}
+\end{frame}
+
+% ------------------------------------------------------------------
+\section{2. The dark-energy contribution}
+
+\begin{frame}{From the operator to a width}
+\[
+\Lag_5=\frac{C_5}{\Lambda_5}\,a^0\,(\partial\phi)^2
+\quad\Longrightarrow\quad
+\Gamma(P_k\to\phi\phi)=\frac{\xi}{\tocheck{128}\pi}\,|Z^A_{k,a^0}|^2\,m_k^3,
+\qquad
+\boxed{\ \xi\equiv\frac{C_5^2}{Z_a\Lambda_5^2}\,\frac{(1+c_s^2)^2}{\kappa^2c_s^3}\ }
+\]
+\begin{itemize}
+  \item Every CP-odd state with an $a^0$ component ($a$ and $A$) decays to $\phi\phi$: weight $|Z^A_{k,a^0}|^2$.
+  \item $m^3$: two derivatives give $|\mathcal M|^2\propto(p_1\!\cdot p_2)^2\propto m^4$. Fixed by the shift
+        symmetry, not by a particular $P(X)$.
+  \item All the dark-energy physics ($C_5,\Lambda_5,c_s^2,\kappa,Z_a$) enters through \alert{one number $\xi$}:
+        colliders bound $\xi$, each DE model is a curve $\xi(c_s^2,\kappa)$.
+  \item $\phi$ is stable and has no EW charge: it is invisible and does not touch $S,T,U$.
+\end{itemize}
+\footnotesize\tocheck{Red: normalization $4\times$ the paper draft (missing factor 2 in $\mathcal M$), to confirm.}
+\end{frame}
+
+\begin{frame}{What values of $\xi$ make sense?}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Quintessence} ($c_s=\kappa=Z_a=C_5=1$):
+\[\xi=\frac{4}{\Lambda_5^2}\ \Rightarrow\ \Lambda_5=\frac{2}{\sqrt\xi}\]
+\begin{center}\small
+\begin{tabular}{cc}\toprule
+$\xi$ [GeV$^{-2}$] & $\Lambda_5$\\\midrule
+$10^{-8}$ & 20 TeV\\
+$10^{-6}$ & 2 TeV\\
+$10^{-4}$ & 200 GeV\\\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{k-essence} ($c_s^2\ll1$): $\xi\propto c_s^{-3}$\\[1mm]
+\small
+the sound speed \alert{enhances} the width:\\
+$\Lambda_5=10$ TeV, $c_s^2=0.01$, $\kappa=0.5$, $Z_a=0.8$\\
+$\Rightarrow\ \xi\simeq5\times10^{-5}$ GeV$^{-2}$.\\[2mm]
+\normalsize
+A large $\xi$ does \emph{not} require a low cutoff:\\ it can be a small sound speed.
+\end{column}
+\end{columns}
+\vspace{3mm}
+\footnotesize Scan range: $\log_{10}(\xi/\text{GeV}^{-2})\in[-8,-4]$. EFT validity ($\sqrt{\hat s}<\Lambda_5$) still to be imposed off shell.
+\end{frame}
+
+\begin{frame}{Three channels compete in the decay of $a$}
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+channel & controlled by & scaling with $m_a$\\\midrule
+visible ($t\bar t,b\bar b,Zh,\dots$) & $\sin\theta$, $\tan\beta$, Yukawa type & $\propto m_a$\\
+DM: $\chi\bar\chi$ & $y_\chi$, threshold $2m_\chi$ & $\propto y_\chi^2\,m_a\,\beta_\chi$, closed below $2m_\chi$\\
+DE: $\phi\phi$ & $\xi$ & $\propto \xi\,m_a^3$\\\bottomrule
+\end{tabular}
+\end{center}
+$\chi$ and $\phi$ both couple only to $a^0$, so the mixing cancels in the ratio:
+\[
+\frac{\Gamma(a\to\phi\phi)}{\Gamma(a\to\chi\bar\chi)}=\frac{\xi\,m_a^2}{16\,y_\chi^2\,\beta_\chi}
+\qquad\Rightarrow\qquad
+\text{DE wins for } m_a\gtrsim\frac{4\,y_\chi}{\sqrt\xi}
+\]
+\begin{itemize}\small
+  \item $y_\chi=0.3$: crossover at $m_a\approx1.2$ TeV for $\xi=10^{-6}$, $\approx120$ GeV for $\xi=10^{-4}$.
+  \item Below $2m_\chi$ there is no competition: \alert{the only invisible channel is $\phi\phi$}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How dark energy enters the analysis}
+\begin{enumerate}
+  \item SPheno (SARAH model without $\phi$) gives masses, $Z^A$, SM and $\chi\bar\chi$ widths.
+  \item We add $\Gamma(P_k\to\phi\phi)$ to the SLHA decay tables of $a$ and $A$ and rescale every BR.
+  \item HiggsTools reads the modified file. $\phi$ (PDG 9000007) and $\chi$ (52) are both declared invisible:
+        \[\text{BR}(a\to\text{inv})=\text{BR}(\chi\bar\chi)+\text{BR}(\phi\phi)\]
+  \item The same point is evaluated on a grid of $\xi$ (no DE, $10^{-8},\dots,10^{-4}$), so the
+        \emph{difference} is purely the DE channel.
+\end{enumerate}
+\vspace{2mm}
+Effect: visible BRs go down and the invisible BR goes up.
+Searches for $a/A\to t\bar t,\ b\bar b,\ \tau\tau,\ Zh$ lose sensitivity.
+Invisible and mono-$X$ searches gain it.
+\end{frame}
+
+% ------------------------------------------------------------------
+\section{3. The analysis chain}
+
+\begin{frame}{Stage by stage}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm]
+  \node[box=gray, text width=20mm] (s1) {1. box\\ prior ranges};
+  \node[box=blue, text width=20mm, right=of s1] (s2) {2. theory\\ unitarity, BFB};
+  \node[box=blue, text width=20mm, right=of s2] (s3) {3. $S,T,U$\\ Gfitter, 95\%};
+  \node[box=orange, text width=20mm, right=of s3] (s4) {4. flavour\\ $B\to X_s\gamma$, $B_s\to\mu\mu$, $\Delta M_s$};
+  \node[box=teal, text width=20mm, right=of s4] (s5) {5. HiggsBounds\\ direct searches};
+  \node[box=teal, text width=20mm, right=of s5] (s6) {6. HiggsSignals\\ $h_{125}$ rates};
+  \draw[arr] (s1)--(s2); \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4); \draw[arr] (s4)--(s5); \draw[arr] (s5)--(s6);
+  \node[lab, below=2mm of s5, text width=45mm, align=center, xshift=12mm] {depend on $\xi$ (DE changes the BRs)};
+\end{tikzpicture}
+\vspace{3mm}
+\begin{itemize}\small
+  \item Free: $\tan\beta,\ c_{\beta-\alpha},\ M_H,M_A,M_{H^\pm},M_a,\ \sin\theta,\ \lambda_{5},\lambda_{P1,2},\lambda_a,\ \log_{10}\xi$. Fixed: $m_\chi=100$ GeV, $y_\chi=0.3$.
+  \item MCMC (\texttt{emcee}, $128\times5000$), every proposal recorded with the stage it reached.
+  \item \textbf{Separable} run: chains see only theory + $S,T,U$; flavour, HB, HS stored $\Rightarrow$ each cut shown alone.
+  \item \textbf{Dense} run: everything in the likelihood (HB as a smooth sigmoid in $r_{\rm obs}$,
+        $\chi^2_{\rm flav}$, $\Delta\chi^2_{\rm HS}$) $\Rightarrow$ the chains fill the allowed region.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{HiggsBounds vs HiggsSignals}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{HiggsBounds}: the \emph{new} states.\\[1mm]
+\small
+Would $H$, $A$, $a$, $H^\pm$ already have been seen in a direct search ($t\bar t$, $\tau\tau$, $Zh$,
+invisible, \dots)?\\
+Most sensitive channel: $r=\sigma\times\text{BR}/\text{limit}$; allowed if $r<1$.\\[1mm]
+\alert{DE lowers the visible BRs $\Rightarrow$ $r$ drops.}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{HiggsSignals}: the \emph{known} $h_{125}$.\\[1mm]
+\small
+Do its production and decay rates match ATLAS/CMS?\\
+$\Delta\chi^2=\chi^2-\chi^2_{\rm SM}\le6.18$.\\[1mm]
+Forces alignment, $c_{\beta-\alpha}\to0$:
+\[\kappa_d^{\rm II}=s_{\beta-\alpha}-c_{\beta-\alpha}\tan\beta,\quad
+  \kappa_f^{\rm I}=s_{\beta-\alpha}+\frac{c_{\beta-\alpha}}{\tan\beta}\]
+type II is much tighter at large $\tan\beta$.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------
+\section{4. The allowed space}
+
+\begin{frame}{Type II: what each stage removes}
+\centering
+\begin{tabular}{ccc}
+\fig{type2/separable_full/stages/3_stu/mA_mHp.pdf} &
+\fig{type2/separable_full/stages/4_flavour/mA_mHp.pdf} &
+\fig{type2/separable_full/stages/6_hs/mA_mHp.pdf}\\[-1mm]
+\scriptsize after $S,T,U$ & \scriptsize after flavour & \scriptsize after HB + HS
+\end{tabular}
+\begin{center}\small
+\begin{tabular}{lcccccc}\toprule
+& box & theory & $S,T,U$ & flavour & HB & HS\\\midrule
+type II & 214\,600 & 127\,088 & 116\,626 & 11\,295 & 6\,820 & 2\,295\\\bottomrule
+\end{tabular}
+\end{center}
+\footnotesize Flavour ($B\to X_s\gamma$) is the hardest cut: $M_{H^\pm}\gtrsim500$ GeV ($\gtrsim720$ GeV for $\tan\beta<2$). No DE in this slide.
+\end{frame}
+
+\begin{frame}{Type I: a much larger allowed space}
+\centering
+\begin{tabular}{ccc}
+\fig{type1/separable_full/stages/3_stu/mA_mHp.pdf} &
+\fig{type1/separable_full/stages/4_flavour/mA_mHp.pdf} &
+\fig{type1/separable_full/stages/6_hs/mA_mHp.pdf}\\[-1mm]
+\scriptsize after $S,T,U$ & \scriptsize after flavour & \scriptsize after HB + HS
+\end{tabular}
+\begin{center}\small
+\begin{tabular}{lcccccc}\toprule
+& box & theory & $S,T,U$ & flavour & HB & HS\\\midrule
+type I & 213\,930 & 130\,943 & 120\,729 & 31\,026 & 16\,706 & 12\,896\\\bottomrule
+\end{tabular}
+\end{center}
+\footnotesize All couplings to fermions $\propto1/\tan\beta$: flavour only needs $\tan\beta\gtrsim1.3$,
+$M_{H^\pm}$ down to the 300 GeV scan edge. $a\to b\bar b$ vanishes; $t\bar t$ and invisible remain.
+\end{frame}
+
+\begin{frame}{Alignment and mixing}
+\centering
+\begin{tabular}{cc}
+\fig[0.4]{type2/dense_full/stages/6_hs/cba_tB.pdf} &
+\fig[0.4]{type1/dense_full/stages/6_hs/cba_tB.pdf}\\[-1mm]
+\scriptsize type II (dense) & \scriptsize type I (dense)
+\end{tabular}
+\begin{itemize}\small
+  \item Dense runs: 84\,390 (type II) and 71\,755 (type I) points pass every stage.
+  \item Type II: narrow band around $c_{\beta-\alpha}=0$, plus a tail towards $c_{\beta-\alpha}\approx2/\tan\beta$
+        (probably the wrong-sign Yukawa branch, $\kappa_d\approx-1$; to check).
+  \item Type I: $c_{\beta-\alpha}\in[-0.12,0.23]$, symmetric and wider.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------
+\section{5. How dark energy deforms the allowed space}
+
+\begin{frame}{Same points, with and without dark energy}
+\centering
+\begin{tabular}{cc}
+\fig[0.42]{type2/separable_full/deformation/allowed_fraction_vs_xi.pdf} &
+\fig[0.42]{type1/separable_full/deformation/allowed_fraction_vs_xi.pdf}\\[-1mm]
+\scriptsize type II & \scriptsize type I
+\end{tabular}
+\begin{itemize}\small
+  \item Base: points allowed by theory, $S,T,U$ and flavour (these do not depend on $\xi$).
+  \item Type II, HB + HS: $20.3\%\to23.3\%$ at $\xi=10^{-4}$ (336 points rescued, 0 excluded).
+  \item Type I, HB + HS: $41.6\%\to44.2\%$ (837 rescued, 8 excluded).
+  \item The effect grows gradually from $\xi\sim10^{-8}$: below $2m_\chi$, $\phi\phi$ only has to compete with the small visible width of a light, weakly mixed $a$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Where are the rescued points? Below the DM threshold}
+\centering
+\begin{tabular}{cc}
+\fig[0.42]{type1/separable_full/deformation/hs_rescued_ma_sintheta.pdf} &
+\fig[0.42]{type1/separable_full/deformation/hs_rescued_mA_ma.pdf}
+\end{tabular}
+\begin{itemize}\small
+  \item Type I: 90\% of the rescued points at $114<M_a<199$ GeV, i.e.\ \alert{$M_a<2m_\chi=200$ GeV}.
+  \item There $a\to\chi\bar\chi$ is closed: without DE, $a$ decays visibly and is excluded.
+        With DE, $\phi\phi$ makes it invisible.
+  \item It opens \emph{new} cells of the planes, not only denser ones: $+18$ in $(M_a,\sin\theta)$, $+44$ in $(M_A,M_a)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Moving the threshold: three dark-matter masses}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\textwidth]{type1/separable_full/mchi/de_gain_vs_ma.pdf}
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
+\begin{tabular}{ccc}\toprule
+$m_\chi$ & $M_a<2m_\chi$ & above\\\midrule
+50 & (below scan) & no change\\
+100 & $7\%\to42\%$ & no change\\
+200 & $23\%\to43\%$ & $+0.5\%$\\\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\alert{The DE window ends exactly at $M_a=2m_\chi$}, wherever $m_\chi$ is.
+
+\vspace{3mm}
+\footnotesize HB + HS allowed fraction, no DE $\to$ $\xi=10^{-4}$. Type I, $y_\chi=0.3$; the same points
+re-evaluated with each $m_\chi$ (it does not change theory, $S,T,U$ or flavour). No relic-density condition.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{With DE the result no longer depends on $m_\chi$}
+\centering
+\fig[0.55]{type1/separable_full/mchi/allowed_fraction_vs_ma.pdf}
+\begin{itemize}\small
+  \item Dashed (no DE): the allowed fraction drops below $2m_\chi$, where $a$ can only decay visibly.
+  \item Solid ($\xi=10^{-4}$): the three curves coincide. The invisible width is dominated by $\phi\phi$
+        and the DM mass becomes irrelevant.
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------
+\section{6. Dark matter or dark energy?}
+
+\begin{frame}{What can tell them apart}\small
+\textbf{On the resonance they cannot.} If $a$ is produced on shell, the invisible system carries its
+four-momentum, whether it is $\chi\bar\chi$ or $\phi\phi$: the same $E_T^{\rm miss}$.
+\vspace{2mm}
+
+\textbf{What does distinguish them:}
+\begin{enumerate}
+  \item \alert{The threshold}: an invisible $a$ with $M_a<2m_\chi$ can only be DE (the window we found).
+  \item \alert{The mass dependence} of the BR pattern: $\phi\phi\propto m^3$ vs $\chi\bar\chi\propto m$.
+        Heavier states, e.g.\ $A$, are more DE-dominated.
+  \item \alert{Off-shell production}: the derivative coupling grows as $\hat s^{3/2}$, giving
+        harder tails in $m_{\rm inv}$, $E_T^{\rm miss}$. This is where the kinematic study enters.
+  \item \alert{An invisible excess}: if the relic density fixes $(m_\chi,y_\chi)$, $\Gamma_{\chi\bar\chi}$ is
+        predicted and any invisible width beyond it is DE.
+\end{enumerate}
+\vspace{1mm}
+\footnotesize The allowed space computed here is the input for that study: it tells \emph{where} to look.
+\end{frame}
+
+\begin{frame}{Summary and outlook}
+\textbf{Done}
+\begin{itemize}\small
+  \item Type-I and type-II 2HDM$+a$+DE, with theory, $S,T,U$, flavour, HiggsBounds and HiggsSignals, stage by stage.
+  \item DE enters through one number, $\xi$, and an $m^3$ width. Below $2m_\chi$ it matters already for $\xi\sim10^{-8}$ GeV$^{-2}$.
+  \item Its main effect: \alert{it reopens $M_a<2m_\chi$}, a window closed without DE (type I: $7\%\to42\%$).
+\end{itemize}
+\textbf{Next}
+\begin{itemize}\small
+  \item Dark matter: relic density and Fermi-LAT (micrOMEGAs from the SARAH output); scan $m_\chi$, $y_\chi$.
+  \item \tocheck{Fix the normalization of $\Gamma(a\to\phi\phi)$ (factor 4 vs the draft).}
+  \item EFT validity off shell ($\sqrt{\hat s}<\Lambda_5$).
+  \item Benchmarks in the window and kinematic deformations at colliders.
+\end{itemize}
+\end{frame}
+
+\end{document}
