@@ -118,11 +118,14 @@ def run_scan(model, nwalkers=64, nsteps=400, nproc=None, seed=0,
                 _write(rec.rows, out)
         _write(rec.rows, out)
         rows = rec.rows
-        n_eval = sum(r["stage"] == 3 for r in rows)
+        n_eval = sum(r["stage"] >= 3 for r in rows)
+        n_hb = sum(r["stage"] == 4 for r in rows)
         n_acc = sum(r["accepted"] and r["step"] > 0 for r in rows)
         n_prop = sum(r["step"] > 0 for r in rows)
         print(f"{n_prop} proposals ({n_acc} accepted, {100*n_acc/max(n_prop,1):.1f}%), "
-              f"{n_eval} reached SPheno+STU; wrote {out}")
+              f"{n_eval} reached SPheno+STU"
+              + (f", {n_hb} passed HiggsBounds" if model.higgstools is not None else "")
+              + f"; wrote {out}")
         return sampler
     finally:
         if pool is not None:
