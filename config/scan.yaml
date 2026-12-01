@@ -11,7 +11,7 @@ parameters:
   lamP1:    [0.0, 4.0]
   lamP2:    [0.0, 4.0]
   lama:     [0.0, 4.0]
-  cba:      0.0                 # alignment
+  cba:      [-0.3, 0.3]         # cos(beta-alpha); theory allows |cba| ~< 0.1 at tanb > 5
   mh:       125.1
   mchi:     100.0
   ychi:     0.3
@@ -37,6 +37,7 @@ mcmc:
   nsteps:   400
   nproc:    null                # null = all cores
   seed:     0
+  moves:    mixed               # stretch | mixed (stretch + DE + DE-snooker, for narrow/curved regions)
   init_max_tries: 8000          # intentos por walker al inicializar; subir si el
                                 # corte teorico deja poca fraccion viable (p.ej. tanb alto)
   out:      results/scan.parquet
