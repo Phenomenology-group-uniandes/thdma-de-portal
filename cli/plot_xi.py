@@ -62,9 +62,16 @@ def save(fig, out, name, fmts):
 
 
 # ---------------------------------------------------------------- deformation
-def deformation(scan, ht_path, out, fmts, hs_max):
+def deformation(scan, ht_path, out, fmts, hs_max, flav_max=7.815):
     base = stu_allowed(scan)
-    ht = pl.read_parquet(ht_path).join(base.select("pid"), on="pid")
+    ht = pl.read_parquet(ht_path)
+    base_label = "S,T,U"
+    if "chi2_flav" in ht.columns:
+        # flavour does not depend on xi: same base for every xi, consistent with the stages
+        fl_ok = ht.filter((pl.col("xi") == 0) & (pl.col("chi2_flav") <= flav_max)).select("pid")
+        base = base.join(fl_ok, on="pid")
+        base_label = "S,T,U + flavour"
+    ht = ht.join(base.select("pid"), on="pid")
     ht = ht.with_columns((pl.col("hb_allowed") & (pl.col("hs_dchi2") <= hs_max)).alias("hs_ok"))
     n = base.height
 
@@ -84,7 +91,7 @@ def deformation(scan, ht_path, out, fmts, hs_max):
                         textcoords="offset points", fontsize=10, color=INK)
     ax.set_xscale("log")
     ax.set_xlabel(r"$\xi$ [GeV$^{-2}$]")
-    ax.set_ylabel("% of S,T,U-allowed points")
+    ax.set_ylabel(f"% of {base_label}-allowed points")
     ax.set_title(f"Allowed fraction vs $\\xi$  (N = {n} points)", fontsize=12)
     ax.grid(True)
     ax.legend(loc="best")
@@ -172,12 +179,13 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--format", default="both", choices=["pdf", "png", "both"])
     ap.add_argument("--hs-dchi2-max", type=float, default=6.18)
+    ap.add_argument("--flav-chi2-max", type=float, default=7.815)
     a = ap.parse_args()
     fmts = ["pdf", "png"] if a.format == "both" else [a.format]
     if a.mode == "deformation":
         if not a.higgstools:
             ap.error("deformation needs the run_higgstools.py output")
-        deformation(a.scan, a.higgstools, a.out, fmts, a.hs_dchi2_max)
+        deformation(a.scan, a.higgstools, a.out, fmts, a.hs_dchi2_max, a.flav_chi2_max)
     else:
         xi_planes(a.scan, a.out, fmts, a.hs_dchi2_max)
 
