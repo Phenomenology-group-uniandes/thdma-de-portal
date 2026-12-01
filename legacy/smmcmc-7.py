@@ -594,7 +594,7 @@ class smmcmc:
             spheno_run = True
             
             if "There has been a problem during the run" in output:
-                raise RuntimeError("SPheno reportó un fallo en su salida estándar.")
+                raise RuntimeError("SPheno reported a failure on its standard output.")
                     
         except RuntimeError as e:
             

@@ -54,7 +54,7 @@ rescalings, and the proposal.
 | `cli/check_ufo.py` | checks that the UFO has the key vertices (a t t̄, a χχ̄, A a h, …) |
 | `cli/make_results_table.py` | builds the benchmark slides from `summary.csv` |
 | `points/benchmarks.json` | 5 benchmark points |
-| `presentation/` | pedagogical Beamer slides (Spanish) |
+| `presentation/` | pedagogical Beamer slides |
 
 ## Parameter-space MCMC
 
