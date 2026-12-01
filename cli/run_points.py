@@ -153,11 +153,27 @@ def run_point(name, phys, de, spheno, template, outdir):
         "m_Ah2": cp_info[36][0], "m_Ah3": cp_info[46][0],
         "m_h": mass.get((25,), float("nan")), "m_H": mass.get((35,), float("nan")),
         "m_Hc": mass.get((37,), float("nan")),
-        "Gtot_Ah2": decays[36][0], "Gphiphi_Ah2": gphi[36],
-        "BRinvDE_Ah2": gphi[36] / decays[36][0] if decays[36][0] > 0 else float("nan"),
-        "BRtt_Ah2": sum(br for br, d in decays[36][1] if sorted(d) == [-6, 6]),
-        "BRchichi_Ah2": sum(br for br, d in decays[36][1] if sorted(d) == [-52, 52]),
-        "Gtot_Ah3": decays[46][0], "Gphiphi_Ah3": gphi[46],
+    })
+    # per-state quantities, in mass order (Ah2 lighter, Ah3 heavier) ...
+    per = {}
+    for k, pdg in zip((2, 3), PDG_CP_ODD):
+        gtot, chans = decays[pdg]
+        per[pdg] = {
+            "m": cp_info[pdg][0], "za0": cp_info[pdg][1],
+            "Gtot": gtot, "Gphiphi": gphi[pdg],
+            "BRinvDE": gphi[pdg] / gtot if gtot > 0 else float("nan"),
+            "BRtt": sum(br for br, d in chans if sorted(d) == [-6, 6]),
+            "BRchichi": sum(br for br, d in chans if sorted(d) == [-52, 52]),
+        }
+        row.update({f"{q}_Ah{k}": v for q, v in per[pdg].items() if q != "m"})
+    # ... and by content: "a" = larger a0 admixture (mostly singlet), "A" = the other.
+    # Either can be the lighter one; see .vscode/Context.md.
+    pdg_a = max(PDG_CP_ODD, key=lambda p: abs(per[p]["za0"]))
+    pdg_A = PDG_CP_ODD[1] if pdg_a == PDG_CP_ODD[0] else PDG_CP_ODD[0]
+    row["a_is_Ah"] = 2 if pdg_a == PDG_CP_ODD[0] else 3
+    row.update({f"{q}_a": v for q, v in per[pdg_a].items()})
+    row.update({f"{q}_A": v for q, v in per[pdg_A].items()})
+    row.update({
         "S": low.get((2,), float("nan")), "T": low.get((1,), float("nan")),
         "U": low.get((3,), float("nan")),
         "unitarity_ok": uni_ok, "bfb_ok": bfb_ok, "vacuum_ok": vac_ok,
@@ -188,9 +204,9 @@ def main():
         if row is None:
             continue
         rows.append(row)
-        print(f"[{name}] m_a={row['m_Ah2']:.1f} m_A={row['m_Ah3']:.1f}  "
-              f"Gtot(a)={row['Gtot_Ah2']:.3g} GeV  BR(a->phiphi)={row['BRinvDE_Ah2']:.3f}  "
-              f"BR(a->tt)={row['BRtt_Ah2']:.3f}  S,T,U={row['S']:.2e},{row['T']:.2e},{row['U']:.2e}  "
+        print(f"[{name}] m_a={row['m_a']:.1f} m_A={row['m_A']:.1f} (a=Ah{row['a_is_Ah']})  "
+              f"Gtot(a)={row['Gtot_a']:.3g} GeV  BR(a->phiphi)={row['BRinvDE_a']:.3f}  "
+              f"BR(a->tt)={row['BRtt_a']:.3f}  S,T,U={row['S']:.2e},{row['T']:.2e},{row['U']:.2e}  "
               f"unitarity={'ok' if row['unitarity_ok'] else 'FAIL'} bfb={'ok' if row['bfb_ok'] else 'FAIL'}")
 
     if rows:

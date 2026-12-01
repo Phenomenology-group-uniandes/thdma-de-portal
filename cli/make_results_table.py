@@ -25,8 +25,8 @@ out = [r"\begin{frame}{Benchmarks: SPheno output + $\phi\phi$ channel}",
        r"\begin{center}\small\begin{tabular}{lrrrrrr}\toprule",
        r"Point & $\Gamma_a$ [GeV] & $\Gamma_a/M_a$ & BR$(t\bar t)$ & BR$(\chi\bar\chi)$ & \tocheck{BR$(\phi\phi)$} & $S$ \\\midrule"]
 for i, r in enumerate(rows, 1):
-    out.append(f"P{i} & {f(r['Gtot_Ah2'], '.3g')} & {float(r['Gtot_Ah2']) / float(r['m_Ah2']):.2e} & "
-               f"{f(r['BRtt_Ah2'], '.3f')} & {f(r['BRchichi_Ah2'], '.3f')} & {f(r['BRinvDE_Ah2'], '.1e')} & "
+    out.append(f"P{i} & {f(r['Gtot_a'], '.3g')} & {float(r['Gtot_a']) / float(r['m_a']):.2e} & "
+               f"{f(r['BRtt_a'], '.3f')} & {f(r['BRchichi_a'], '.3f')} & {f(r['BRinvDE_a'], '.1e')} & "
                f"{f(r['S'], '.1e')}\\\\")
 out += [r"\bottomrule\end{tabular}\end{center}",
         r"\footnotesize All points pass perturbative unitarity (eq.~17) and boundedness from below (eq.~18) of 2212.14788. "
