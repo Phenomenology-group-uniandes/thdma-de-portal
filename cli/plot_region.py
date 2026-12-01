@@ -18,6 +18,7 @@ import numpy as np
 import polars as pl
 from cmcrameri import cm as cmc
 from matplotlib.colors import LogNorm
+from matplotlib.ticker import FuncFormatter
 
 from thdma.stu import GFITTER_2018 as stu
 
@@ -43,7 +44,7 @@ def load(path):
     df = pl.read_parquet(path).filter(pl.col("stage") == 3)
     chi2 = np.array([stu.chi2(s, t, u) for s, t, u in df.select(["S", "T", "U"]).iter_rows()])
     df = df.with_columns(pl.Series("chi2_stu", chi2))
-    for a, b, name in [("mHc", "mH", "dmHc_mH"), ("mHc", "mA", "dmHc_mA")]:
+    for a, b, name in [("mHc", "mH", "dmHc_mH"), ("mHc", "mA", "dmHc_mA"), ("mH", "mHc", "dmH_mHc")]:
         if a in df.columns and b in df.columns:
             df = df.with_columns((pl.col(a) - pl.col(b)).alias(name))
     return df
@@ -65,10 +66,18 @@ def figure(df, xc, yc, cc, xl, yl, cl, out, fmts,
     cb.solids.set_alpha(1.0)
     ax.set_xlabel(xl)
     ax.set_ylabel(yl)
+    plain = FuncFormatter(lambda v, _: f"{v:g}")   # 2, 5, 10 instead of 2x10^0
     if logx:
         ax.set_xscale("log")
+        ax.xaxis.set_major_formatter(plain)
+        ax.xaxis.set_minor_formatter(plain)
     if logy:
         ax.set_yscale("log")
+        ax.yaxis.set_major_formatter(plain)
+        ax.yaxis.set_minor_formatter(plain)
+    if logc:
+        cb.ax.yaxis.set_major_formatter(plain)
+        cb.ax.yaxis.set_minor_formatter(plain)
     ax.grid(True)
     ax.set_axisbelow(True)
     fig.tight_layout()
@@ -95,6 +104,8 @@ def main():
     MAL, TB, ST = r"$M_a$ [GeV]", r"$\tan\beta$", r"$\sin\theta$"
     DHC_H = r"$M_{H^\pm}-M_H$ [GeV]"
     DHC_A = r"$M_{H^\pm}-M_A$ [GeV]"
+    CBA = r"$\cos(\beta-\alpha)$"
+    DH_HC = r"$M_H-M_{H^\pm}$ [GeV]"
 
     p = lambda n: os.path.join(a.out, n)
     specs = [
@@ -120,6 +131,13 @@ def main():
         dict(xc="mA", yc="ma",       cc="mH", xl=MA, yl=MAL, cl=MH, out=p("mA_ma_mH")),
         dict(xc="ma", yc="lam5",     cc="sintheta", xl=MAL, yl=r"$\lambda_5$", cl=ST,
              out=p("ma_lam5")),
+        # departure from alignment: the cos(beta-alpha)-tan(beta) funnel and its mass dependence
+        dict(xc="cba", yc="tanb", cc="mH",  xl=CBA, yl=TB, cl=MH,  out=p("cba_tB"), logy=True),
+        dict(xc="cba", yc="tanb", cc="dmH_mHc", xl=CBA, yl=TB, cl=DH_HC, out=p("cba_tB_dmH"),
+             logy=True, cmap=cmc.vik, csym=True),
+        dict(xc="mH",  yc="cba",  cc="tanb", xl=MH, yl=CBA, cl=TB, out=p("mH_cba"), logc=True),
+        dict(xc="cba", yc="lam1", cc="tanb", xl=CBA, yl=r"$\lambda_1$", cl=TB, out=p("cba_lam1"),
+             logc=True),
     ]
     # A parameter held fixed in the scan carries no information: drop the panels
     # that plot it on an axis and recolour the ones that used it for colour.
@@ -127,7 +145,7 @@ def main():
         # a column absent from the Parquet was held fixed in that scan
         return col not in al.columns or al[col].n_unique() <= 1
 
-    LABEL = {"sintheta": ST, "lam5": r"$\lambda_5$", "ma": MAL, "mH": MH, "mA": MA}
+    LABEL = {"cba": CBA, "tanb": TB, "sintheta": ST, "lam5": r"$\lambda_5$", "ma": MAL, "mH": MH, "mA": MA}
 
     for s in specs:
         if constant(s["xc"]) or constant(s["yc"]):

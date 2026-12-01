@@ -60,6 +60,7 @@ def main():
         seed=args.seed if args.seed is not None else mc.get("seed", 0),
         out=out,
         init_max_tries=mc.get("init_max_tries", 200),
+        moves=mc.get("moves", "stretch"),
     )
 
 

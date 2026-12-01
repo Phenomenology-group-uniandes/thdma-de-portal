@@ -76,9 +76,22 @@ class _ProposalRecorder:
         self.step += 1
 
 
+def make_moves(kind):
+    """emcee proposal moves. 'stretch' is emcee's default; 'mixed' adds
+    differential-evolution moves, which follow narrow, curved allowed regions
+    (e.g. the cos(beta-alpha)-tan(beta) funnel) better than the stretch move."""
+    if kind in (None, "stretch"):
+        return None
+    if kind == "mixed":
+        return [(emcee.moves.StretchMove(), 0.5),
+                (emcee.moves.DEMove(), 0.4),
+                (emcee.moves.DESnookerMove(), 0.1)]
+    raise ValueError(f"unknown moves {kind!r}; use 'stretch' or 'mixed'")
+
+
 def run_scan(model, nwalkers=64, nsteps=400, nproc=None, seed=0,
              out="results/scan.parquet", progress=True, flush_every=20,
-             init_max_tries=200):
+             init_max_tries=200, moves="stretch"):
     """Run the MCMC and stream every proposal to a Parquet file.
 
     Each row is one log-posterior evaluation, with `stage` (0 outside box,
@@ -96,7 +109,7 @@ def run_scan(model, nwalkers=64, nsteps=400, nproc=None, seed=0,
     try:
         rec = _ProposalRecorder(model, pool)
         sampler = emcee.EnsembleSampler(
-            nwalkers, model.ndim, rec, vectorize=True,
+            nwalkers, model.ndim, rec, vectorize=True, moves=make_moves(moves),
             blobs_dtype=[(n, float) for n in names])
         for state in tqdm(sampler.sample(p0, iterations=nsteps, store=False),
                           total=nsteps, disable=not progress, desc="mcmc"):
