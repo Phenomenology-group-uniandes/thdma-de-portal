@@ -31,13 +31,60 @@ def init_walkers(model, nwalkers, rng, max_tries=200):
     return np.array(pos)
 
 
+class _ProposalRecorder:
+    """Vectorised log-prob for emcee that evaluates proposals on a pool and
+    records every one of them (including theory/SPheno rejections).
+
+    emcee only exposes the *chain state* through state.blobs, where a rejected
+    proposal shows up as a copy of the previous point. Running with
+    vectorize=True hands us the raw proposals in the main process instead.
+    """
+
+    def __init__(self, model, pool):
+        self.model, self.pool = model, pool
+        self.names = model.blob_names()
+        self.step = 1        # step the next proposals belong to
+        self.started = False # first call is emcee evaluating the initial walkers
+        self.rows = []
+        self._pending = []   # indices into rows of the current step's proposals
+
+    def __call__(self, coords):
+        f = self.model.log_posterior
+        results = self.pool.map(f, coords) if self.pool else [f(c) for c in coords]
+        initial = not self.started
+        self.started = True
+        for r in results:
+            rec = dict(zip(self.names, map(float, r[1:])))
+            rec.update(self.model.fixed)   # keep the file self-describing
+            rec["log_post"] = float(r[0])
+            rec["step"] = 0 if initial else self.step
+            rec["accepted"] = initial   # initial walkers are the chain start
+            if not initial:
+                self._pending.append(len(self.rows))
+            self.rows.append(rec)
+        return results
+
+    def close_step(self, chain_coords):
+        """Mark which of this step's proposals the walkers moved to."""
+        chain = {tuple(c) for c in np.asarray(chain_coords)}
+        free = self.model.free
+        for i in self._pending:
+            rec = self.rows[i]
+            if tuple(rec[n] for n in free) in chain:
+                rec["accepted"] = True
+        self._pending = []
+        self.step += 1
+
+
 def run_scan(model, nwalkers=64, nsteps=400, nproc=None, seed=0,
              out="results/scan.parquet", progress=True, flush_every=20,
              init_max_tries=200):
-    """Run the MCMC and stream all evaluated points to a Parquet file.
+    """Run the MCMC and stream every proposal to a Parquet file.
 
-    Every proposed point that reaches a finite log-posterior is recorded (not
-    just the thinned chain), which is what we want for mapping the allowed region.
+    Each row is one log-posterior evaluation, with `stage` (0 outside box,
+    1 theory-rejected, 2 SPheno-failed, 3 evaluated), `step` (0 = initial
+    walkers) and `accepted` (True if a walker moved there). The chain itself is
+    the accepted rows; rejected ones map what each cut excludes.
     """
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     rng = np.random.default_rng(seed)
@@ -47,25 +94,22 @@ def run_scan(model, nwalkers=64, nsteps=400, nproc=None, seed=0,
     from multiprocessing import Pool
     pool = Pool(nproc) if (nproc is None or nproc > 1) else None
     try:
+        rec = _ProposalRecorder(model, pool)
         sampler = emcee.EnsembleSampler(
-            nwalkers, model.ndim, model.log_posterior,
-            pool=pool, blobs_dtype=[(n, float) for n in names])
-        rows, step = [], 0
+            nwalkers, model.ndim, rec, vectorize=True,
+            blobs_dtype=[(n, float) for n in names])
         for state in tqdm(sampler.sample(p0, iterations=nsteps, store=False),
                           total=nsteps, disable=not progress, desc="mcmc"):
-            step += 1
-            logprob = np.atleast_1d(state.log_prob)
-            for w, blob in enumerate(state.blobs):
-                rec = {n: float(blob[n]) for n in names}
-                rec.update(model.fixed)   # keep the file self-describing
-                rec["log_post"] = float(logprob[w])
-                rec["step"] = step
-                rows.append(rec)
-            if step % flush_every == 0:
-                _write(rows, out)
-        _write(rows, out)
+            rec.close_step(state.coords)
+            if rec.step % flush_every == 0:
+                _write(rec.rows, out)
+        _write(rec.rows, out)
+        rows = rec.rows
         n_eval = sum(r["stage"] == 3 for r in rows)
-        print(f"{len(rows)} proposals, {n_eval} evaluated (reached SPheno+STU); wrote {out}")
+        n_acc = sum(r["accepted"] and r["step"] > 0 for r in rows)
+        n_prop = sum(r["step"] > 0 for r in rows)
+        print(f"{n_prop} proposals ({n_acc} accepted, {100*n_acc/max(n_prop,1):.1f}%), "
+              f"{n_eval} reached SPheno+STU; wrote {out}")
         return sampler
     finally:
         if pool is not None:

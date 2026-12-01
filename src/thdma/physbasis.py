@@ -10,10 +10,10 @@ Conventions (arXiv:2212.14788 eqs. (1), (2), (5), (6)):
 Free parameters (physical basis). Following the paper, the five quartics
 l1..l5 are DERIVED from the masses and angles; the extra 2HDM knob is lam5
 (equivalently M^2 = m12^2/(sb cb) = M_A0^2 + lam5 v^2). The +a sector adds the
-lighter CP-odd mass m_a, the mixing sin(theta), and lamP1, lamP2, lama:
+mostly-singlet CP-odd mass m_a, the mixing sin(theta), and lamP1, lamP2, lama:
 
-    tanb, cba=cos(beta-alpha), mh, mH, mHc, mA (heavier CP-odd),
-    ma (lighter CP-odd), sintheta, lam5, lamP1, lamP2, lama.
+    tanb, cba=cos(beta-alpha), mh, mH, mHc, mA (mostly-doublet CP-odd),
+    ma (mostly-singlet CP-odd; either ordering allowed), sintheta, lam5, lamP1, lamP2, lama.
 
 The CP-odd mass that enters the 2HDM relations is the unmixed
 M_A0^2 = cos^2(theta) mA^2 + sin^2(theta) ma^2;  (A0, a0)^T = R(theta) (A, a)^T.
@@ -34,9 +34,9 @@ class PhysicalPoint:
     cba: float          # cos(beta - alpha), with sin(beta - alpha) > 0
     mh: float
     mH: float
-    mA: float           # heavier CP-odd (mostly doublet) state
+    mA: float           # mostly-doublet CP-odd state (label by content, not mass)
     mHc: float
-    ma: float           # lighter CP-odd (mostly singlet) state
+    ma: float           # mostly-singlet CP-odd state (may be heavier than mA)
     sintheta: float
     lam5: float         # the extra 2HDM knob (<-> M^2 <-> m12^2)
     lamP1: float

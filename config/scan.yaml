@@ -1,11 +1,11 @@
 # 2HDM+a parameter scan (MCMC). A field is either a fixed value or a [min, max] range.
 # Masses in GeV. lam5 is the extra 2HDM knob; the quartics are solved analytically.
 parameters:
-  tanb:     10.0                # fijo
+  tanb:     [1.0, 10.0]
   mH:       [300.0, 1200.0]
-  mA:       [300.0, 1200.0]     # heavier CP-odd (mostly doublet)
+  mA:       [300.0, 1200.0]     # CP-odd, mostly doublet (label by content, not mass)
   mHc:      [300.0, 1200.0]
-  ma:       [100.0, 800.0]      # lighter CP-odd (mostly singlet a)
+  ma:       [100.0, 800.0]      # CP-odd, mostly singlet a (may be heavier than mA)
   sintheta: [0.0, 0.7]
   lam5:     [-5.0, 2.0]
   lamP1:    [0.0, 4.0]
@@ -39,4 +39,4 @@ mcmc:
   seed:     0
   init_max_tries: 8000          # intentos por walker al inicializar; subir si el
                                 # corte teorico deja poca fraccion viable (p.ej. tanb alto)
-  out:      results/scan_tanb10.parquet
+  out:      results/scan.parquet

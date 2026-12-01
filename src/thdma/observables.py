@@ -13,8 +13,8 @@ class Observables:
     mh: float          # loop-corrected 125-like scalar
     mH: float
     mHc: float
-    m_Ah2: float       # lighter CP-odd (mostly singlet a)
-    m_Ah3: float       # heavier CP-odd
+    m_Ah2: float       # lighter CP-odd mass eigenstate (by mass, not content; see za_a2)
+    m_Ah3: float       # heavier CP-odd mass eigenstate
     za_a2: float       # a0 admixture of Ah2 = Z^A_{2,a0}
     za_a3: float       # a0 admixture of Ah3
     mchi: float
