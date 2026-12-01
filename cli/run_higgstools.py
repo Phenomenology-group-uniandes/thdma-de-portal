@@ -75,6 +75,10 @@ def main():
     ap.add_argument("--max-points", type=int, default=None, help="random subset, for tests")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out")
+    ap.add_argument("--mchi", type=float, default=None,
+                    help="override the DM mass of every point (m_chi does not change theory, S,T,U or flavour)")
+    ap.add_argument("--subset", default=None,
+                    help="earlier run_higgstools.py output: keep only its points allowed by flavour at xi = 0")
     a = ap.parse_args()
 
     full = yaml.safe_load(open(a.config))
@@ -83,6 +87,13 @@ def main():
     out = a.out or os.path.join(REPO, cfg.get("out", "results/higgstools.parquet"))
     df = (pl.read_parquet(a.parquet).with_row_index("pid")
             .filter(pl.col("stage") >= 3))
+    if a.subset:
+        fl_max = (flav_cfg or {}).get("chi2_max", 7.815)
+        keep = (pl.read_parquet(a.subset).filter((pl.col("xi") == 0) & (pl.col("chi2_flav") <= fl_max))
+                  .select(pl.col("pid").cast(df["pid"].dtype)))
+        df = df.join(keep, on="pid")
+    if a.mchi is not None:
+        df = df.with_columns(pl.lit(a.mchi).alias("mchi"))
     if a.max_points and a.max_points < df.height:
         df = df.sample(a.max_points, seed=a.seed)
     rows_in = df.select(["pid", *PHYS_FIELDS]).to_dicts()
