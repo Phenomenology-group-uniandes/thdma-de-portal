@@ -1,30 +1,117 @@
 {
-  "_comment": "Type-II 2HDM+a + DE portal. Masses in GeV. 2HDM+a parameters are the canonically normalised (effective) ones; DE parameters: C5, Lambda5 [GeV], cs2, kappa, Za. Common choices follow the LHC DM WG 2HDM+a benchmark (tanb=1, sin(theta)=0.35, lam3=lamP1=lamP2=3) and the paper (mchi=100, g_chi = ychi cos(theta) = 0.25; with tanb=1, sin(theta)=0.35 also g_t ~ 0.25).",
+  "_comment": "Type-II 2HDM+a + DE portal. Masses in GeV. 2HDM+a parameters are the canonically normalised (effective) ones; DE parameters: C5, Lambda5 [GeV], cs2, kappa, Za. 2HDM+a parameters selected by cli/select_benchmarks.py from results/dense_test: each point passes theory, S,T,U, flavour, HiggsBounds and HiggsSignals at xi = 0 and xi = 0.0001 GeV^-2, has sin(theta) >= 0.2 and is the most comfortably allowed point near its target m_a. DE inputs and roles kept from the previous benchmarks.",
   "defaults": {
-    "tanb": 1.0, "cba": 0.0, "mh": 125.1,
-    "sintheta": 0.35, "lam5": -2.0, "lamP1": 3.0, "lamP2": 3.0, "lama": 3.0,
-    "mchi": 100.0, "ychi": 0.2669,
-    "C5": 1.0, "Lambda5": 10000.0, "cs2": 1.0, "kappa": 1.0, "Za": 1.0
+    "C5": 1.0,
+    "Lambda5": 10000.0,
+    "cs2": 1.0,
+    "kappa": 1.0,
+    "Za": 1.0
   },
   "points": {
-    "P1_quintessence_ma365": {
-      "ma": 365.0, "mA": 600.0, "mH": 600.0, "mHc": 600.0
+    "P1_quintessence_ma373": {
+      "tanb": 5.373851,
+      "cba": 0.002022,
+      "mh": 125.1,
+      "mH": 474.787795,
+      "mA": 654.308779,
+      "mHc": 633.991496,
+      "ma": 372.693374,
+      "sintheta": 0.42777,
+      "lam5": -2.669569,
+      "lamP1": 1.974622,
+      "lamP2": 1.544438,
+      "lama": 1.692321,
+      "mchi": 100.0,
+      "ychi": 0.3,
+      "C5": 1.0,
+      "Lambda5": 10000.0,
+      "cs2": 1.0,
+      "kappa": 1.0,
+      "Za": 1.0
     },
-    "P2_kessence_cs2_0p1_ma365": {
-      "ma": 365.0, "mA": 600.0, "mH": 600.0, "mHc": 600.0,
-      "cs2": 0.1
+    "P2_kessence_cs2_0p1_ma373": {
+      "tanb": 5.373851,
+      "cba": 0.002022,
+      "mh": 125.1,
+      "mH": 474.787795,
+      "mA": 654.308779,
+      "mHc": 633.991496,
+      "ma": 372.693374,
+      "sintheta": 0.42777,
+      "lam5": -2.669569,
+      "lamP1": 1.974622,
+      "lamP2": 1.544438,
+      "lama": 1.692321,
+      "mchi": 100.0,
+      "ychi": 0.3,
+      "C5": 1.0,
+      "Lambda5": 10000.0,
+      "cs2": 0.1,
+      "kappa": 1.0,
+      "Za": 1.0
     },
-    "P3_kessence_cs2_0p01_kappa0p5_Za0p8_ma365": {
-      "ma": 365.0, "mA": 600.0, "mH": 600.0, "mHc": 600.0,
-      "cs2": 0.01, "kappa": 0.5, "Za": 0.8
+    "P3_kessence_cs2_0p01_kappa0p5_Za0p8_ma373": {
+      "tanb": 5.373851,
+      "cba": 0.002022,
+      "mh": 125.1,
+      "mH": 474.787795,
+      "mA": 654.308779,
+      "mHc": 633.991496,
+      "ma": 372.693374,
+      "sintheta": 0.42777,
+      "lam5": -2.669569,
+      "lamP1": 1.974622,
+      "lamP2": 1.544438,
+      "lama": 1.692321,
+      "mchi": 100.0,
+      "ychi": 0.3,
+      "C5": 1.0,
+      "Lambda5": 10000.0,
+      "cs2": 0.01,
+      "kappa": 0.5,
+      "Za": 0.8
     },
-    "P4_heavy_ma1000_cs2_0p1": {
-      "ma": 1000.0, "mA": 1200.0, "mH": 1200.0, "mHc": 1200.0,
-      "cs2": 0.1
+    "P4_heavy_ma749_cs2_0p1": {
+      "tanb": 3.077958,
+      "cba": 0.001644,
+      "mh": 125.1,
+      "mH": 891.204496,
+      "mA": 1050.490332,
+      "mHc": 986.154925,
+      "ma": 748.648633,
+      "sintheta": 0.646655,
+      "lam5": -1.97094,
+      "lamP1": 0.550415,
+      "lamP2": 2.754509,
+      "lama": 0.533826,
+      "mchi": 100.0,
+      "ychi": 0.3,
+      "C5": 1.0,
+      "Lambda5": 10000.0,
+      "cs2": 0.1,
+      "kappa": 1.0,
+      "Za": 1.0
     },
-    "P5_light_ma250_cs2_0p05": {
-      "ma": 250.0, "mA": 500.0, "mH": 500.0, "mHc": 500.0,
-      "cs2": 0.05
+    "P5_light_ma261_cs2_0p05": {
+      "tanb": 2.934923,
+      "cba": 0.004063,
+      "mh": 125.1,
+      "mH": 614.147927,
+      "mA": 774.268811,
+      "mHc": 734.660135,
+      "ma": 261.143083,
+      "sintheta": 0.391242,
+      "lam5": -2.917321,
+      "lamP1": 2.756161,
+      "lamP2": 1.137897,
+      "lama": 1.793638,
+      "mchi": 100.0,
+      "ychi": 0.3,
+      "C5": 1.0,
+      "Lambda5": 10000.0,
+      "cs2": 0.05,
+      "kappa": 1.0,
+      "Za": 1.0
     }
   }
 }
