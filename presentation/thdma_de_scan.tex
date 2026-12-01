@@ -10,8 +10,6 @@
   arr/.style={-{Stealth[length=2mm]}, thick},
   lab/.style={font=\tiny\itshape, text=gray!70!black}}
 \newcommand{\Lag}{\mathcal{L}}
-% factor 4 w.r.t. the paper draft v2 in Gamma(a -> phi phi): marked until confirmed
-\newcommand{\tocheck}[1]{{\color{red}#1}}
 \graphicspath{{../docs/figs/}}
 \newcommand{\fig}[2][0.32]{\includegraphics[width=#1\textwidth]{#2}}
 
@@ -88,7 +86,7 @@ its decay pattern is the observable.}
 \[
 \Lag_5=\frac{C_5}{\Lambda_5}\,a^0\,(\partial\phi)^2
 \quad\Longrightarrow\quad
-\Gamma(P_k\to\phi\phi)=\frac{\xi}{\tocheck{128}\pi}\,|Z^A_{k,a^0}|^2\,m_k^3,
+\Gamma(P_k\to\phi\phi)=\frac{\xi}{128\pi}\,|Z^A_{k,a^0}|^2\,m_k^3,
 \qquad
 \boxed{\ \xi\equiv\frac{C_5^2}{Z_a\Lambda_5^2}\,\frac{(1+c_s^2)^2}{\kappa^2c_s^3}\ }
 \]
@@ -100,7 +98,7 @@ its decay pattern is the observable.}
         colliders bound $\xi$, each DE model is a curve $\xi(c_s^2,\kappa)$.
   \item $\phi$ is stable and has no EW charge: it is invisible and does not touch $S,T,U$.
 \end{itemize}
-\footnotesize\tocheck{Red: normalization $4\times$ the paper draft (missing factor 2 in $\mathcal M$), to confirm.}
+\footnotesize Normalization: $\mathcal M=2g\,(p_1\!\cdot p_2)$ from the two contractions of the identical $\phi$'s; cross-check: $h\to G^0G^0$ in the SM.
 \end{frame}
 
 \begin{frame}{What values of $\xi$ make sense?}
@@ -367,7 +365,6 @@ four-momentum, whether it is $\chi\bar\chi$ or $\phi\phi$: the same $E_T^{\rm mi
 \textbf{Next}
 \begin{itemize}\small
   \item Dark matter: relic density and Fermi-LAT (micrOMEGAs from the SARAH output); scan $m_\chi$, $y_\chi$.
-  \item \tocheck{Fix the normalization of $\Gamma(a\to\phi\phi)$ (factor 4 vs the draft).}
   \item EFT validity off shell ($\sqrt{\hat s}<\Lambda_5$).
   \item Benchmarks in the window and kinematic deformations at colliders.
 \end{itemize}
