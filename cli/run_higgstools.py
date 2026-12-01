@@ -82,7 +82,7 @@ def main():
     flav_cfg = full.get("flavour")
     out = a.out or os.path.join(REPO, cfg.get("out", "results/higgstools.parquet"))
     df = (pl.read_parquet(a.parquet).with_row_index("pid")
-            .filter(pl.col("stage") == 3))
+            .filter(pl.col("stage") >= 3))
     if a.max_points and a.max_points < df.height:
         df = df.sample(a.max_points, seed=a.seed)
     rows_in = df.select(["pid", *PHYS_FIELDS]).to_dicts()
