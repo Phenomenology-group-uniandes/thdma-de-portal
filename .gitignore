@@ -14,7 +14,7 @@ __pycache__/
 
 # Generated output
 results/
-points/out/s
+points/
 presentation/*.aux
 presentation/*.log
 presentation/*.nav
