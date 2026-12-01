@@ -43,7 +43,7 @@ plt.rcParams.update({
 def load(path, min_stage=3):
     """Points with stage >= min_stage (0 outside box, 1 theory-rejected,
     2 SPheno-failed, 3 evaluated). chi2_stu is NaN where S,T,U do not exist."""
-    df = pl.read_parquet(path).filter(pl.col("stage") >= min_stage)
+    df = pl.read_parquet(path).with_row_index("pid").filter(pl.col("stage") >= min_stage)
     chi2 = np.array([stu.chi2(s, t, u) if s is not None and np.isfinite(s) else np.nan
                      for s, t, u in df.select(["S", "T", "U"]).iter_rows()])
     df = df.with_columns(pl.Series("chi2_stu", chi2))
@@ -109,6 +109,14 @@ def main():
                     help="one subfolder per cumulative cut (box, theory, SPheno, S,T,U) "
                          "with identical axes and colour scales; needs a scan that records "
                          "every proposal")
+    ap.add_argument("--higgstools", help="output of cli/run_higgstools.py: adds stages "
+                    "5 (HiggsBounds) and 6 (HiggsSignals), one folder per xi value")
+    ap.add_argument("--xi-label", default="noDE",
+                    help="which xi of the --higgstools file to use for stages 4-5 (default: no DE)")
+    ap.add_argument("--flav-chi2-max", type=float, default=7.815,
+                    help="flavour chi2 cut for the flavour stage (95%% CL, 3 dof)")
+    ap.add_argument("--hs-dchi2-max", type=float, default=6.18,
+                    help="chi2_HS - chi2_HS(SM) cut for the HiggsSignals stage")
     a = ap.parse_args()
     fmts = ["pdf", "png"] if a.format == "both" else [a.format]
     os.makedirs(a.out, exist_ok=True)
@@ -116,19 +124,44 @@ def main():
     if a.stages:
         df = load(a.parquet, min_stage=1)
         layers = [
-            ("1_caja",    "Caja (rangos del escaneo)",  df),
-            ("2_teoria",  "+ unitariedad y BFB",         df.filter(pl.col("stage") >= 2)),
-            ("3_spheno",  "+ SPheno (sin taquiones)",    df.filter(pl.col("stage") == 3)),
-            ("4_stu",     "+ S,T,U (95% CL)",            df.filter(pl.col("chi2_stu") <= CHI2_95)),
+            ("1_box",     "Scan box (parameter ranges)", df),
+            ("2_theory",  "+ unitarity and BFB",         df.filter(pl.col("stage") >= 2)),
+            ("3_stu",     "+ S,T,U (95% CL)",            df.filter(pl.col("chi2_stu") <= CHI2_95)),
         ]
+        if not a.higgstools and "hb_allowed" in df.columns and (df["stage"] == 4).any():
+            # scan with HiggsTools blobs (scan_mcmc.py --no-hb-cut --no-hs): stages from the blob
+            stu_ok = layers[-1][2]
+            if "chi2_flav" in stu_ok.columns:
+                stu_ok = stu_ok.filter(pl.col("chi2_flav") <= a.flav_chi2_max)
+                layers.append(("4_flavour", "+ flavour (B physics)", stu_ok))
+            hb = stu_ok.filter(pl.col("stage") == 4)
+            layers += [("5_hb", "+ HiggsBounds", hb),
+                       ("6_hs", "+ HiggsSignals", hb.filter(pl.col("hs_dchi2") <= a.hs_dchi2_max))]
+        if a.higgstools:
+            ht = pl.read_parquet(a.higgstools)
+            stu_ok = layers[-1][2]
+            h = ht.filter(pl.col("xi_label") == a.xi_label)
+            if h.height == 0:
+                raise SystemExit(f"xi label {a.xi_label!r} not in {a.higgstools}: "
+                                 f"{sorted(ht['xi_label'].unique())}")
+            if "chi2_flav" in h.columns:
+                fl = h.filter(pl.col("chi2_flav") <= a.flav_chi2_max).select("pid")
+                stu_ok = stu_ok.join(fl, on="pid")
+                layers.append(("4_flavour", "+ flavour (B physics)", stu_ok))
+            hb = stu_ok.join(h.filter(pl.col("hb_allowed")).select("pid", "hs_dchi2"), on="pid")
+            hs = hb.filter(pl.col("hs_dchi2") <= a.hs_dchi2_max)
+            tag = "" if h["xi"][0] == 0 else f" ($\\xi$ = {h['xi'][0]:.1e})"
+            n = len(layers)
+            layers += [(f"{n + 1}_hb", "+ HiggsBounds" + tag, hb),
+                       (f"{n + 2}_hs", "+ HiggsSignals" + tag, hs)]
         for name, _, d in layers:
-            print(f"{name:10s} {d.height:8d} puntos")
+            print(f"{name:24s} {d.height:8d} points")
     else:
         df = load(a.parquet)
         al = df.filter(pl.col("chi2_stu") <= CHI2_95)
-        print(f"stage3 = {df.height}   permitidos 95% = {al.height} ({100*al.height/df.height:.1f}%)")
+        print(f"stage>=3 = {df.height}   allowed 95% = {al.height} ({100*al.height/df.height:.1f}%)")
         layers = [("", None, al)]
-    al = layers[-1][2]
+    al = next(d for n, _, d in layers if n in ("3_stu", ""))
     ref = layers[0][2]   # widest set: fixes axes and colour ranges in stage mode
 
     MH, MA, MHC = r"$M_H$ [GeV]", r"$M_A$ [GeV]", r"$M_{H^\pm}$ [GeV]"
@@ -180,17 +213,17 @@ def main():
 
     for s in specs:
         if constant(s["xc"]) or constant(s["yc"]):
-            print("omitido (fijo):", os.path.basename(s["out"]))
+            print("skipped (fixed):", os.path.basename(s["out"]))
             continue
         if constant(s["cc"]):
             # pick an informative colour variable that is not already on an axis
             fb = next((c for c in ("sintheta", "lam5", "ma", "mH", "mA")
                        if c not in (s["xc"], s["yc"]) and not constant(c)), None)
             if fb is None:
-                print("omitido (sin color util):", os.path.basename(s["out"]))
+                print("skipped (no useful colour):", os.path.basename(s["out"]))
                 continue
             s = {**s, "cc": fb, "cl": LABEL[fb], "csym": False, "cmap": cmc.batlow}
-            print(f"  recoloreado por {fb}:", os.path.basename(s["out"]))
+            print(f"  recoloured by {fb}:", os.path.basename(s["out"]))
         if a.stages:
             pad = lambda v: (np.nanmin(v) - 0.03 * np.ptp(v), np.nanmax(v) + 0.03 * np.ptp(v))
             xv, yv, cv = (ref[s[k]].drop_nans().drop_nulls().to_numpy() for k in ("xc", "yc", "cc"))
@@ -207,7 +240,7 @@ def main():
             od = os.path.join(a.out, name)
             os.makedirs(od, exist_ok=True)
             figure(d, fmts=fmts, **{**s, "out": os.path.join(od, s["out"])}, **fixed, title=title)
-        print("escrito:", s["out"], "." + "/.".join(fmts))
+        print("wrote:", s["out"], "." + "/.".join(fmts))
 
 
 if __name__ == "__main__":
