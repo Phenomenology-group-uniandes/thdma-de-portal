@@ -4,12 +4,13 @@
 SARAH declares MFchi as a scalar in the main code but as a length-1 array in
 CalculateMFchi[EffPot], in the one-loop mass routine and in the output writer,
 which gfortran rejects (rank mismatch).  Make every use consistent with a scalar.
-Usage: patch_spheno_1x1.py <SPheno model dir>
+Usage: patch_spheno_1x1.py <SPheno model dir> [MODEL (default THDMaII)]
 """
 import re
 import sys
 
-path = f"{sys.argv[1]}/TreeLevelMasses_THDMaII.f90"
+MODEL = sys.argv[2] if len(sys.argv) > 2 else "THDMaII"
+path = f"{sys.argv[1]}/TreeLevelMasses_{MODEL}.f90"
 src = open(path).read()
 
 
@@ -28,9 +29,9 @@ open(path, "w").write(new)
 
 d = sys.argv[1]
 edits = {
-    f"{d}/LoopMasses_THDMaII.f90": [(r"^MFchi = MFchi_1L\s*$", "MFchi = MFchi_1L(1)"),
+    f"{d}/LoopMasses_{MODEL}.f90": [(r"^MFchi = MFchi_1L\s*$", "MFchi = MFchi_1L(1)"),
                                      (r"^MFchi2 = MFchi2_1L\s*$", "MFchi2 = MFchi2_1L(1)")],
-    f"{d}/InputOutput_THDMaII.f90": [(r"If \(MFchi\(1\)\.Gt\.", "If (MFchi.Gt.")],
+    f"{d}/InputOutput_{MODEL}.f90": [(r"If \(MFchi\(1\)\.Gt\.", "If (MFchi.Gt.")],
 }
 for f, reps in edits.items():
     txt = open(f).read()
