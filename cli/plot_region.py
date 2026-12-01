@@ -40,9 +40,12 @@ plt.rcParams.update({
 })
 
 
-def load(path):
-    df = pl.read_parquet(path).filter(pl.col("stage") == 3)
-    chi2 = np.array([stu.chi2(s, t, u) for s, t, u in df.select(["S", "T", "U"]).iter_rows()])
+def load(path, min_stage=3):
+    """Points with stage >= min_stage (0 outside box, 1 theory-rejected,
+    2 SPheno-failed, 3 evaluated). chi2_stu is NaN where S,T,U do not exist."""
+    df = pl.read_parquet(path).filter(pl.col("stage") >= min_stage)
+    chi2 = np.array([stu.chi2(s, t, u) if s is not None and np.isfinite(s) else np.nan
+                     for s, t, u in df.select(["S", "T", "U"]).iter_rows()])
     df = df.with_columns(pl.Series("chi2_stu", chi2))
     for a, b, name in [("mHc", "mH", "dmHc_mH"), ("mHc", "mA", "dmHc_mA"), ("mH", "mHc", "dmH_mHc")]:
         if a in df.columns and b in df.columns:
@@ -51,15 +54,19 @@ def load(path):
 
 
 def figure(df, xc, yc, cc, xl, yl, cl, out, fmts,
-           logx=False, logy=False, logc=False, cmap=cmc.batlow, csym=False):
+           logx=False, logy=False, logc=False, cmap=cmc.batlow, csym=False,
+           xlim=None, ylim=None, clim=None, title=None):
     x, y, c = df[xc].to_numpy(), df[yc].to_numpy(), df[cc].to_numpy()
     fig, ax = plt.subplots(figsize=(6.2, 4.6))
     kw = {}
+    lo, hi = clim if clim is not None else (np.nanmin(c), np.nanmax(c))
     if logc:
-        kw["norm"] = LogNorm(vmin=max(c.min(), 1e-3), vmax=c.max())
+        kw["norm"] = LogNorm(vmin=max(lo, 1e-3), vmax=hi)
     elif csym:
-        m = np.abs(c).max()
+        m = max(abs(lo), abs(hi))
         kw["vmin"], kw["vmax"] = -m, m
+    else:
+        kw["vmin"], kw["vmax"] = lo, hi
     sc = ax.scatter(x, y, c=c, s=7, cmap=cmap, alpha=0.75, linewidths=0, rasterized=True, **kw)
     cb = fig.colorbar(sc, ax=ax, pad=0.02)
     cb.set_label(cl)
@@ -78,6 +85,12 @@ def figure(df, xc, yc, cc, xl, yl, cl, out, fmts,
     if logc:
         cb.ax.yaxis.set_major_formatter(plain)
         cb.ax.yaxis.set_minor_formatter(plain)
+    if xlim is not None:
+        ax.set_xlim(*xlim)
+    if ylim is not None:
+        ax.set_ylim(*ylim)
+    if title:
+        ax.set_title(title, fontsize=12)
     ax.grid(True)
     ax.set_axisbelow(True)
     fig.tight_layout()
@@ -92,13 +105,31 @@ def main():
     ap.add_argument("parquet", nargs="?", default="results/scan_region.parquet")
     ap.add_argument("--out", default="results/figs")
     ap.add_argument("--format", default="both", choices=["pdf", "png", "both"])
+    ap.add_argument("--stages", action="store_true",
+                    help="one subfolder per cumulative cut (box, theory, SPheno, S,T,U) "
+                         "with identical axes and colour scales; needs a scan that records "
+                         "every proposal")
     a = ap.parse_args()
     fmts = ["pdf", "png"] if a.format == "both" else [a.format]
     os.makedirs(a.out, exist_ok=True)
 
-    df = load(a.parquet)
-    al = df.filter(pl.col("chi2_stu") <= CHI2_95)
-    print(f"stage3 = {df.height}   permitidos 95% = {al.height} ({100*al.height/df.height:.1f}%)")
+    if a.stages:
+        df = load(a.parquet, min_stage=1)
+        layers = [
+            ("1_caja",    "Caja (rangos del escaneo)",  df),
+            ("2_teoria",  "+ unitariedad y BFB",         df.filter(pl.col("stage") >= 2)),
+            ("3_spheno",  "+ SPheno (sin taquiones)",    df.filter(pl.col("stage") == 3)),
+            ("4_stu",     "+ S,T,U (95% CL)",            df.filter(pl.col("chi2_stu") <= CHI2_95)),
+        ]
+        for name, _, d in layers:
+            print(f"{name:10s} {d.height:8d} puntos")
+    else:
+        df = load(a.parquet)
+        al = df.filter(pl.col("chi2_stu") <= CHI2_95)
+        print(f"stage3 = {df.height}   permitidos 95% = {al.height} ({100*al.height/df.height:.1f}%)")
+        layers = [("", None, al)]
+    al = layers[-1][2]
+    ref = layers[0][2]   # widest set: fixes axes and colour ranges in stage mode
 
     MH, MA, MHC = r"$M_H$ [GeV]", r"$M_A$ [GeV]", r"$M_{H^\pm}$ [GeV]"
     MAL, TB, ST = r"$M_a$ [GeV]", r"$\tan\beta$", r"$\sin\theta$"
@@ -107,7 +138,7 @@ def main():
     CBA = r"$\cos(\beta-\alpha)$"
     DH_HC = r"$M_H-M_{H^\pm}$ [GeV]"
 
-    p = lambda n: os.path.join(a.out, n)
+    p = lambda n: n
     specs = [
         # mass-mass planes, coloured by tan(beta)   [paper: mH_mA, mA_mHp, mH_mHp]
         dict(xc="mH", yc="mA",  cc="tanb", xl=MH,  yl=MA,  cl=TB, out=p("mH_mA")),
@@ -132,9 +163,9 @@ def main():
         dict(xc="ma", yc="lam5",     cc="sintheta", xl=MAL, yl=r"$\lambda_5$", cl=ST,
              out=p("ma_lam5")),
         # departure from alignment: the cos(beta-alpha)-tan(beta) funnel and its mass dependence
-        dict(xc="cba", yc="tanb", cc="mH",  xl=CBA, yl=TB, cl=MH,  out=p("cba_tB"), logy=True),
+        dict(xc="cba", yc="tanb", cc="mH",  xl=CBA, yl=TB, cl=MH,  out=p("cba_tB")),
         dict(xc="cba", yc="tanb", cc="dmH_mHc", xl=CBA, yl=TB, cl=DH_HC, out=p("cba_tB_dmH"),
-             logy=True, cmap=cmc.vik, csym=True),
+             cmap=cmc.vik, csym=True),
         dict(xc="mH",  yc="cba",  cc="tanb", xl=MH, yl=CBA, cl=TB, out=p("mH_cba"), logc=True),
         dict(xc="cba", yc="lam1", cc="tanb", xl=CBA, yl=r"$\lambda_1$", cl=TB, out=p("cba_lam1"),
              logc=True),
@@ -160,8 +191,23 @@ def main():
                 continue
             s = {**s, "cc": fb, "cl": LABEL[fb], "csym": False, "cmap": cmc.batlow}
             print(f"  recoloreado por {fb}:", os.path.basename(s["out"]))
-        figure(al, fmts=fmts, **s)
-        print("escrito:", os.path.basename(s["out"]), "." + "/.".join(fmts))
+        if a.stages:
+            pad = lambda v: (np.nanmin(v) - 0.03 * np.ptp(v), np.nanmax(v) + 0.03 * np.ptp(v))
+            xv, yv, cv = (ref[s[k]].drop_nans().drop_nulls().to_numpy() for k in ("xc", "yc", "cc"))
+            fixed = dict(xlim=pad(xv), ylim=pad(yv), clim=(cv.min(), cv.max()))
+            if s.get("logy"):
+                fixed["ylim"] = (yv.min() / 1.05, yv.max() * 1.05)
+            if s.get("logx"):
+                fixed["xlim"] = (xv.min() / 1.05, xv.max() * 1.05)
+        else:
+            fixed = {}
+        for name, title, d in layers:
+            if d.height == 0:
+                continue
+            od = os.path.join(a.out, name)
+            os.makedirs(od, exist_ok=True)
+            figure(d, fmts=fmts, **{**s, "out": os.path.join(od, s["out"])}, **fixed, title=title)
+        print("escrito:", s["out"], "." + "/.".join(fmts))
 
 
 if __name__ == "__main__":
