@@ -10,10 +10,11 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ipynb_checkpoints/
+.vscode/
 
 # Generated output
 results/
-points/out/
+points/out/s
 presentation/*.aux
 presentation/*.log
 presentation/*.nav
