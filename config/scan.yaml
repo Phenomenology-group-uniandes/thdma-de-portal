@@ -92,10 +92,11 @@ higgstools:
 
 # Orchestrator (cli/run_pipeline.py): scan -> post-processing -> figures, in order.
 pipeline:
+  model: THDMaI                   # THDMaI = type I, THDMaII = type II (SARAH/SPheno model; exported as THDMA_MODEL)
   spheno_dir: ~/HEP/SPheno-4.0.8   # exported as SPHENO_DIR for every step
   nproc: 24
-  results_dir: results            # each run writes to <results_dir>/<mode>_<size>/
-  figs_dir: docs/figs             # figures go to <figs_dir>/<mode>_<size>/{stages,deformation,xi}
+  results_dir: results            # each run writes to <results_dir>/<type>/<mode>_<size>/
+  figs_dir: docs/figs             # figures go to <figs_dir>/<type>/<mode>_<size>/{stages,deformation,xi}
   sizes:
     test: {nwalkers: 64,  nsteps: 600}
     full: {nwalkers: 128, nsteps: 5000}

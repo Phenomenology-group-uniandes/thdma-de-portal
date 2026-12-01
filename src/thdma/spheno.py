@@ -1,4 +1,7 @@
-"""Process-safe SPheno runner for the THDMaII model.
+"""Process-safe SPheno runner for the 2HDM+a models (THDMaII = type II, THDMaI = type I).
+
+The model is chosen with the THDMA_MODEL environment variable (default THDMaII);
+cli/run_pipeline.py sets it from config -> pipeline.model.
 
 Each evaluation runs in its own temporary directory, so many instances can run
 in parallel (an emcee Pool, a process pool, ...). This is the key difference
@@ -14,8 +17,9 @@ from . import slha
 from .physbasis import LagrangianPoint
 
 SPHENO_DIR = os.environ.get("SPHENO_DIR", os.path.expanduser("~/HEP/SPheno-4.0.4"))
-DEFAULT_BINARY = os.path.join(SPHENO_DIR, "bin", "SPhenoTHDMaII")
-DEFAULT_TEMPLATE = os.path.join(SPHENO_DIR, "THDMaII", "Input_Files", "LesHouches.in.THDMaII")
+MODEL = os.environ.get("THDMA_MODEL", "THDMaII")
+DEFAULT_BINARY = os.path.join(SPHENO_DIR, "bin", f"SPheno{MODEL}")
+DEFAULT_TEMPLATE = os.path.join(SPHENO_DIR, MODEL, "Input_Files", f"LesHouches.in.{MODEL}")
 
 # SPhenoInput flags overridden with respect to the SARAH template.
 DEFAULT_FLAGS = {
@@ -32,7 +36,7 @@ DEFAULT_FLAGS = {
 
 
 def minpar_from_lagrangian(L: LagrangianPoint) -> dict:
-    """MINPAR entries (index -> value) for SPhenoTHDMaII, from a LagrangianPoint."""
+    """MINPAR entries (index -> value) for SPheno<MODEL>, from a LagrangianPoint."""
     return {1: L.lam1, 2: L.lam2, 3: L.lam3, 4: L.lam4, 5: L.lam5,
             6: L.lamP1, 7: L.lamP2, 8: L.lama, 9: L.M12, 10: L.tanb,
             11: L.bP, 12: L.mP2, 13: L.mchi, 14: L.ychi}
@@ -66,7 +70,7 @@ class SPhenoFailure(Exception):
 
 
 class SPhenoRunner:
-    """Callable wrapper around the SPhenoTHDMaII binary.
+    """Callable wrapper around the SPheno<MODEL> binary.
 
     runner = SPhenoRunner()
     blocks = runner.run(minpar)          # dict of parsed SLHA blocks + 'decays'
@@ -92,7 +96,7 @@ class SPhenoRunner:
         wdir = workdir or tempfile.mkdtemp(prefix="spheno_")
         try:
             inp = os.path.join(wdir, "LesHouches.in")
-            spc = os.path.join(wdir, "SPheno.spc.THDMaII")
+            spc = os.path.join(wdir, f"SPheno.spc.{MODEL}")
             with open(inp, "w") as f:
                 f.write(write_leshouches(self.template, minpar, self.flags))
             try:

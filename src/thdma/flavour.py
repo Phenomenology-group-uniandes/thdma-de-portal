@@ -4,6 +4,9 @@ In the type-II 2HDM the charged Higgs enters b -> s gamma at one loop together
 with the W, giving the well-known bound m_H+- >~ 600 GeV; at low tan(beta)
 B_s -> mu mu and Delta M_s also constrain. HiggsBounds/HiggsSignals contain
 no flavour observables, so this is an independent stage.
+The ratios come from the SPheno binary of the model in use, so the same code
+serves type I (THDMaI), where the H+- couplings scale as 1/tan(beta) and the
+bounds are much weaker, and type II (THDMaII).
 
 We use the ratios R = BR / BR_SM computed by SPheno (keys ending in 1), not the
 absolute values, so that most of the uncertainty of SPheno's lower-order
