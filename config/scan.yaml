@@ -90,3 +90,12 @@ higgstools:
   #   kess_cs2_0p05 9.8611e-07 (P5), kess_cs2_0p01 5.1005e-05 (P3)
   out: results/higgstools.parquet
 
+# Orchestrator (cli/run_pipeline.py): scan -> post-processing -> figures, in order.
+pipeline:
+  spheno_dir: ~/HEP/SPheno-4.0.8   # exported as SPHENO_DIR for every step
+  nproc: 24
+  results_dir: results            # each run writes to <results_dir>/<mode>_<size>/
+  figs_dir: docs/figs             # figures go to <figs_dir>/<mode>_<size>/{stages,deformation,xi}
+  sizes:
+    test: {nwalkers: 64,  nsteps: 600}
+    full: {nwalkers: 128, nsteps: 5000}
