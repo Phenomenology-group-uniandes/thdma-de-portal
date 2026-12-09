@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 6.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 7.
 
 ---
 
@@ -255,3 +255,44 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *What does c_s ≪ 1 do in cosmology?* Dark energy can cluster, like matter does, on scales larger than its sound horizon.
 
 **Idea clave**: w(z) no distingue los modelos; c_s sí. Las ondulaciones son partículas normales con otro cono. Σ = compresibilidad (inercia), κ = rigidez; c_s² = κ/Σ. Σ fija la normalización.
+
+---
+
+## Slide 7 — The portal: a pseudoscalar mediator
+
+**Say**
+
+> The shift symmetry forces dark energy to couple through derivatives.
+> The lowest-dimension operator that couples it to a scalar singlet is C5 over Lambda5, times a-zero, times d-phi squared.
+> It has dimension five.
+>
+> A CP-odd singlet, a-zero, is also the standard portal to dark matter.
+> With a pseudoscalar mediator, direct detection is suppressed by four powers of the momentum transfer, and annihilation is s-wave.
+> So the same particle can connect both dark sectors.
+>
+> A gauge singlet cannot couple to quarks directly.
+> It needs a partner in the visible sector: it mixes with the CP-odd scalar A-zero of a two-Higgs-doublet model.
+> This is the 2HDM plus a, a benchmark model of the LHC dark-matter program.
+>
+> The diagram summarizes the structure.
+> The visible sector talks to the mediator only through the mixing angle theta.
+> The mediator couples to dark matter with y chi, and to dark energy with two effective couplings, C5 over Lambda5 and C8 over Lambda8 to the fourth.
+> There is no direct coupling between the Standard Model and the dark sector.
+> Every dark-sector effect at a collider goes through a-zero.
+
+**Read the math as**
+
+- (C₅/Λ₅) a⁰(∂φ)²: "C-five over Lambda-five, a-zero, d-phi squared".
+- q⁴: "q to the fourth", q is the momentum transfer.
+- 2HDM+a: "two H D M plus a".
+- θ: "theta", the mixing angle between a-zero and A-zero.
+- y_χ: "y chi".
+- C₈/Λ₈⁴: "C-eight over Lambda-eight to the fourth".
+
+**If someone asks**
+
+- *Why a pseudoscalar and not a scalar singlet?* A CP-even singlet mixes with the Higgs boson, and the Higgs couplings constrain that mixing strongly. A CP-odd singlet does not mix with h, and it gives momentum-suppressed direct detection.
+- *What does the C8 operator do?* It is dimension eight, with two derivatives of each field. In the dark-energy background it changes the kinetic term of a-zero. This gives the factor Z_a, discussed a few slides later.
+- *Why not couple phi directly to the Higgs?* The operator (∂φ)²|H|² is dimension six, one power higher. With a singlet mediator, the leading coupling is dimension five.
+
+**Idea clave**: un solo mediador, a⁰, conecta el SM (vía θ), la DM (vía y_χ) y la DE (vía C₅/Λ₅ y C₈/Λ₈⁴).
