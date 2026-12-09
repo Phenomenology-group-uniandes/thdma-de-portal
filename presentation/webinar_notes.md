@@ -377,3 +377,15 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Why c_s²/κ in g?* The derivative coupling contains (∂δφ)². In terms of the canonical field this is (∂φ_c)²/Σ, and 1/Σ = c_s²/κ.
 
 **Idea clave**: Z_a solo es una reparametrización; lo que el colisionador ve de la DE es la dependencia en (c_s, κ) del canal φφ.
+
+---
+
+## Slide 10 — The sound-speed-dependent width
+
+*(Script pending. Prepared answers only.)*
+
+**If someone asks**
+
+- *Where does p₁·p₂ = (m²/4)(1 + c_s⁻²) come from?* In the rest frame of a, energy conservation splits the energy equally, so each phi has omega equal to m over two. The phonon dispersion then fixes the momentum, |p| = m/(2 c_s), and the two momenta are opposite. The Minkowski product is omega squared plus p squared, which gives m squared over four, times one plus one over c s squared. For c s equal to one this is m squared over two, the usual massless result.
+- *Is that an average over directions?* No. In a two-body decay at rest, conservation fixes the energies and the size of the momenta; only the direction is free, and p₁·p₂ does not depend on it. The result is exact for every decay.
+- *Which frame is this?* The rest frame of a, assuming that it coincides with the rest frame of the dark-energy background. The dispersion omega = c_s |k| is not Lorentz invariant: the background selects a preferred frame, as air does for sound. In the paper we state two assumptions. First, the background is constant over the region of the interaction; this is fine because the Solar System moves at about ten to the minus three with respect to the CMB. Second, a is not boosted with respect to the preferred frame. If a moves with velocity beta-rel, a correction proportional to beta-rel dot k appears at leading order. It is negligible for beta-rel much smaller than one, for example when a is produced near threshold, as in the dominant production of the Higgs boson.
