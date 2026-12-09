@@ -380,7 +380,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 ---
 
-## Slide 10 — The sound-speed-dependent width
+## Slide 10 — The sound-speed-dependent width (includes ξ)
 
 **Say**
 
@@ -391,24 +391,32 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > In the rest frame of a, p1 dot p2 is m squared over four, times one plus one over c s squared.
 > And the phase space is the acoustic one from before: one over eight pi c s cubed.
 >
-> Putting everything together, we get the width in the box.
-> It is C5 squared over Z_a Lambda5 squared, times G of c s over kappa squared, times m cubed over one hundred twenty-eight pi.
-> G of c s collects the sound-speed dependence: one plus c s squared, squared, over c s cubed. For quintessence, G equals four.
+> Putting everything together, the width is xi over one hundred twenty-eight pi, times m cubed.
+> All the dark-energy parameters enter through one number, xi.
+> Xi is C5 squared over Z_a Lambda5 squared, times one plus c s squared, squared, over kappa squared c s cubed.
 >
 > Each factor has a clear origin.
-> The m cubed comes from the two derivatives: the squared amplitude grows like m to the fourth. This is fixed by the shift symmetry, not by a particular choice of P.
+> The m cubed comes from the two derivatives. This is fixed by the shift symmetry, not by a particular choice of P.
 > The c s to the minus three comes from the phase space, the acoustic volume.
-> The one plus c s squared, squared, comes from the vertex, combined with the field normalization, c s to the fourth over kappa squared.
->
+> The one plus c s squared, squared, comes from the vertex, combined with the field normalization.
 > So a small sound speed enhances the width: for c s squared equal to 0.01, the width is 250 times the quintessence one.
+>
+> Two examples give the scale.
+> For quintessence, with all parameters equal to one, Lambda5 is two over square root of xi.
+> Xi equal to ten to the minus eight, minus six and minus four inverse GeV squared corresponds to Lambda5 of 20 TeV, 2 TeV and 200 GeV.
+> For k-essence with Lambda5 equal to 10 TeV, c s squared equal to 0.01 and kappa equal to one half, xi is about five times ten to the minus five.
+> So a large width does not need a low cutoff. It can come from a small sound speed.
+>
+> Colliders bound xi, and each dark-energy model is a curve in the plane of c s squared and kappa.
 
 **Read the math as**
 
 - a(p) → φ(p₁)φ(p₂): "a of p goes to phi of p-one, phi of p-two".
 - ℳ = 2g (p₁·p₂): "M equals two g, p-one dot p-two".
-- Γ(a → φφ) = (C₅²/(Z_a Λ₅²)) (𝒢(c_s)/κ²) (m_a³/128π): "Gamma of a to phi phi equals C-five squared over Z-a Lambda-five squared, times G of c s over kappa squared, times m-a cubed over one hundred twenty-eight pi".
+- Γ(a → φφ) = ξ m_a³/(128π): "Gamma of a to phi phi equals xi over one hundred twenty-eight pi, times m-a cubed".
+- ξ ≡ (C₅²/(Z_a Λ₅²)) (1+c_s²)²/(κ² c_s³): "xi is C-five squared over Z-a Lambda-five squared, times one plus c s squared, squared, over kappa squared c s cubed".
+- Λ₅ = 2/√ξ: "Lambda-five equals two over square root of xi".
 - |ℳ|² ∝ m⁴: "M squared goes like m to the fourth".
-- 𝒢(c_s) = (1+c_s²)²/c_s³: "G of c s equals one plus c s squared, squared, over c s cubed".
 
 **If someone asks**
 
@@ -416,4 +424,4 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Is that an average over directions?* No. In a two-body decay at rest, conservation fixes the energies and the size of the momenta; only the direction is free, and p₁·p₂ does not depend on it. The result is exact for every decay.
 - *Which frame is this?* The rest frame of a, assuming that it coincides with the rest frame of the dark-energy background. The dispersion omega = c_s |k| is not Lorentz invariant: the background selects a preferred frame, as air does for sound. In the paper we state two assumptions. First, the background is constant over the region of the interaction; this is fine because the Solar System moves at about ten to the minus three with respect to the CMB. Second, a is not boosted with respect to the preferred frame. If a moves with velocity beta-rel, a correction proportional to beta-rel dot k appears at leading order. It is negligible for beta-rel much smaller than one, for example when a is produced near threshold, as in the dominant production of the Higgs boson.
 
-**Idea clave**: Γ ∝ m³ (simetría) × 𝒢(c_s)/κ², con c_s⁻³ del espacio de fases y (1+c_s²)² del vértice y la normalización. c_s² = 0.01 da un ancho 250 veces el de quintaesencia.
+**Idea clave**: Γ = ξ m³/(128π). Toda la DE entra por un número, ξ; c_s pequeño lo aumenta (×250 para c_s² = 0.01). Un ancho grande no requiere un cutoff bajo.
