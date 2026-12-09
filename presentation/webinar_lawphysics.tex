@@ -48,7 +48,7 @@
 \section{1. From $\Lambda$ to a dynamical field}
 
 
-\begin{frame}{$k$-essence: the general shift-symmetric scalar}
+\begin{frame}{$k$-essence: the general shift-symmetric scalar}\small
 \textcolor{gray!40!black}{$\Lambda$CDM ($w=-1$) fits the data, but DESI DR2 hints at an evolving $w(z)$ ($2.8$--$4\sigma$): if dark energy is dynamical, it is a field.}
 \[
 S_\phi=\int d^4x\sqrt{-g}\;P(\phi,X),\qquad X\equiv-\tfrac12\,g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi
@@ -59,7 +59,7 @@ p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad w=\frac{p_\phi}{\rho_\phi}
 \]
 \begin{itemize}
   \item \textbf{Quintessence}, $P=X-V$: $\ p=X-V$, $\rho=X+V$ $\Rightarrow$ $w\simeq-1$ when the field rolls slowly ($X\ll V$).
-  \item An approximate \textbf{shift symmetry} $\phi\to\phi+c$ protects the tiny mass and the flat potential.
+  \item An approximate \textbf{shift symmetry} $\phi\to\phi+c$ protects the flat potential and implies a tiny mass.
   \item Consequence for us: $\phi$ can only couple to other fields through \alert{derivatives}, $\partial_\mu\phi$.
 \end{itemize}
 \end{frame}
@@ -69,13 +69,13 @@ p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad w=\frac{p_\phi}{\rho_\phi}
 \section{2. The field as a fluid}
 
 
-\begin{frame}{Sound in a fluid and the acoustic metric}\small
+\begin{frame}{Sound in a fluid}\small
 Compress a fluid slightly at one point: it becomes denser and its pressure rises.
 \begin{columns}[T]
 \begin{column}{0.47\textwidth}
-\[\rho=\rho_0+\delta\rho,\qquad p=p_0+\delta p\]
+\vspace{-1.2em}\[\rho=\rho_0+\delta\rho,\qquad p=p_0+\delta p\]
 \centering
-\begin{tikzpicture}[scale=0.7]
+\begin{tikzpicture}[scale=0.5]
   \foreach \x in {0,0.25,...,1.0} \draw[blue!60] (\x,0) -- (\x,1.2);
   \foreach \x in {1.15,1.3,...,1.9} \draw[blue!80!black,thick] (\x,0) -- (\x,1.2);
   \foreach \x in {2.2,2.5,...,3.4} \draw[blue!40] (\x,0) -- (\x,1.2);
@@ -83,15 +83,21 @@ Compress a fluid slightly at one point: it becomes denser and its pressure rises
   \draw[->,orange,thick] (1.2,1.5) -- (3.6,1.5) node[midway,above,font=\scriptsize]{$c_s$};
 \end{tikzpicture}
 
-\raggedright
-The extra pressure pushes the fluid back, it overshoots, and the disturbance travels with \alert{$c_s^2=\delta p/\delta\rho$}:
+\raggedright\footnotesize
+The fluid starts to move with a small velocity $\delta\mathbf v$:
+\vspace{-0.6em}
+\begin{align*}
+\partial_t\delta\rho&=-\rho_0\,\nabla\!\cdot\delta\mathbf v &&\text{(continuity)}\\
+\rho_0\,\partial_t\delta\mathbf v&=-\nabla\delta p &&\text{(momentum)}\\
+\delta p&=c_s^2\,\delta\rho,\quad \alert{c_s^2\equiv dp/d\rho}
+\end{align*}
+Combining them:
 \[\partial_t^2\delta\rho=c_s^2\nabla^2\delta\rho\]
 \end{column}
 \begin{column}{0.5\textwidth}
 In Fourier modes, $\delta\rho=\int\!\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}$:
 \[\ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0\quad\Rightarrow\quad\boxed{\omega_k=c_s\,k}\]
 \begin{itemize}
-  \item An oscillator for each $\mathbf k$: \alert{the sound speed sets every frequency}.
   \item Quantized: quanta with $E=c_sk$, the dark-energy ``particles''.
   \item Fixed $E$, small $c_s$ $\Rightarrow$ large $k=E/c_s$: many more states. Colliders feel this.
 \end{itemize}
@@ -99,120 +105,80 @@ In Fourier modes, $\delta\rho=\int\!\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k
 \end{columns}
 \end{frame}
 
-\begin{frame}{Pressure, density and sound speed}
-The scalar field is such a fluid: with $p_\phi=P$ and $\rho_\phi=2XP_X-P$, its sound speed is
+\begin{frame}{The scalar field is such a fluid}
+With $p_\phi=P$ and $\rho_\phi=2XP_X-P$, the sound speed of the field is
 \[
 c_s^2\equiv\frac{\delta p}{\delta\rho}\Big|_{\rm rest}=\frac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0\ \ (\text{no ghost})
 \]
 \begin{itemize}
-  \item $w\simeq-1$ $\Leftrightarrow$ small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.
-  \item $w$ fixes the \emph{size} of the background $X$; $c_s^2$ fixes the \emph{dynamics} of fluctuations.
-  \item Quintessence: $P_{XX}=0$ $\Rightarrow$ $c_s^2=1$. Any $P_{XX}\neq0$ moves $c_s$ away from 1.
+  \item Quintessence, $P=X-V$: $P_{XX}=0$ $\Rightarrow$ $c_s^2=1$, ripples travel at the speed of light.
+  \item Any dependence of $P$ beyond linear in $X$ ($P_{XX}\neq0$) moves $c_s$ away from 1.
+  \item $c_s$ is a property of the \emph{medium}: the background $\bar\phi(t)$ sets it.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{The acoustic metric: a narrower cone}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+Ripples obey $\omega=c_s|\mathbf k|$. That is the same as a light cone with a different geometry:
+\[
+ds^2_{\rm ac}=-dt^2+\frac{d\mathbf x^2}{c_s^2}
+\]
+\begin{itemize}
+  \item Signals of the field move on $ds^2_{\rm ac}=0$: $|d\mathbf x|/dt=c_s$.
+  \item The fluctuations only see the region \emph{inside} the sound cone.
+  \item $c_s$ is the opening of that cone: $c_s\to1$ gives back the light cone.
+\end{itemize}
+\end{column}
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[->] (-2.6,0) -- (2.6,0) node[right,font=\tiny]{$x$};
+  \draw[->] (0,0) -- (0,2.7) node[above,font=\tiny]{$t$};
+  \draw[blue!70!black,thick] (0,0) -- (2.3,2.3); \draw[blue!70!black,thick] (0,0) -- (-2.3,2.3);
+  \node[font=\tiny,blue!70!black] at (1.55,2.55) {light cone, $c=1$};
+  \fill[orange!20] (0,0) -- (1.05,2.3) -- (-1.05,2.3) -- cycle;
+  \draw[orange,thick] (0,0) -- (1.05,2.3); \draw[orange,thick] (0,0) -- (-1.05,2.3);
+  \node[font=\tiny,orange!80!black,align=left] at (1.6,1.05) {sound cone\\ $c_s<1$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Same expansion history, different physics}\small
 \begin{columns}[T]
-\begin{column}{0.55\textwidth}
+\begin{column}{0.56\textwidth}
 \begin{itemize}
-  \item The background expansion only measures $w(z)$.
-  \item Many different $P(\phi,X)$ give the same $w(z)$.
-  \item What distinguishes them: how \emph{ripples} of the field travel.
-  \item Their speed is the \alert{sound speed} $c_s$, still essentially unconstrained.
+  \item $w\simeq-1$ $\Leftrightarrow$ small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.
+  \item The expansion history only measures $w(z)$: many $P(\phi,X)$ give the same $w(z)$.
+  \item What tells them apart is the cone of the ripples, $c_s$: still essentially unconstrained.
 \end{itemize}
 \end{column}
-\begin{column}{0.42\textwidth}
+\begin{column}{0.40\textwidth}
 \centering
-\begin{tikzpicture}[scale=0.6]
-  \draw[->,thick] (0,0) -- (4.2,0) node[below left]{\tiny redshift $z$ (today $z=0$)};
-  \draw[->,thick] (0,0) -- (0,2.4) node[above]{\scriptsize $w(z)$};
-  \draw[blue!70!black,thick] (0,1.2) -- (4,1.2);
-  \draw[orange,thick,dashed] (0,1.4) .. controls (1.5,1.0) and (2.5,1.3) .. (4,1.2);
-  \draw[teal,thick,dotted] (0,1.0) .. controls (1.5,1.4) and (2.5,1.1) .. (4,1.2);
-  \node[font=\tiny,align=center] at (2.6,1.75) {same $w(z)$, different microphysics};
-\end{tikzpicture}
-\begin{center}\small
 \begin{tabular}{lcc}\toprule
 model & $w$ & $c_s^2$\\\midrule
 $\Lambda$ & $-1$ & ---\\
 quintessence & $\gtrsim-1$ & $1$\\
 $k$-essence & $\gtrsim-1$ & $\ll1$ possible\\\bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
-\footnotesize $c_s^2\ll1$: dark energy clusters.
 \end{column}
 \end{columns}
-\vspace{3mm}
+\vspace{6mm}
 \centering\alert{Question: can colliders see signatures of $c_s^2$?}
 \end{frame}
 
-\begin{frame}{Fluctuations: sound waves in the dark-energy medium}
+\begin{frame}{Fluctuations as particles}
 Expand $\phi=\bar\phi(t)+\delta\phi$ and keep the quadratic terms:
 \[
 \Lag^{(2)}=\tfrac12\,\Sigma\,(\partial_t\delta\phi)^2-\tfrac12\,\kappa\,(\nabla\delta\phi)^2,
-\qquad \Sigma\equiv P_X+2XP_{XX}
-\]
-\[
-\Rightarrow\quad \omega=c_s|\mathbf k|,\qquad c_s^2=\kappa/\Sigma
+\qquad \Sigma\equiv P_X+2XP_{XX}=\kappa/c_s^2
 \]
 \begin{itemize}
-  \item Time and space derivatives have different weights: the background picks a rest frame.
-  \item Quanta of $\delta\phi$ behave like \alert{phonons} with speed $c_s$, not like relativistic particles.
-  \item Canonical field: $\phi_c=\sqrt\Sigma\,\delta\phi$. Every coupling to $\delta\phi$ is rescaled by $1/\sqrt\Sigma=c_s/\sqrt\kappa$.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Picturing the field and its fluctuations}
-\begin{columns}[T]
-\begin{column}{0.52\textwidth}
-\centering
-\begin{tikzpicture}[scale=0.72]
-  \draw[->] (0,0) -- (5.4,0) node[right,font=\tiny]{position $x$};
-  \draw[->] (0,-0.4) -- (0,2.5) node[above,font=\tiny]{$\phi$};
-  \draw[blue!70!black,dashed,thick] (0,1.2) -- (5.1,1.2);
-  \node[font=\tiny,blue!70!black,anchor=west] at (5.15,1.2) {$\bar\phi(t)$};
-  \draw[orange,thick,domain=0:5,samples=120,smooth,variable=\x]
-        plot ({\x},{1.2+0.28*sin(360*1.3*\x)+0.09*sin(360*3.1*\x)});
-  \node[font=\tiny,orange!80!black] at (2.6,2.15) {$\phi(t,x)=\bar\phi(t)+\delta\phi(t,x)$};
-\end{tikzpicture}
-
-\small A slowly rolling background (drives acceleration) plus small ripples: the quanta a collider could produce.
-\end{column}
-\begin{column}{0.44\textwidth}
-\centering
-\begin{tikzpicture}[scale=0.72]
-  \draw[->] (-2.6,0) -- (2.6,0) node[right,font=\tiny]{$x$};
-  \draw[->] (0,0) -- (0,2.7) node[above,font=\tiny]{$t$};
-  \draw[blue!70!black,thick] (0,0) -- (2.3,2.3); \draw[blue!70!black,thick] (0,0) -- (-2.3,2.3);
-  \node[font=\tiny,blue!70!black] at (1.55,2.55) {light cone, $c=1$};
-  \draw[orange,thick] (0,0) -- (1.05,2.3); \draw[orange,thick] (0,0) -- (-1.05,2.3);
-  \node[font=\tiny,orange!80!black,align=left] at (1.55,1.05) {sound cone\\ $c_s<1$};
-\end{tikzpicture}
-
-\small $\omega=c_s|\mathbf k|$: for $c_s<1$ the ripples propagate inside the light cone.
-\end{column}
-\end{columns}
-\vspace{2mm}
-\begin{alertblock}{The picture to keep}
-\small The ripples $\delta\phi$ are the dark-energy quanta. If a collider produces them, they escape unseen,
-and $c_s$ controls how they carry momentum away.
-\end{alertblock}
-\end{frame}
-
-\begin{frame}{The acoustic metric of dark energy}
-The same quadratic action, written as a field on an effective geometry:
-\[
-S^{(2)}=-\tfrac12\int d^4x\,\mathcal A\sqrt{-G}\;G^{\mu\nu}\partial_\mu\delta\phi\,\partial_\nu\delta\phi,
-\qquad
-ds^2_{\rm ac}=-dt^2+\frac{d\mathbf x^2}{c_s^2}
-\]
-\begin{itemize}
-  \item The fluctuations see a ``sound cone'' instead of the light cone.
-  \item $\sqrt{-G}=c_s^{-3}$: the volume of the acoustic geometry is larger by $c_s^{-3}$.
-  \item In practice: \alert{two-body phase space grows as $1/c_s^3$}. For fixed energy, slow quanta have
-        large momenta, $|\mathbf k|=\omega/c_s$, and many more states are available.
-  \item Equivalent to ordinary particle physics with $\omega=c_s|\mathbf k|$ (shown explicitly in the paper).
+  \item Quanta of $\delta\phi$ are \alert{phonons} with $E=c_s|\mathbf k|$: these are the dark-energy ``particles''.
+  \item Canonical field $\phi_c=\sqrt\Sigma\,\delta\phi$: every coupling to $\delta\phi$ is rescaled by $c_s/\sqrt\kappa$.
+  \item Volume of the acoustic geometry, $\sqrt{-G}=c_s^{-3}$: \alert{two-body phase space grows as $1/c_s^3$}.
+        At fixed energy, slow quanta carry large momenta, $|\mathbf k|=E/c_s$.
   \item The background is locally constant: corrections $\sim H_0/E_{\rm coll}\sim10^{-44}$ ($H_0$: Hubble rate today).
 \end{itemize}
 \end{frame}

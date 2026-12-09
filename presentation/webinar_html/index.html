@@ -135,7 +135,7 @@ section .num{display:none}
   <ul>
     <li>For a homogeneous field the Lagrangian itself gives the fluid: $\;p_\phi=P,\ \rho_\phi=2XP_X-P,\ w=p_\phi/\rho_\phi$.</li>
     <li><b>Quintessence</b>, $P=X-V$: $p=X-V$, $\rho=X+V$, so $w\simeq-1$ when the field rolls slowly ($X\ll V$).</li>
-    <li>An approximate <b>shift symmetry</b> $\phi\to\phi+c$ keeps the field light and the potential flat.</li>
+    <li>An approximate <b>shift symmetry</b> $\phi\to\phi+c$ protects the flat potential and implies a tiny mass.</li>
     <li>So $\phi$ can only talk to other fields through <span class="key">derivatives</span>, $\partial_\mu\phi$.</li>
   </ul>
 </section>
@@ -145,20 +145,21 @@ section .num{display:none}
 
 <section>
   <div class="tag">02 · The field as a fluid</div>
-  <h2>Sound in a fluid and the acoustic metric</h2>
+  <h2>Sound in a fluid</h2>
   <p>Compress a fluid slightly at one point: it becomes denser and its pressure rises.</p>
   <div class="cols">
     <div>
       <div class="eq">$\rho=\rho_0+\delta\rho,\quad p=p_0+\delta p$</div>
       <svg viewBox="0 0 460 150" width="100%" id="waves"></svg>
-      <p class="small">The extra pressure pushes the fluid back, it overshoots, and the disturbance travels with <span class="key">$c_s^2=\delta p/\delta\rho$</span>:</p>
+      <p class="small">The fluid starts to move with a small velocity $\delta\mathbf v$:</p>
+      <div class="eq small">$\begin{aligned}\partial_t\delta\rho&=-\rho_0\,\nabla\!\cdot\delta\mathbf v &&\text{(continuity)}\\ \rho_0\,\partial_t\delta\mathbf v&=-\nabla\delta p &&\text{(momentum)}\\ \delta p&=c_s^2\,\delta\rho, &&c_s^2\equiv dp/d\rho\end{aligned}$</div>
+      <p class="small">Combining them:</p>
       <div class="eq">$\partial_t^2\delta\rho=c_s^2\nabla^2\delta\rho$</div>
     </div>
     <div>
       <p class="small">In Fourier modes, $\delta\rho=\int\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}$:</p>
       <div class="eq">$\ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0\;\Rightarrow\;\boxed{\omega_k=c_s\,k}$</div>
       <ul class="small">
-        <li>An oscillator for each $\mathbf k$: <span class="key">the sound speed sets every frequency</span>.</li>
         <li>Quantized: quanta with $E=c_sk$, the dark-energy “particles”.</li>
         <li>Fixed $E$, small $c_s$ ⇒ large $k=E/c_s$: many more states. Colliders feel this.</li>
       </ul>
@@ -169,13 +170,40 @@ section .num{display:none}
 <section>
   <div class="tag">02 · The field as a fluid</div>
   <h2>The scalar field is such a fluid</h2>
-  <p>With $p_\phi=P$ and $\rho_\phi=2XP_X-P$ from the Lagrangian, its sound speed is</p>
-  <div class="big-eq">$c_s^2=\dfrac{\delta p}{\delta\rho}\Big|_{\rm rest}=\dfrac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0$</div>
+  <p>With $p_\phi=P$ and $\rho_\phi=2XP_X-P$, the sound speed of the field is</p>
+  <div class="big-eq">$c_s^2\equiv\dfrac{\delta p}{\delta\rho}\Big|_{\rm rest}=\dfrac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0\ \ (\text{no ghost})$</div>
   <ul>
-    <li>$w\simeq-1$ means small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.</li>
-    <li>$w$ fixes the <i>size</i> of the background; $c_s^2$ fixes the <i>dynamics</i> of ripples.</li>
-    <li>Quintessence: $P_{XX}=0\Rightarrow c_s^2=1$. Anything non-linear in $X$ moves $c_s$ away from 1.</li>
+    <li>Quintessence, $P=X-V$: $P_{XX}=0\Rightarrow c_s^2=1$, ripples travel at the speed of light.</li>
+    <li>Any dependence of $P$ beyond linear in $X$ ($P_{XX}\neq0$) moves $c_s$ away from 1.</li>
+    <li>$c_s$ is a property of the <i>medium</i>: the background $\bar\phi(t)$ sets it.</li>
   </ul>
+</section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>The acoustic metric: a narrower cone</h2>
+  <div class="cols">
+    <div>
+      <p>Ripples obey $\omega=c_s|\mathbf k|$. That is the same as a light cone with a different geometry:</p>
+      <div class="eq">$ds^2_{\rm ac}=-dt^2+\dfrac{d\mathbf x^2}{c_s^2}$</div>
+      <ul class="small">
+        <li>Signals of the field move on $ds^2_{\rm ac}=0$: $|d\mathbf x|/dt=c_s$.</li>
+        <li>The fluctuations only see the region <i>inside</i> the sound cone.</li>
+        <li>$c_s$ is the opening of that cone: $c_s\to1$ gives back the light cone.</li>
+      </ul>
+    </div>
+    <div>
+      <svg viewBox="0 0 420 220" width="100%">
+        <line x1="20" y1="200" x2="400" y2="200" stroke="#161e2b" stroke-width="1.5"/>
+        <line x1="210" y1="200" x2="210" y2="15" stroke="#161e2b" stroke-width="1.5"/>
+        <path d="M210 200 L290 30 L130 30 Z" fill="#faefdf" stroke="none"/>
+        <path d="M210 200 L380 30 M210 200 L40 30" stroke="#3644b4" stroke-width="3"/>
+        <path d="M210 200 L290 30 M210 200 L130 30" stroke="#935511" stroke-width="3"/>
+        <text x="330" y="25" font-size="15" fill="#3644b4">light cone</text>
+        <text x="250" y="110" font-size="15" fill="#935511">sound cone, c_s &lt; 1</text>
+      </svg>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -184,24 +212,13 @@ section .num{display:none}
   <div class="cols">
     <div>
       <ul>
-        <li>The expansion of the Universe only measures $w(z)$.</li>
-        <li>Many different $P(\phi,X)$ give the same $w(z)$.</li>
-        <li>What tells them apart is how <i>ripples</i> of the field travel.</li>
-        <li>Their speed is the <span class="key">sound speed</span> $c_s$, still essentially unconstrained.</li>
+        <li>$w\simeq-1$ means small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.</li>
+        <li>The expansion history only measures $w(z)$: many $P(\phi,X)$ give the same $w(z)$.</li>
+        <li>What tells them apart is the cone of the ripples, $c_s$: still essentially unconstrained.</li>
       </ul>
     </div>
     <div>
-      <svg viewBox="0 0 460 230" width="100%">
-        <line x1="40" y1="190" x2="440" y2="190" stroke="#161e2b" stroke-width="2"/>
-        <line x1="40" y1="190" x2="40" y2="20" stroke="#161e2b" stroke-width="2"/>
-        <text x="440" y="215" font-size="15" text-anchor="end" fill="#52607a">redshift z (today: z = 0)</text>
-        <text x="8" y="30" font-size="16" fill="#52607a">w(z)</text>
-        <path d="M40 100 L430 100" stroke="#3644b4" stroke-width="3" fill="none"/>
-        <path d="M40 80 C150 125 260 90 430 100" stroke="#935511" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
-        <path d="M40 122 C150 78 260 112 430 100" stroke="#1f6b52" stroke-width="3" stroke-dasharray="2 6" fill="none"/>
-        <text x="240" y="165" font-size="15" text-anchor="middle" fill="#52607a">same w(z), different microphysics</text>
-      </svg>
-      <table style="margin-top:8px"><tr><th>model</th><th>$w$</th><th>$c_s^2$</th></tr>
+      <table><tr><th>model</th><th>$w$</th><th>$c_s^2$</th></tr>
         <tr><td>Λ</td><td>$-1$</td><td>—</td></tr>
         <tr><td>quintessence</td><td>$\gtrsim-1$</td><td>1</td></tr>
         <tr><td><i>k</i>-essence</td><td>$\gtrsim-1$</td><td>$\ll1$ possible</td></tr></table>
@@ -209,44 +226,16 @@ section .num{display:none}
   </div>
   <div class="callout">Question: can colliders see signatures of $c_s^2$?</div>
 </section>
-<section>
-  <div class="tag">02 · The field as a fluid</div>
-  <h2>Ripples on a slowly rolling background</h2>
-  <div class="cols">
-    <div>
-      <svg viewBox="0 0 470 220" width="100%">
-        <line x1="20" y1="200" x2="450" y2="200" stroke="#161e2b" stroke-width="1.5"/>
-        <line x1="20" y1="200" x2="20" y2="20" stroke="#161e2b" stroke-width="1.5"/>
-        <line x1="20" y1="110" x2="440" y2="110" stroke="#3644b4" stroke-width="2.5" stroke-dasharray="8 6"/>
-        <text x="380" y="100" font-size="16" fill="#3644b4">φ̄(t)</text>
-        <path id="ripple" stroke="#935511" stroke-width="3" fill="none"/>
-        <text x="235" y="40" font-size="16" text-anchor="middle" fill="#935511">φ = φ̄(t) + δφ(t,x)</text>
-      </svg>
-      <p class="small muted" style="text-align:center">The background drives acceleration; the ripples are what a collider could produce.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 420 220" width="100%">
-        <line x1="20" y1="200" x2="400" y2="200" stroke="#161e2b" stroke-width="1.5"/>
-        <line x1="210" y1="200" x2="210" y2="15" stroke="#161e2b" stroke-width="1.5"/>
-        <path d="M210 200 L380 30 M210 200 L40 30" stroke="#3644b4" stroke-width="3"/>
-        <path d="M210 200 L290 30 M210 200 L130 30" stroke="#935511" stroke-width="3"/>
-        <text x="330" y="25" font-size="15" fill="#3644b4">light cone</text>
-        <text x="250" y="110" font-size="15" fill="#935511">sound cone, c_s &lt; 1</text>
-      </svg>
-      <p class="small muted" style="text-align:center">$\omega=c_s|\mathbf k|$: ripples travel inside the light cone.</p>
-    </div>
-  </div>
-  <div class="callout">The ripples $\delta\phi$ are the dark-energy quanta. If a collider produces them they escape unseen, and $c_s$ controls how they carry momentum away.</div>
-</section>
 
 <section>
   <div class="tag">02 · The field as a fluid</div>
-  <h2>The acoustic metric of dark energy</h2>
-  <div class="big-eq">$ds^2_{\rm ac}=-dt^2+\dfrac{d\mathbf x^2}{c_s^2},\qquad \sqrt{-G}=c_s^{-3}$</div>
+  <h2>Fluctuations as particles</h2>
+  <p>Expand $\phi=\bar\phi(t)+\delta\phi$ and keep the quadratic terms:</p>
+  <div class="eq">$\mathcal L^{(2)}=\tfrac12\,\Sigma\,(\partial_t\delta\phi)^2-\tfrac12\,\kappa\,(\nabla\delta\phi)^2,\qquad \Sigma\equiv P_X+2XP_{XX}=\kappa/c_s^2$</div>
   <ul>
-    <li>The ripples feel a “sound cone” instead of the light cone.</li>
-    <li>The acoustic volume is larger by $c_s^{-3}$: <span class="key">two-body phase space grows as $1/c_s^3$</span>.</li>
-    <li>Equivalent to ordinary particle physics with $\omega=c_s|\mathbf k|$ (shown explicitly in the paper).</li>
+    <li>Quanta of $\delta\phi$ are <span class="key">phonons</span> with $E=c_s|\mathbf k|$: these are the dark-energy “particles”.</li>
+    <li>Canonical field $\phi_c=\sqrt\Sigma\,\delta\phi$: every coupling to $\delta\phi$ is rescaled by $c_s/\sqrt\kappa$.</li>
+    <li>Volume of the acoustic geometry, $\sqrt{-G}=c_s^{-3}$: <span class="key">two-body phase space grows as $1/c_s^3$</span>. At fixed energy, slow quanta carry large momenta, $|\mathbf k|=E/c_s$.</li>
     <li>The background is locally constant: corrections $\sim H_0/E_{\rm coll}\sim10^{-44}$ ($H_0$: Hubble rate today).</li>
   </ul>
 </section>
@@ -598,7 +587,7 @@ function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const
   el('text',{x:230,y:145,'font-size':13,'text-anchor':'middle',fill:'#52607a'},s).textContent='compressions and rarefactions';})();
 // ripple
 (()=>{let d='';for(let k=0;k<=420;k+=2){const x=20+k,y=110-22*Math.sin(k/420*2*Math.PI*6.5)-7*Math.sin(k/420*2*Math.PI*15);d+=(k?'L':'M')+x+' '+y}
-  document.getElementById('ripple').setAttribute('d',d)})();
+  const el=document.getElementById('ripple'); if(el) el.setAttribute('d',d)})();
 // t tbar bump
 (()=>{const s=document.getElementById('bump'),X=x=>40+x*80,Y=y=>240-y*70;
   el('line',{x1:40,y1:240,x2:450,y2:240,stroke:'#161e2b','stroke-width':1.5},s);el('line',{x1:40,y1:240,x2:40,y2:20,stroke:'#161e2b','stroke-width':1.5},s);
