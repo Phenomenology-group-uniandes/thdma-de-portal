@@ -125,26 +125,12 @@ section .num{display:none}
 </section>
 
 <!-- ============ 1 ============ -->
-<section class="section-slide">
-  <div class="n">01</div><h1>From Λ to a dynamical field</h1>
-  <div class="lead">If dark energy evolves, it is a field, and a field has more properties than its equation of state.</div>
-</section>
 
-<section>
-  <div class="tag">01 · From Λ to a field</div>
-  <h2>The simplest answer: a cosmological constant</h2>
-  <ul>
-    <li>ΛCDM: $w\equiv p/\rho=-1$, the same everywhere and always.</li>
-    <li>It fits CMB, BAO and supernovae remarkably well…</li>
-    <li>…but the value of Λ is unexplained, and there is nothing dynamical to test.</li>
-    <li><b>DESI DR2</b> (BAO + CMB + SNe): a 2.8–4σ preference for an evolving $w(z)$. Not conclusive, but it makes dynamical dark energy a serious option.</li>
-  </ul>
-  <div class="callout">If dark energy is dynamical, it is a field. A field has more properties than $w$.</div>
-</section>
 
 <section>
   <div class="tag">01 · From Λ to a field</div>
   <h2><i>k</i>-essence: the general shift-symmetric scalar</h2>
+  <p class="muted">ΛCDM ($w=-1$) fits the data, but DESI DR2 hints at an evolving $w(z)$ (2.8–4σ): if dark energy is dynamical, it is a field.</p>
   <div class="big-eq">$S_\phi=\displaystyle\int d^4x\sqrt{-g}\;P(\phi,X),\qquad X\equiv-\tfrac12\,\partial_\mu\phi\,\partial^\mu\phi$</div>
   <ul>
     <li>For a homogeneous field the Lagrangian itself gives the fluid: $\;p_\phi=P,\ \rho_\phi=2XP_X-P,\ w=p_\phi/\rho_\phi$.</li>
@@ -154,8 +140,46 @@ section .num{display:none}
   </ul>
 </section>
 
+
+<!-- ============ 2 ============ -->
+
 <section>
-  <div class="tag">01 · From Λ to a field</div>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>Sound in a fluid and the acoustic metric</h2>
+  <p>Compress a fluid slightly at one point: it becomes denser and its pressure rises.</p>
+  <div class="cols">
+    <div>
+      <div class="eq">$\rho=\rho_0+\delta\rho,\quad p=p_0+\delta p$</div>
+      <svg viewBox="0 0 460 150" width="100%" id="waves"></svg>
+      <p class="small">The extra pressure pushes the fluid back, it overshoots, and the disturbance travels with <span class="key">$c_s^2=\delta p/\delta\rho$</span>:</p>
+      <div class="eq">$\partial_t^2\delta\rho=c_s^2\nabla^2\delta\rho$</div>
+    </div>
+    <div>
+      <p class="small">In Fourier modes, $\delta\rho=\int\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}$:</p>
+      <div class="eq">$\ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0\;\Rightarrow\;\boxed{\omega_k=c_s\,k}$</div>
+      <ul class="small">
+        <li>An oscillator for each $\mathbf k$: <span class="key">the sound speed sets every frequency</span>.</li>
+        <li>Quantized: quanta with $E=c_sk$, the dark-energy “particles”.</li>
+        <li>Fixed $E$, small $c_s$ ⇒ large $k=E/c_s$: many more states. Colliders feel this.</li>
+      </ul>
+    </div>
+  </div>
+  </section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>The scalar field is such a fluid</h2>
+  <p>With $p_\phi=P$ and $\rho_\phi=2XP_X-P$ from the Lagrangian, its sound speed is</p>
+  <div class="big-eq">$c_s^2=\dfrac{\delta p}{\delta\rho}\Big|_{\rm rest}=\dfrac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0$</div>
+  <ul>
+    <li>$w\simeq-1$ means small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.</li>
+    <li>$w$ fixes the <i>size</i> of the background; $c_s^2$ fixes the <i>dynamics</i> of ripples.</li>
+    <li>Quintessence: $P_{XX}=0\Rightarrow c_s^2=1$. Anything non-linear in $X$ moves $c_s$ away from 1.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
   <h2>Same expansion history, different physics</h2>
   <div class="cols">
     <div>
@@ -163,7 +187,7 @@ section .num{display:none}
         <li>The expansion of the Universe only measures $w(z)$.</li>
         <li>Many different $P(\phi,X)$ give the same $w(z)$.</li>
         <li>What tells them apart is how <i>ripples</i> of the field travel.</li>
-        <li>Their speed is the <span class="key">sound speed</span> $c_s$ (defined next), still essentially unconstrained.</li>
+        <li>Their speed is the <span class="key">sound speed</span> $c_s$, still essentially unconstrained.</li>
       </ul>
     </div>
     <div>
@@ -185,62 +209,6 @@ section .num{display:none}
   </div>
   <div class="callout">Question: can colliders see signatures of $c_s^2$?</div>
 </section>
-
-<!-- ============ 2 ============ -->
-<section class="section-slide">
-  <div class="n">02</div><h1>The field as a fluid</h1>
-  <div class="lead">Start with water. End with dark-energy “particles” whose energy is set by the sound speed.</div>
-</section>
-
-<section>
-  <div class="tag">02 · The field as a fluid</div>
-  <h2>Start with water</h2>
-  <p>Slightly compress the water at one end: it becomes denser and its pressure rises.</p>
-  <div class="cols" style="margin-top:18px">
-    <div>
-      <div class="eq">$\rho(t,x)=\rho_0+\delta\rho(t,x)$</div>
-      <div class="eq">$p(t,x)=p_0+\delta p(t,x)$</div>
-      <div class="eq">$v(t,x)=\delta v(t,x)$</div>
-      <ul class="small" style="margin-top:10px">
-        <li>$\delta\rho$: how much the local density changes</li>
-        <li>$\delta p$: how much the local pressure changes</li>
-        <li>$\delta v$: how fast the fluid elements move</li>
-      </ul>
-    </div>
-    <div>
-      <svg viewBox="0 0 460 150" width="100%" id="waves"></svg>
-      <p style="text-align:center;margin-top:10px">The extra pressure pushes, the water overshoots, and the disturbance travels with</p>
-      <div class="big-eq" style="color:var(--med)">$c_s^2=\dfrac{\delta p}{\delta\rho}$</div>
-    </div>
-  </div>
-  <div class="callout">$w=p/\rho$ compares the <i>totals</i>; $c_s^2$ compares the <i>changes</i>. Same $w$, different sound speed. Λ cannot be disturbed: no sound speed.</div>
-</section>
-
-<section>
-  <div class="tag">02 · The field as a fluid</div>
-  <h2>Every Fourier mode is an oscillator</h2>
-  <div class="eq">$\delta\rho(t,\mathbf x)=\displaystyle\int\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}
-  \quad\Longrightarrow\quad \ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0$</div>
-  <div class="big-eq"><span style="border:2px solid var(--med);padding:6px 18px;border-radius:10px">$\omega_k=c_s\,k$</span></div>
-  <ul>
-    <li><span class="key">The sound speed sets the frequency of every mode.</span></li>
-    <li>Quantize each oscillator: quanta with energy $E=c_s k$. These are the dark-energy “particles”.</li>
-    <li>At fixed energy, small $c_s$ means large momentum $k=E/c_s$: many more states. This is where a collider feels $c_s$.</li>
-  </ul>
-</section>
-
-<section>
-  <div class="tag">02 · The field as a fluid</div>
-  <h2>The scalar field is such a fluid</h2>
-  <p>With $p_\phi=P$ and $\rho_\phi=2XP_X-P$ from the Lagrangian, its sound speed is</p>
-  <div class="big-eq">$c_s^2=\dfrac{\delta p}{\delta\rho}\Big|_{\rm rest}=\dfrac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0$</div>
-  <ul>
-    <li>$w\simeq-1$ means small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.</li>
-    <li>$w$ fixes the <i>size</i> of the background; $c_s^2$ fixes the <i>dynamics</i> of ripples.</li>
-    <li>Quintessence: $P_{XX}=0\Rightarrow c_s^2=1$. Anything non-linear in $X$ moves $c_s$ away from 1.</li>
-  </ul>
-</section>
-
 <section>
   <div class="tag">02 · The field as a fluid</div>
   <h2>Ripples on a slowly rolling background</h2>
@@ -273,7 +241,7 @@ section .num{display:none}
 
 <section>
   <div class="tag">02 · The field as a fluid</div>
-  <h2>The acoustic metric</h2>
+  <h2>The acoustic metric of dark energy</h2>
   <div class="big-eq">$ds^2_{\rm ac}=-dt^2+\dfrac{d\mathbf x^2}{c_s^2},\qquad \sqrt{-G}=c_s^{-3}$</div>
   <ul>
     <li>The ripples feel a “sound cone” instead of the light cone.</li>
@@ -285,10 +253,6 @@ section .num{display:none}
 
 
 <!-- ============ 3 ============ -->
-<section class="section-slide">
-  <div class="n">03</div><h1>A bridge to particles</h1>
-  <div class="lead">Dark energy must couple through derivatives. The simplest partner is a pseudoscalar.</div>
-</section>
 
 <section>
   <div class="tag">03 · A bridge to particles</div>
@@ -359,10 +323,6 @@ section .num{display:none}
 </section>
 
 <!-- ============ 4 ============ -->
-<section class="section-slide">
-  <div class="n">04</div><h1>The collider observable</h1>
-  <div class="lead">A width that depends on the sound speed, and one number that carries all of dark energy.</div>
-</section>
 
 <section>
   <div class="tag">04 · The observable</div>
@@ -438,10 +398,6 @@ section .num{display:none}
 </section>
 
 <!-- ============ 5-6 WIP ============ -->
-<section class="section-slide">
-  <div class="n">05</div><h1>The full 2HDM+<i>a</i></h1>
-  <div class="lead"><span style="color:var(--wip)">Work in progress.</span> Put the portal in a complete model and ask what survives every constraint.</div>
-</section>
 
 <section>
   <div class="tag wip">05 · The 2HDM+a</div>
@@ -533,9 +489,6 @@ section .num{display:none}
 </section>
 
 <!-- ============ 7 ============ -->
-<section class="section-slide">
-  <div class="n">07</div><h1>Where to look, and what is hard</h1>
-</section>
 
 <section>
   <div class="tag">07 · Searches</div>

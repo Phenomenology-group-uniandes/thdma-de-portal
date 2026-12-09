@@ -1,5 +1,6 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usetheme{metropolis}
+\metroset{sectionpage=none}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb,booktabs,xcolor,slashed}
@@ -46,19 +47,9 @@
 % ==================================================================
 \section{1. From $\Lambda$ to a dynamical field}
 
-\begin{frame}{The simplest answer: a cosmological constant}
-\begin{itemize}
-  \item $\Lambda$CDM: $w\equiv p/\rho=-1$ exactly, constant in time and space.
-  \item Fits CMB, BAO and supernovae remarkably well \dots
-  \item \dots but: the value of $\Lambda$ (fine tuning), the coincidence problem, and no dynamics to test.
-  \item \textbf{DESI DR2} (BAO + CMB + SNe): a $2.8$--$4\sigma$ preference for an evolving $w(z)$.
-        Not conclusive, but it makes dynamical dark energy a serious option.
-\end{itemize}
-\vspace{2mm}
-\alert{If dark energy is dynamical, it is a field. A field has more properties than $w$.}
-\end{frame}
 
 \begin{frame}{$k$-essence: the general shift-symmetric scalar}
+\textcolor{gray!40!black}{$\Lambda$CDM ($w=-1$) fits the data, but DESI DR2 hints at an evolving $w(z)$ ($2.8$--$4\sigma$): if dark energy is dynamical, it is a field.}
 \[
 S_\phi=\int d^4x\sqrt{-g}\;P(\phi,X),\qquad X\equiv-\tfrac12\,g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi
 \]
@@ -73,6 +64,53 @@ p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad w=\frac{p_\phi}{\rho_\phi}
 \end{itemize}
 \end{frame}
 
+
+% ==================================================================
+\section{2. The field as a fluid}
+
+
+\begin{frame}{Sound in a fluid and the acoustic metric}\small
+Compress a fluid slightly at one point: it becomes denser and its pressure rises.
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\[\rho=\rho_0+\delta\rho,\qquad p=p_0+\delta p\]
+\centering
+\begin{tikzpicture}[scale=0.7]
+  \foreach \x in {0,0.25,...,1.0} \draw[blue!60] (\x,0) -- (\x,1.2);
+  \foreach \x in {1.15,1.3,...,1.9} \draw[blue!80!black,thick] (\x,0) -- (\x,1.2);
+  \foreach \x in {2.2,2.5,...,3.4} \draw[blue!40] (\x,0) -- (\x,1.2);
+  \foreach \x in {3.55,3.7,...,4.3} \draw[blue!80!black,thick] (\x,0) -- (\x,1.2);
+  \draw[->,orange,thick] (1.2,1.5) -- (3.6,1.5) node[midway,above,font=\scriptsize]{$c_s$};
+\end{tikzpicture}
+
+\raggedright
+The extra pressure pushes the fluid back, it overshoots, and the disturbance travels with \alert{$c_s^2=\delta p/\delta\rho$}:
+\[\partial_t^2\delta\rho=c_s^2\nabla^2\delta\rho\]
+\end{column}
+\begin{column}{0.5\textwidth}
+In Fourier modes, $\delta\rho=\int\!\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}$:
+\[\ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0\quad\Rightarrow\quad\boxed{\omega_k=c_s\,k}\]
+\begin{itemize}
+  \item An oscillator for each $\mathbf k$: \alert{the sound speed sets every frequency}.
+  \item Quantized: quanta with $E=c_sk$, the dark-energy ``particles''.
+  \item Fixed $E$, small $c_s$ $\Rightarrow$ large $k=E/c_s$: many more states. Colliders feel this.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Pressure, density and sound speed}
+The scalar field is such a fluid: with $p_\phi=P$ and $\rho_\phi=2XP_X-P$, its sound speed is
+\[
+c_s^2\equiv\frac{\delta p}{\delta\rho}\Big|_{\rm rest}=\frac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0\ \ (\text{no ghost})
+\]
+\begin{itemize}
+  \item $w\simeq-1$ $\Leftrightarrow$ small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.
+  \item $w$ fixes the \emph{size} of the background $X$; $c_s^2$ fixes the \emph{dynamics} of fluctuations.
+  \item Quintessence: $P_{XX}=0$ $\Rightarrow$ $c_s^2=1$. Any $P_{XX}\neq0$ moves $c_s$ away from 1.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Same expansion history, different physics}\small
 \begin{columns}[T]
 \begin{column}{0.55\textwidth}
@@ -80,7 +118,7 @@ p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad w=\frac{p_\phi}{\rho_\phi}
   \item The background expansion only measures $w(z)$.
   \item Many different $P(\phi,X)$ give the same $w(z)$.
   \item What distinguishes them: how \emph{ripples} of the field travel.
-  \item Their speed is the \alert{sound speed} $c_s$ (defined next), still essentially unconstrained.
+  \item Their speed is the \alert{sound speed} $c_s$, still essentially unconstrained.
 \end{itemize}
 \end{column}
 \begin{column}{0.42\textwidth}
@@ -91,7 +129,7 @@ p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad w=\frac{p_\phi}{\rho_\phi}
   \draw[blue!70!black,thick] (0,1.2) -- (4,1.2);
   \draw[orange,thick,dashed] (0,1.4) .. controls (1.5,1.0) and (2.5,1.3) .. (4,1.2);
   \draw[teal,thick,dotted] (0,1.0) .. controls (1.5,1.4) and (2.5,1.1) .. (4,1.2);
-  \node[font=\tiny,align=center] at (2.2,0.4) {same $w(z)$, different microphysics};
+  \node[font=\tiny,align=center] at (2.6,1.75) {same $w(z)$, different microphysics};
 \end{tikzpicture}
 \begin{center}\small
 \begin{tabular}{lcc}\toprule
@@ -107,77 +145,6 @@ $k$-essence & $\gtrsim-1$ & $\ll1$ possible\\\bottomrule
 \end{columns}
 \vspace{3mm}
 \centering\alert{Question: can colliders see signatures of $c_s^2$?}
-\end{frame}
-
-% ==================================================================
-\section{2. The field as a fluid}
-
-
-\begin{frame}{Why a fluid? Start with water}\small
-Slightly compress the water at one end: it becomes denser and its pressure rises.
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\[
-\rho(t,x)=\rho_0+\delta\rho(t,x)
-\]\[
-p(t,x)=p_0+\delta p(t,x)
-\]\[
-v(t,x)=\delta v(t,x)
-\]
-\begin{itemize}
-  \item $\delta\rho$: how much the local density changes.
-  \item $\delta p$: how much the local pressure changes.
-  \item $\delta v$: how fast the fluid elements move.
-\end{itemize}
-\end{column}
-\begin{column}{0.46\textwidth}
-\centering
-\begin{tikzpicture}[scale=0.8]
-  \foreach \x in {0,0.25,...,1.0} \draw[blue!60] (\x,0) -- (\x,1.4);
-  \foreach \x in {1.15,1.3,...,1.9} \draw[blue!80!black,thick] (\x,0) -- (\x,1.4);
-  \foreach \x in {2.2,2.5,...,3.4} \draw[blue!40] (\x,0) -- (\x,1.4);
-  \foreach \x in {3.55,3.7,...,4.3} \draw[blue!80!black,thick] (\x,0) -- (\x,1.4);
-  \draw[->,orange,thick] (1.2,1.7) -- (3.6,1.7) node[midway,above,font=\scriptsize]{$c_s$};
-  \node[font=\tiny] at (2.2,-0.4) {compressions and rarefactions};
-\end{tikzpicture}
-
-\vspace{2mm}
-The extra pressure pushes the water, it overshoots, and the disturbance travels with
-\[\alert{c_s^2=\frac{\delta p}{\delta\rho}}\]
-\end{column}
-\end{columns}
-\vspace{1mm}
-$w=p/\rho$ compares the \emph{totals}; $c_s^2$ compares the \emph{changes}: same $w$, different sound speed.
-$\Lambda$ ($w=-1$) cannot be disturbed: no sound speed.
-\end{frame}
-
-\begin{frame}{Every Fourier mode is an oscillator}
-Decompose a perturbation into Fourier modes, each with wave vector $\mathbf k$:
-\[
-\delta\rho(t,\mathbf x)=\int\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}
-\quad\Longrightarrow\quad
-\ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0
-\]
-A harmonic oscillator for each $\mathbf k$, with frequency
-\[\boxed{\ \omega_k=c_s\,k\ }\]
-\begin{itemize}
-  \item \alert{The sound speed sets the frequency of every mode.}
-  \item Quantize each oscillator: quanta with energy $E=\omega_k=c_s k$. These are the dark-energy ``particles''.
-  \item For a given energy, a small $c_s$ means a \emph{large} momentum $k=E/c_s$: many more states available.
-        This is where colliders will feel $c_s$.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Pressure, density and sound speed}
-The scalar field is such a fluid: with $p_\phi=P$ and $\rho_\phi=2XP_X-P$, its sound speed is
-\[
-c_s^2\equiv\frac{\delta p}{\delta\rho}\Big|_{\rm rest}=\frac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0\ \ (\text{no ghost})
-\]
-\begin{itemize}
-  \item $w\simeq-1$ $\Leftrightarrow$ small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.
-  \item $w$ fixes the \emph{size} of the background $X$; $c_s^2$ fixes the \emph{dynamics} of fluctuations.
-  \item Quintessence: $P_{XX}=0$ $\Rightarrow$ $c_s^2=1$. Any $P_{XX}\neq0$ moves $c_s$ away from 1.
-\end{itemize}
 \end{frame}
 
 \begin{frame}{Fluctuations: sound waves in the dark-energy medium}
@@ -233,7 +200,7 @@ and $c_s$ controls how they carry momentum away.
 \end{alertblock}
 \end{frame}
 
-\begin{frame}{The acoustic metric}
+\begin{frame}{The acoustic metric of dark energy}
 The same quadratic action, written as a field on an effective geometry:
 \[
 S^{(2)}=-\tfrac12\int d^4x\,\mathcal A\sqrt{-G}\;G^{\mu\nu}\partial_\mu\delta\phi\,\partial_\nu\delta\phi,
@@ -498,7 +465,7 @@ Width and peak position respond differently to $c_s^2$ and $Z_a$.
 % ==================================================================
 \section{5. The 2HDM$+a$ in detail \wip}
 
-\begin{frame}{Parameters: from masses and angles to couplings}
+\begin{frame}{Parameters: from masses and angles to couplings\wip}
 \begin{itemize}
   \item Two doublets, softly broken $\mathbb{Z}_2$. Type I (all fermions couple to $H_2$) or type II.
   \item CP-odd sector: $(A^0,a^0)$ mix with angle $\theta$, \ $\tan2\theta=2b_Pv/(M_{A^0}^2-M_P^2)$.
@@ -512,7 +479,7 @@ Width and peak position respond differently to $c_s^2$ and $Z_a$.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Constraints}
+\begin{frame}{Constraints\wip}
 \centering
 \begin{tikzpicture}[font=\scriptsize, node distance=2mm]
   \node[box=blue, text width=19mm] (s2) {theory\\ unitarity, stability, perturbativity};
@@ -536,7 +503,7 @@ Width and peak position respond differently to $c_s^2$ and $Z_a$.
 % ==================================================================
 \section{6. A global scan \wip}
 
-\begin{frame}{The scan: MCMC through every constraint}
+\begin{frame}{The scan: MCMC through every constraint\wip}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}\small
 \begin{itemize}
@@ -554,7 +521,7 @@ Width and peak position respond differently to $c_s^2$ and $Z_a$.
 \end{columns}
 \end{frame}
 
-\begin{frame}{The allowed space}
+\begin{frame}{The allowed space\wip}
 \centering
 \begin{tabular}{ccc}
 \fig{type2/separable_full/stages/6_hs/mA_mHp.pdf} &
@@ -569,7 +536,7 @@ Width and peak position respond differently to $c_s^2$ and $Z_a$.
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Dark energy has no threshold}
+\begin{frame}{Dark energy has no threshold\wip}
 \begin{columns}[T]
 \begin{column}{0.58\textwidth}
 \centering
@@ -587,7 +554,7 @@ Width and peak position respond differently to $c_s^2$ and $Z_a$.
 \end{columns}
 \end{frame}
 
-\begin{frame}{Dark energy reopens excluded regions}
+\begin{frame}{Dark energy reopens excluded regions\wip}
 \centering
 \begin{tabular}{cc}
 \fig[0.34]{type1/separable_full/deformation/hs_rescued_ma_sintheta.pdf} &
@@ -603,7 +570,7 @@ Width and peak position respond differently to $c_s^2$ and $Z_a$.
 \end{frame}
 
 
-\begin{frame}{Bringing dark matter in: the plan}\footnotesize
+\begin{frame}{Bringing dark matter in: the plan\wip}\footnotesize
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \textbf{Relic density with dark energy}
