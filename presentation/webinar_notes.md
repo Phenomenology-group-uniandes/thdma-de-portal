@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 5.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 6.
 
 ---
 
@@ -206,3 +206,46 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Where does 1/c_s³ come from?* At fixed energy E, each quantum has momentum E/c_s. Phase space counts momentum states. Two powers of 1/c_s come from the area of the momentum sphere, k squared, and one more from turning the energy constraint into a momentum constraint, since dE = c_s dk.
 
 **Idea clave**: las fluctuaciones viven en un cono más estrecho; el espacio de fases 1/(8π c_s³) es lo que lleva c_s a los observables.
+
+---
+
+## Slide 6 — Same expansion history, different physics
+
+**Say**
+
+> Let me connect this with cosmology.
+> An equation of state close to minus one means a small kinetic energy.
+> In fact, X is fixed by the density and by how far w is from minus one.
+>
+> But the expansion of the Universe only measures w as a function of redshift.
+> And many different functions P give exactly the same w of z.
+> So the expansion history alone cannot tell these models apart.
+>
+> What tells them apart is the cone of the ripples: the sound speed.
+> And the sound speed is still essentially unconstrained by data.
+>
+> The table summarizes this.
+> A cosmological constant has w equal to minus one, and no ripples at all.
+> Quintessence has w close to minus one, and c s equal to one.
+> k-essence can have the same w, but a sound speed much smaller than one.
+>
+> One more point, which is important for what follows.
+> The ripples are quanta with energy c s times k.
+> At collider energies, the background field is constant. The corrections are of order the Hubble rate over the energy, about ten to the minus forty-four.
+> So, at a collider, these quanta are ordinary particles. The only difference is their cone.
+>
+> This brings us to the question of this talk: can colliders see signatures of the sound speed?
+
+**Read the math as**
+
+- X = ρ_φ(1+w)/(2κ): "X equals rho phi times one plus w, over two kappa".
+- w(z): "w of z".
+- c_s² ≪ 1: "c s squared much smaller than one".
+- H₀/E ~ 10⁻⁴⁴: "H-zero over E, about ten to the minus forty-four".
+
+**If someone asks**
+
+- *Why is the background constant at a collider?* The field changes on the time scale of the age of the Universe, one over H-zero. A collision lasts about one over the collision energy. The ratio is ten to the minus forty-four.
+- *What does c_s ≪ 1 do in cosmology?* Dark energy can cluster, like matter does, on scales larger than its sound horizon.
+
+**Idea clave**: w(z) no distingue los modelos; c_s sí. En el colisionador, las ondulaciones son partículas normales con otro cono.
