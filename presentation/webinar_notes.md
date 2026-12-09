@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 11.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 12.
 
 ---
 
@@ -462,3 +462,45 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Does a narrow width also bound Z_a?* Yes: small Z_a broadens the resonance too. But the width alone cannot separate c_s² and Z_a; each contour is a degenerate line. The visible/invisible split and the top kinematics help to break this.
 
 **Idea clave**: con Z_a ≃ 1 (fondo cosmológico), el ancho solo depende de c_s². Una resonancia estrecha (Γ/m ≲ 5 %) exige c_s² ≳ 2×10⁻³ para estos acoplos.
+
+---
+
+## Slide 12 — At the LHC: anatomy of the signal
+
+**Say**
+
+> Now the collider signal. There are two production modes to keep in mind.
+>
+> On the right, gluon fusion. Two gluons produce a through a top loop, and a decays into a top pair.
+> This gives a resonance in the top-pair invariant mass, a bump on top of the Standard Model background.
+> If dark energy opens a large invisible width, the bump becomes broader and smaller.
+>
+> On the left, top-pair fusion. Each gluon splits into a top pair, and a top and an anti-top fuse into a.
+> Then a decays invisibly, into dark matter or into dark-energy quanta.
+> The final state is a top pair plus missing transverse energy.
+>
+> This is relevant today. CMS and ATLAS have observed an excess at the top-pair threshold.
+> Both find it compatible with toponium, a bound state of a top and an anti-top in the Standard Model.
+> A CP-odd resonance also describes it.
+>
+> The invisible channel helps to separate the two interpretations.
+> Toponium decays only into visible tops. A new pseudoscalar can also decay invisibly.
+> So top pairs plus missing energy, and a broader bump, point to new physics.
+>
+> Dark energy adds the decay into phi phi. Its size is set by xi, so by the sound speed.
+> The invisible channel is where the dark-energy information lives.
+
+**Read the math as**
+
+- m_tt̄: "m t t-bar", the invariant mass of the top pair.
+- tt̄ + E_T^miss: "t t-bar plus missing transverse energy" (or "plus MET").
+- a → χχ̄, φφ: "a to chi chi-bar, or phi phi".
+
+**If someone asks**
+
+- *What is toponium?* A quasi-bound state of a top and an anti-top, formed by QCD just below threshold. Because the top decays fast, it shows up as an enhancement near threshold, not as a sharp peak.
+- *Does the invisible channel really separate toponium from a?* Toponium has no invisible decays, so a tt̄ + E_T^miss excess at the same mass would not come from toponium. The width is a second handle: a large invisible width broadens the a resonance.
+- *Which production mode dominates?* For the resonance in m_tt̄, gluon fusion through the top loop. The tt̄ + E_T^miss channel has a smaller cross section, but a cleaner signature for the invisible decays.
+- *Which papers?* CMS, Rept. Prog. Phys. 88 (2025) 087801, arXiv:2503.22382; ATLAS, arXiv:2601.11780.
+
+**Idea clave**: gg → a → tt̄ da el pico; tt̄ fusión con a → invisible da tt̄ + E_T^miss. El canal invisible distingue toponio de un pseudoescalar BSM y lleva la información de la DE.
