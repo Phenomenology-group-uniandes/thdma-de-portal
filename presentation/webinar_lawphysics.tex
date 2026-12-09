@@ -290,16 +290,7 @@ A narrow resonance, $\Gamma/m_a\lesssim5\%$, requires \alert{$c_s^2\gtrsim2\time
 \begin{columns}[T]
 \begin{column}{0.46\textwidth}
 \centering
-\begin{tikzpicture}[scale=0.85]
-  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,-1.15) -- (-0.3,-0.28);
-  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,1.15) -- (-0.3,0.28);
-  \node[font=\tiny] at (-2.0,1.15) {$g$}; \node[font=\tiny] at (-2.0,-1.15) {$g$};
-  \filldraw (0,0) circle (1.4pt); \node[font=\tiny,above] at (0,0.15) {$a$};
-  \draw[thick] (0,0) -- (1.4,1.0) node[right,font=\tiny]{$t$};
-  \draw[thick] (0,0) -- (1.4,0.3) node[right,font=\tiny]{$\bar t$};
-  \draw[thick,dashed,orange] (0,0) -- (1.4,-0.4) node[right,font=\tiny]{$\chi,\phi$};
-  \draw[thick,dashed,orange] (0,0) -- (1.4,-1.1) node[right,font=\tiny]{$\chi,\phi$};
-\end{tikzpicture}
+\includegraphics[width=\textwidth]{feynman/ggF_a.pdf}
 
 \small visible: a $t\bar t$ resonance\\ invisible: missing transverse energy, $E_T^{\rm miss}$
 \end{column}
@@ -308,7 +299,7 @@ A narrow resonance, $\Gamma/m_a\lesssim5\%$, requires \alert{$c_s^2\gtrsim2\time
 \begin{tikzpicture}
 \begin{axis}[width=5.4cm, height=3.8cm, xlabel={\tiny $m_{t\bar t}$}, ylabel={\tiny events},
   xtick=\empty, ytick=\empty, axis lines=left,
-  legend style={font=\tiny,draw=none,fill=none,at={(0.97,0.95)},anchor=north east}]
+  legend style={font=\tiny,draw=none,fill=none,at={(0.5,-0.22)},anchor=north,legend columns=1,cells={anchor=west}}]
   \addplot[orange,dashed,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)}; \addlegendentry{SM}
   \addplot[blue!70!black,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+1.1*exp(-((x-2.6)^2)/0.05)}; \addlegendentry{SM + $a$}
   \addplot[teal,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+0.5*exp(-((x-2.6)^2)/0.3)}; \addlegendentry{SM + broad $a$ (small $c_s$)}

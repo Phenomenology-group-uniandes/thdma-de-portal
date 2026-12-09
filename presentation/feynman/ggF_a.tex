@@ -1,0 +1,30 @@
+\documentclass[border={10pt 12pt 38pt 16pt}]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[force]{feynmp-auto}
+\begin{document}
+\begin{fmffile}{ggFa}
+\begin{fmfgraph*}(140,75)
+  \fmfleft{g1,g2}
+  \fmfright{f1,f2}
+  \fmflabel{$g$}{g1}
+  \fmflabel{$g$}{g2}
+  % gluons into the top loop
+  \fmf{gluon,tension=1.2}{g1,t1}
+  \fmf{gluon,tension=1.2}{g2,t2}
+  % top triangle
+  \fmf{fermion,label=$t$,label.side=left,tension=0.6}{t1,t2}
+  \fmf{fermion,tension=0.6}{t2,t3}
+  \fmf{fermion,tension=0.6}{t3,t1}
+  % mediator
+  \fmf{dashes,label=$a$,label.side=left,tension=1.4}{t3,d}
+  % decay products
+  \fmf{plain,tension=1}{d,f1}
+  \fmf{plain,tension=1}{d,f2}
+  \fmflabel{$t,\ \chi,\ \phi$}{f2}
+  \fmflabel{$\bar t,\ \bar\chi,\ \phi$}{f1}
+  \fmfdot{t1,t2,t3,d}
+\end{fmfgraph*}
+\end{fmffile}
+\end{document}
