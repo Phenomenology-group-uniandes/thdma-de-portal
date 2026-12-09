@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 7.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 8.
 
 ---
 
@@ -297,3 +297,43 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Why not couple phi directly to the Higgs?* The operator (∂φ)²|H|² is dimension six, one power higher. With a singlet mediator, the leading coupling is dimension five.
 
 **Idea clave**: un solo mediador, a⁰, conecta el SM (vía θ), la DM (vía y_χ) y la DE (vía C₅/Λ₅ y C₈/Λ₈⁴).
+
+---
+
+## Slide 8 — Two operators: a new decay and a dressed mediator
+
+**Say**
+
+> The two effective couplings of the diagram come from two operators.
+> L5 is C5 over Lambda5, times a-zero, times d-phi squared.
+> L8 is C8 over Lambda8 to the fourth, times d-phi squared, times d-a-zero squared.
+>
+> L5 opens a new decay channel: a goes to phi phi.
+> The phi quanta are stable, because the theory is symmetric under phi going to minus phi.
+> They escape the detector, so they appear as missing energy.
+>
+> L8 plays a different role: it dresses the mediator.
+> In the dark-energy background, d-phi squared has an expectation value, minus two X.
+> Then the kinetic term of a-zero is multiplied by a factor Z_a.
+> Z_a is one minus two C8, times the dark-energy density, times one plus w, over kappa Lambda8 to the fourth.
+>
+> This is like light in a plasma: the medium changes how the particle propagates.
+> On Earth, Z_a different from one needs a local value of X, different from the cosmological one.
+> We have no mechanism for that yet, so we treat Z_a as a phenomenological parameter.
+
+**Read the math as**
+
+- ℒ₅ = (C₅/Λ₅) a⁰(∂φ)²: "L-five equals C-five over Lambda-five, a-zero, d-phi squared".
+- ℒ₈ = (C₈/Λ₈⁴)(∂φ)²(∂a⁰)²: "L-eight equals C-eight over Lambda-eight to the fourth, d-phi squared, d-a-zero squared".
+- φ → −φ: "phi goes to minus phi".
+- ⟨(∂φ)²⟩ = −2X: "the expectation value of d-phi squared is minus two X".
+- ½ Z_a (∂a)²: "one half Z-a, d-a squared".
+- Z_a = 1 − 2C₈ρ_φ(1+w)/(κΛ₈⁴): "Z-a equals one minus two C-eight rho-phi, one plus w, over kappa Lambda-eight to the fourth".
+
+**If someone asks**
+
+- *Are the operators gauge invariant?* Yes. a-zero is a gauge singlet, so both operators are invariant under SU(2) times U(1).
+- *Why is Z_a related to 1 + w?* The background kinetic energy is X = rho-phi (1 + w) / (2 kappa). Z_a − 1 is proportional to X, so it vanishes for a cosmological constant, w = −1.
+- *How large is Z_a − 1 with the cosmological X?* Tiny: X is of order the dark-energy density, (meV)⁴, so Z_a − 1 ~ C8 (meV/Λ8)⁴. A sizeable effect needs a local background, which is why Z_a is kept as a free parameter.
+
+**Idea clave**: ℒ₅ abre a → φφ (energía faltante); ℒ₈ viste al mediador con Z_a. Z_a ≠ 1 en la Tierra es fenomenológico.
