@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 12.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 13.
 
 ---
 
@@ -504,3 +504,35 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Which papers?* CMS, Rept. Prog. Phys. 88 (2025) 087801, arXiv:2503.22382; ATLAS, arXiv:2601.11780.
 
 **Idea clave**: gg → a → tt̄ da el pico; tt̄ fusión con a → invisible da tt̄ + E_T^miss. El canal invisible distingue toponio de un pseudoescalar BSM y lleva la información de la DE.
+
+---
+
+## Slide 13 — The invisible branching ratio
+
+**Say**
+
+> This plot shows how much of the decay of a is invisible, as a function of c s squared.
+> Invisible means dark matter plus dark-energy quanta.
+> The benchmark is the same as before, with four combinations of kappa and Z_a.
+>
+> For c s squared close to one, the invisible fraction is set by dark matter: about forty-five percent for Z_a equal to one.
+> As c s squared decreases, the phi phi channel takes over.
+> For kappa and Z_a equal to one, the invisible branching ratio is about seventy percent at c s squared of ten to the minus two, and above ninety percent below three times ten to the minus three.
+> Below ten to the minus three, the mediator is almost fully invisible.
+>
+> Smaller kappa moves the curves to larger c s squared, because the phi phi width grows like one over kappa squared.
+>
+> For the collider, this is the other side of the bump: the visible top-pair rate drops, and the missing-energy rate grows.
+
+**Read the math as**
+
+- BR(a → invisible) = BR(χχ̄) + BR(φφ): "the invisible branching ratio is the branching ratio to chi chi-bar plus the one to phi phi".
+- c_s² ~ 10⁻³: "c s squared around ten to the minus three".
+
+**If someone asks**
+
+- *Why does Z_a change the plateau at c_s² = 1?* Z_a rescales the physical mass, m = m_a/√Z_a. For Z_a = 0.5 the physical mass is larger, the top-pair channel has more phase space, and the visible fraction grows; the invisible plateau drops to about thirty percent.
+- *Is this the paper's figure?* It is the right panel of the paper's branching-ratio figure, recomputed with the width formula of slide 10, with the same benchmark and curves.
+- *Numbers for κ = Z_a = 1:* BR(invisible) = 0.46 at c_s² = 1, 0.69 at 10⁻², 0.90 at 3×10⁻³, 0.98 at 10⁻³.
+
+**Idea clave**: al bajar c_s², φφ domina y a se vuelve casi totalmente invisible (BR_inv > 90 % para c_s² ≲ 3×10⁻³ con κ = Z_a = 1).
