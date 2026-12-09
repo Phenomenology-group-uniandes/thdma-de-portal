@@ -277,6 +277,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > The diagram summarizes the structure.
 > The visible sector talks to the mediator only through the mixing angle theta.
 > The mediator couples to dark matter with y chi, and to dark energy with two effective couplings, C5 over Lambda5 and C8 over Lambda8 to the fourth.
+> Solid lines are renormalizable couplings. The dashed line marks effective couplings: higher-dimension operators, suppressed by the scales Lambda5 and Lambda8.
 > There is no direct coupling between the Standard Model and the dark sector.
 > Every dark-sector effect at a collider goes through a-zero.
 
