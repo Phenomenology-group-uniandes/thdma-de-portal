@@ -233,7 +233,10 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > We write the field as the background plus a small fluctuation, delta phi.
 > Keeping the quadratic terms, time derivatives come with Sigma, and space derivatives with kappa.
 > Sigma is P-sub-X plus two X P-sub-X-X, which is kappa over c s squared.
-> So the ratio of the two gives exactly the sound speed, and the quanta have energy c s times k.
+> Sigma plays the role of the compressibility of the medium: it is the inertia of the ripples.
+> Kappa is the stiffness: it is the energy cost of a gradient.
+> As in any wave, the speed squared is stiffness over inertia: c s squared equals kappa over Sigma.
+> So the quanta have energy c s times k.
 > They are ordinary particles, with a different cone.
 > And Sigma will matter later: it sets the normalization of the field.
 >
@@ -246,10 +249,13 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - c_s² ≪ 1: "c s squared much smaller than one".
 - ℒ⁽²⁾ = ½Σ(∂ₜδφ)² − ½κ(∇δφ)²: "L-two equals one half Sigma, times d-t delta phi squared, minus one half kappa, times gradient of delta phi squared".
 - Σ ≡ P_X + 2XP_XX = κ/c_s²: "Sigma is P-sub-X plus two X P-sub-X-X, which equals kappa over c s squared".
+- c_s² = κ/Σ: "c s squared equals kappa over Sigma" (stiffness over compressibility).
 
 **If someone asks**
 
+- *What are Sigma and kappa, physically?* A shift-symmetric P(X) is formally a superfluid: phi is the phase, mu = sqrt(2X) the chemical potential, and n = dP/dmu the number density. Then Sigma = dn/dmu is the compressibility (charge susceptibility), and kappa = n/mu is the stiffness (superfluid density over mu). Their ratio, c_s² = kappa/Sigma, is the usual dp/drho of a fluid. Same as a string: speed squared equals tension over mass density.
+- *Which one is the no-ghost condition?* Strictly, Sigma > 0 is the no-ghost condition (sign of the time-derivative term), and kappa > 0 is gradient stability (it makes c_s² positive). With c_s² > 0 both hold together.
 - *Why is the background constant at a collider?* The field changes on the time scale of the age of the Universe, one over H-zero. A collision lasts about one over the collision energy. The ratio is ten to the minus forty-four.
 - *What does c_s ≪ 1 do in cosmology?* Dark energy can cluster, like matter does, on scales larger than its sound horizon.
 
-**Idea clave**: w(z) no distingue los modelos; c_s sí. Las ondulaciones son partículas normales con otro cono; Σ fija su normalización.
+**Idea clave**: w(z) no distingue los modelos; c_s sí. Las ondulaciones son partículas normales con otro cono. Σ = compresibilidad (inercia), κ = rigidez; c_s² = κ/Σ. Σ fija la normalización.
