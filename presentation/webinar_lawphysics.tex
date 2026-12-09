@@ -184,44 +184,27 @@ Quanta with $E=c_s|\mathbf k|$: \alert{ordinary particles with a different cone}
 % ==================================================================
 \section{3. A bridge to particles}
 
-\begin{frame}{The portal: a pseudoscalar mediator}
+\begin{frame}{The portal: a pseudoscalar mediator}\small
 \begin{itemize}
-  \item Dark energy must couple derivatively. The lowest-dimension operator with a scalar singlet:
-        \[\frac{C_5}{\Lambda_5}\,a^0\,(\partial\phi)^2\qquad(\text{dimension 5})\]
+  \item Dark energy must couple derivatively. The lowest-dimension operator with a scalar singlet
+        is $\frac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$ (dimension 5).
   \item A CP-odd singlet $a^0$ is also the standard portal to \textbf{dark matter}:
         direct detection is suppressed ($\propto q^4$), annihilation is $s$-wave.
   \item It needs a home in the visible sector: mixing with the $A^0$ of a \textbf{two-Higgs-doublet model}.
         This is the 2HDM$+a$, a benchmark model of the LHC dark-matter program.
-  \item 2HDMs are motivated on their own: supersymmetry, axion models, electroweak baryogenesis.
 \end{itemize}
-\end{frame}
-
-\begin{frame}{The model at a glance: $a^0$ as the hub}
 \centering
-\begin{tikzpicture}[font=\scriptsize]
-  \node[box=blue, text width=30mm, minimum height=28mm, align=left] (sm) at (0.1,0) {%
-    \textbf{Visible sector}\\ \textbf{(SM + 2HDM)}\\[1mm]
-    $h,H,H^\pm,A^0$ from $H_{1,2}$\\
-    $q,\ell$: type-I or type-II\\
-    $W,Z,\gamma,g$};
-  \node[box=orange, text width=22mm, minimum height=20mm] (a0) at (5.0,0) {%
-    \textbf{Mediator $a^0$}\\ CP-odd\\ gauge singlet};
-  \node[box=violet, text width=33mm, minimum height=13mm, align=left] (dm) at (10.6,1.45) {%
-    \textbf{Dark matter $\chi$} (Dirac, mass $m_\chi$)\\ stable ($\mathbb{Z}_2$)};
-  \node[box=teal, text width=37mm, minimum height=16mm, align=left] (de) at (10.6,-1.45) {%
-    \textbf{Dark energy $\phi$}\\
-    shift symmetry $\phi\to\phi+c$\\
-    $P(\phi,X)$: $c_s^2,\ \kappa$};
-  \draw[very thick, <->] (sm.east) -- (a0.west);
-  \node[above, align=center] at (2.75,0.1) {$b_P\,a^0H_1^\dagger H_2$\\ (mixing $\theta$)};
+\begin{tikzpicture}[font=\scriptsize, scale=0.95, every node/.append style={transform shape}]
+  \node[box=blue, text width=24mm, minimum height=12mm] (sm) at (0,0) {\textbf{Visible sector}\\ \textbf{(SM + 2HDM)}};
+  \node[box=orange, text width=20mm, minimum height=10mm] (a0) at (4.6,0) {\textbf{Mediator $a^0$}};
+  \node[box=violet, text width=24mm, minimum height=8mm] (dm) at (10.6,0.95) {\textbf{Dark matter $\chi$}};
+  \node[box=teal, text width=24mm, minimum height=8mm] (de) at (10.6,-0.95) {\textbf{Dark energy $\phi$}};
+  \draw[very thick, <->] (sm.east) -- (a0.west) node[midway,above]{mixing $\theta$};
   \draw[very thick, <->] (a0.east) -- (dm.west);
-  \node[anchor=south, align=center] at (7.2,1.05) {$y_\chi\,a^0\bar\chi\gamma_5\chi$};
+  \node[anchor=south] at (6.9,0.7) {$y_\chi\,a^0\bar\chi\gamma_5\chi$};
   \draw[very thick, <->, dashed] (a0.east) -- (de.west);
-  \node[anchor=north, align=center] at (7.3,-1.05) {$\tfrac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$\\[1mm] $\tfrac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a^0)^2$};
+  \node[anchor=north, align=center] at (6.9,-0.7) {$\tfrac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$\\[0.5mm] $\tfrac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a^0)^2$};
 \end{tikzpicture}
-\vspace{3mm}
-
-\footnotesize No direct SM--$\chi$ or SM--$\phi$ coupling: every dark-sector effect at colliders passes through $a^0$.
 \end{frame}
 
 \begin{frame}{At the LHC: anatomy of the signal}
