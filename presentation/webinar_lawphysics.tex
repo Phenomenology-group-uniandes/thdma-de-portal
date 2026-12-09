@@ -288,12 +288,18 @@ A narrow resonance, $\Gamma/m_a\lesssim5\%$, requires \alert{$c_s^2\gtrsim2\time
 
 \begin{frame}{At the LHC: anatomy of the signal}
 \begin{columns}[T]
-\begin{column}{0.30\textwidth}
+\begin{column}{0.60\textwidth}
 \centering
-\includegraphics[width=\textwidth]{feynman/ggF_a.pdf}\\[1mm]
-\footnotesize gluon fusion: $a\to t\bar t$ is a \textbf{resonance} in $m_{t\bar t}$
+\includegraphics[width=0.42\textwidth]{feynman/ttF_a.pdf}\\
+\footnotesize $t\bar t$ fusion: $a\to\chi\bar\chi,\phi\phi$ gives $t\bar t+E_T^{\rm miss}$
+\vspace{-1mm}
+\begin{itemize}\scriptsize
+  \item CMS\textsuperscript{1} and ATLAS\textsuperscript{2} observe an excess at the $t\bar t$ threshold, compatible with toponium; a CP-odd resonance also describes it.
+  \item Toponium decays only to visible tops. A BSM $a$ can also decay \alert{invisibly}: $t\bar t+E_T^{\rm miss}$ and a broader bump help separate the two.
+  \item Dark energy adds $a\to\phi\phi$, with a size set by $\xi$, i.e.\ by $c_s$: the invisible channel carries the dark-energy information.
+\end{itemize}
 \end{column}
-\begin{column}{0.36\textwidth}
+\begin{column}{0.38\textwidth}
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=4.9cm, height=3.0cm, xlabel={\tiny $m_{t\bar t}$}, ylabel={\tiny events},
@@ -303,20 +309,11 @@ A narrow resonance, $\Gamma/m_a\lesssim5\%$, requires \alert{$c_s^2\gtrsim2\time
   \addplot[blue!70!black,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+1.1*exp(-((x-2.6)^2)/0.05)}; \addlegendentry{SM + $a$}
   \addplot[teal,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+0.5*exp(-((x-2.6)^2)/0.3)}; \addlegendentry{SM + broad $a$ (small $c_s$)}
 \end{axis}
-\end{tikzpicture}
-\end{column}
-\begin{column}{0.30\textwidth}
-\centering
-\includegraphics[width=0.8\textwidth]{feynman/ttF_a.pdf}\\[1mm]
-\footnotesize $t\bar t$ fusion: $a\to\chi\bar\chi,\phi\phi$ gives $t\bar t+E_T^{\rm miss}$
+\end{tikzpicture}\\[1mm]
+\includegraphics[width=0.8\textwidth]{feynman/ggF_a.pdf}\\
+\footnotesize gluon fusion: $a\to t\bar t$ is a \textbf{resonance} in $m_{t\bar t}$
 \end{column}
 \end{columns}
-\vspace{-1mm}
-\begin{itemize}\footnotesize
-  \item CMS\textsuperscript{1} and ATLAS\textsuperscript{2} observe an excess at the $t\bar t$ threshold, compatible with toponium; a CP-odd resonance also describes it.
-  \item Toponium decays only to visible tops. A BSM $a$ can also decay \alert{invisibly}: $t\bar t+E_T^{\rm miss}$ and a broader bump help separate the two.
-  \item Dark energy adds $a\to\phi\phi$, with a size set by $\xi$, i.e.\ by $c_s$: the invisible channel carries the dark-energy information.
-\end{itemize}
 \vspace{-1mm}
 {\tiny \textsuperscript{1}CMS, Rept.\ Prog.\ Phys.\ \textbf{88} (2025) 087801, arXiv:2503.22382. \quad \textsuperscript{2}ATLAS, arXiv:2601.11780.}
 \end{frame}
