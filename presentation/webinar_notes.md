@@ -2,7 +2,7 @@
 
 Speaker notes, slide by slide. Each slide has:
 
-- **Say**: text you can read aloud as it is. Short sentences, one idea each.
+- **Say**: text you can read aloud as it is. Short sentences, one idea each, in a continuous flow (no rhetorical questions).
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
@@ -213,7 +213,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 **Say**
 
-> What can cosmology tell us about all this? Let me show what the expansion history can see, and what it cannot.
+> Cosmology measures this field through the expansion history, and the expansion sees only part of it.
 > An equation of state close to minus one means a small kinetic energy.
 > In fact, X is fixed by the density and by how far w is from minus one.
 >
@@ -229,7 +229,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > Quintessence has w close to minus one, and c s equal to one.
 > k-essence can have the same w, but a sound speed much smaller than one.
 >
-> So what the expansion cannot see are the ripples. Let me write them down.
+> The part it misses is the ripples, and we can write them down explicitly.
 > We write the field as the background plus a small fluctuation, delta phi.
 > Keeping the quadratic terms, time derivatives come with Sigma, and space derivatives with kappa.
 > Sigma is P-sub-X plus two X P-sub-X-X, which is kappa over c s squared.
@@ -237,7 +237,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > They are ordinary particles, with a different cone.
 > And Sigma will matter later: it sets the normalization of the field.
 >
-> This brings us to the question of this talk: can colliders see signatures of the sound speed?
+> This leads to the central idea of this talk: colliders can look for signatures of the sound speed, and the rest of the talk shows how.
 
 **Read the math as**
 
