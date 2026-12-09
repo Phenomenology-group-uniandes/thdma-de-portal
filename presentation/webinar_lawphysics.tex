@@ -1,0 +1,733 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{metropolis}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,booktabs,xcolor,slashed}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,decorations.pathmorphing}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{bm}
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, text width=35mm, inner sep=2pt, fill=#1!12, draw=#1!70!black},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lab/.style={font=\tiny\itshape, text=gray!70!black}}
+\newcommand{\Lag}{\mathcal{L}}
+\graphicspath{{../docs/figs/}{../papers/2606.27441/}}
+\newcommand{\fig}[2][0.3]{\includegraphics[width=#1\textwidth]{#2}}
+\newcommand{\wip}{\hfill{\small\color{orange!80!black}[work in progress]}}
+
+\title{Probing dark energy microphysics at colliders}
+\subtitle{From $k$-essence to a pseudoscalar portal in the 2HDM$+a$}
+\author{C.~Rodr\'iguez {\small(with C.~Bashyam, A.~Gurrola, A.~Fl\'orez)}}
+\date{LAWPhysics webinar, 9 December 2026}
+\institute{}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{Outline}\small
+\begin{enumerate}
+  \item From $\Lambda$ to a dynamical field: $k$-essence and quintessence.
+  \item The field as a fluid: pressure, density, sound speed, acoustic metric.
+  \item A bridge to particles: the pseudoscalar portal.
+  \item The collider observable: a sound-speed-dependent width.
+\end{enumerate}
+\vspace{1mm}
+{\color{orange!80!black}\textbf{Work in progress}}
+\begin{enumerate}\setcounter{enumi}{4}
+  \item The 2HDM$+a$ in detail: parameters and constraints.
+  \item A global scan: what is allowed, and how dark energy deforms it.
+  \item Proposed searches, challenges and outlook.
+\end{enumerate}
+\vspace{1mm}
+\footnotesize Based on C.~Bashyam, A.~Gurrola, A.~Fl\'orez, C.~Rodr\'iguez, Phys.\ Dark Univ.\ \textbf{54}, 102483 (2026), arXiv:2606.27441.
+\end{frame}
+
+% ==================================================================
+\section{1. From $\Lambda$ to a dynamical field}
+
+\begin{frame}{The simplest answer: a cosmological constant}
+\begin{itemize}
+  \item $\Lambda$CDM: $w\equiv p/\rho=-1$ exactly, constant in time and space.
+  \item Fits CMB, BAO and supernovae remarkably well \dots
+  \item \dots but: the value of $\Lambda$ (fine tuning), the coincidence problem, and no dynamics to test.
+  \item \textbf{DESI DR2} (BAO + CMB + SNe): a $2.8$--$4\sigma$ preference for an evolving $w(z)$.
+        Not conclusive, but it makes dynamical dark energy a serious option.
+\end{itemize}
+\vspace{2mm}
+\alert{If dark energy is dynamical, it is a field. A field has more properties than $w$.}
+\end{frame}
+
+\begin{frame}{$k$-essence: the general shift-symmetric scalar}
+\[
+S_\phi=\int d^4x\sqrt{-g}\;P(\phi,X),\qquad X\equiv-\tfrac12\,g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi
+\]
+\begin{itemize}
+  \item The most general Lagrangian with at most first derivatives of $\phi$.
+  \item \textbf{Quintessence} is the special case $P=X-V(\phi)$: canonical kinetic term plus a potential.
+  \item An approximate \textbf{shift symmetry} $\phi\to\phi+c$ protects the tiny mass and the flat potential.
+  \item Consequence for us: $\phi$ can only couple to other fields through \alert{derivatives}, $\partial_\mu\phi$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Same expansion history, different physics}\small
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+  \item The background expansion only measures $w(z)$.
+  \item Many different $P(\phi,X)$ give the same $w(z)$.
+  \item What distinguishes them: how \emph{fluctuations} of the field propagate.
+  \item That is controlled by the \alert{sound speed} $c_s^2$, which is still essentially unconstrained.
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \draw[->,thick] (0,0) -- (4.2,0) node[right]{\scriptsize $z$};
+  \draw[->,thick] (0,0) -- (0,2.4) node[above]{\scriptsize $w(z)$};
+  \draw[blue!70!black,thick] (0,1.2) -- (4,1.2);
+  \draw[orange,thick,dashed] (0,1.4) .. controls (1.5,1.0) and (2.5,1.3) .. (4,1.2);
+  \draw[teal,thick,dotted] (0,1.0) .. controls (1.5,1.4) and (2.5,1.1) .. (4,1.2);
+  \node[font=\tiny,align=center] at (2.2,0.4) {same $w(z)$, different microphysics};
+\end{tikzpicture}
+\begin{center}\small
+\begin{tabular}{lcc}\toprule
+model & $w$ & $c_s^2$\\\midrule
+$\Lambda$ & $-1$ & ---\\
+quintessence & $\gtrsim-1$ & $1$\\
+$k$-essence & $\gtrsim-1$ & $\ll1$ possible\\\bottomrule
+\end{tabular}
+\end{center}
+\vspace{2mm}
+\small $c_s^2\ll1$: dark energy clusters and takes part in structure formation.
+\end{column}
+\end{columns}
+\vspace{3mm}
+\centering\alert{Question: can colliders see signatures of $c_s^2$?}
+\end{frame}
+
+% ==================================================================
+\section{2. The field as a fluid}
+
+
+\begin{frame}{Why a fluid? Start with water}\small
+Slightly compress the water at one end: it becomes denser and its pressure rises.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\[
+\rho(t,x)=\rho_0+\delta\rho(t,x)
+\]\[
+p(t,x)=p_0+\delta p(t,x)
+\]\[
+v(t,x)=\delta v(t,x)
+\]
+\begin{itemize}
+  \item $\delta\rho$: how much the local density changes.
+  \item $\delta p$: how much the local pressure changes.
+  \item $\delta v$: how fast the fluid elements move.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \foreach \x in {0,0.25,...,1.0} \draw[blue!60] (\x,0) -- (\x,1.4);
+  \foreach \x in {1.15,1.3,...,1.9} \draw[blue!80!black,thick] (\x,0) -- (\x,1.4);
+  \foreach \x in {2.2,2.5,...,3.4} \draw[blue!40] (\x,0) -- (\x,1.4);
+  \foreach \x in {3.55,3.7,...,4.3} \draw[blue!80!black,thick] (\x,0) -- (\x,1.4);
+  \draw[->,orange,thick] (1.2,1.7) -- (3.6,1.7) node[midway,above,font=\scriptsize]{$c_s$};
+  \node[font=\tiny] at (2.2,-0.4) {compressions and rarefactions};
+\end{tikzpicture}
+
+\vspace{2mm}
+The extra pressure pushes the water, it overshoots, and the disturbance travels with
+\[\alert{c_s^2=\frac{\delta p}{\delta\rho}}\]
+\end{column}
+\end{columns}
+\vspace{1mm}
+$w=p/\rho$ compares the \emph{totals}; $c_s^2$ compares the \emph{changes}: same $w$, different sound speed.
+$\Lambda$ ($w=-1$) cannot be disturbed: no sound speed.
+\end{frame}
+
+\begin{frame}{Every Fourier mode is an oscillator}
+Decompose a perturbation into Fourier modes, each with wave vector $\mathbf k$:
+\[
+\delta\rho(t,\mathbf x)=\int\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}
+\quad\Longrightarrow\quad
+\ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0
+\]
+A harmonic oscillator for each $\mathbf k$, with frequency
+\[\boxed{\ \omega_k=c_s\,k\ }\]
+\begin{itemize}
+  \item \alert{The sound speed sets the frequency of every mode.}
+  \item Quantize each oscillator: quanta with energy $E=\omega_k=c_s k$. These are the dark-energy ``particles''.
+  \item For a given energy, a small $c_s$ means a \emph{large} momentum $k=E/c_s$: many more states available.
+        This is where colliders will feel $c_s$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pressure, density and sound speed}
+The scalar field is such a fluid. For a homogeneous background $\bar\phi(t)$, $P(\phi,X)$ behaves as a perfect fluid:
+\[
+p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad \rho_\phi+p_\phi=2XP_X
+\]
+\[
+c_s^2\equiv\frac{\delta p}{\delta\rho}\Big|_{\rm rest}=\frac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0\ \ (\text{no ghost})
+\]
+\begin{itemize}
+  \item $w\simeq-1$ $\Leftrightarrow$ small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.
+  \item $w$ fixes the \emph{size} of the background $X$; $c_s^2$ fixes the \emph{dynamics} of fluctuations.
+  \item Quintessence: $P_{XX}=0$ $\Rightarrow$ $c_s^2=1$. Any $P_{XX}\neq0$ moves $c_s$ away from 1.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Fluctuations: sound waves in the dark-energy medium}
+Expand $\phi=\bar\phi(t)+\delta\phi$ and keep the quadratic terms:
+\[
+\Lag^{(2)}=\tfrac12\,\Sigma\,(\partial_t\delta\phi)^2-\tfrac12\,\kappa\,(\nabla\delta\phi)^2,
+\qquad \Sigma\equiv P_X+2XP_{XX}
+\]
+\[
+\Rightarrow\quad \omega=c_s|\mathbf k|,\qquad c_s^2=\kappa/\Sigma
+\]
+\begin{itemize}
+  \item Time and space derivatives have different weights: the background picks a rest frame.
+  \item Quanta of $\delta\phi$ behave like \alert{phonons} with speed $c_s$, not like relativistic particles.
+  \item Canonical field: $\phi_c=\sqrt\Sigma\,\delta\phi$. Every coupling to $\delta\phi$ is rescaled by $1/\sqrt\Sigma=c_s/\sqrt\kappa$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Picturing the field and its fluctuations}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \draw[->] (0,0) -- (5.4,0) node[right,font=\tiny]{position $x$};
+  \draw[->] (0,-0.4) -- (0,2.5) node[above,font=\tiny]{$\phi$};
+  \draw[blue!70!black,dashed,thick] (0,1.2) -- (5.1,1.2);
+  \node[font=\tiny,blue!70!black,anchor=west] at (5.15,1.2) {$\bar\phi(t)$};
+  \draw[orange,thick,domain=0:5,samples=120,smooth,variable=\x]
+        plot ({\x},{1.2+0.28*sin(360*1.3*\x)+0.09*sin(360*3.1*\x)});
+  \node[font=\tiny,orange!80!black] at (2.6,2.15) {$\phi(t,x)=\bar\phi(t)+\delta\phi(t,x)$};
+\end{tikzpicture}
+
+\small A slowly rolling background (drives acceleration) plus small ripples: the quanta a collider could produce.
+\end{column}
+\begin{column}{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \draw[->] (-2.6,0) -- (2.6,0) node[right,font=\tiny]{$x$};
+  \draw[->] (0,0) -- (0,2.7) node[above,font=\tiny]{$t$};
+  \draw[blue!70!black,thick] (0,0) -- (2.3,2.3); \draw[blue!70!black,thick] (0,0) -- (-2.3,2.3);
+  \node[font=\tiny,blue!70!black] at (1.55,2.55) {light cone, $c=1$};
+  \draw[orange,thick] (0,0) -- (1.05,2.3); \draw[orange,thick] (0,0) -- (-1.05,2.3);
+  \node[font=\tiny,orange!80!black,align=left] at (1.55,1.05) {sound cone\\ $c_s<1$};
+\end{tikzpicture}
+
+\small $\omega=c_s|\mathbf k|$: for $c_s<1$ the ripples propagate inside the light cone.
+\end{column}
+\end{columns}
+\vspace{2mm}
+\begin{alertblock}{The picture to keep}
+\small The ripples $\delta\phi$ are the $\phi$ quanta that escape as missing momentum in $a\to\phi\phi$,
+and $c_s$ controls how they carry that momentum away.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{The acoustic metric}
+The same quadratic action, written as a field on an effective geometry:
+\[
+S^{(2)}=-\tfrac12\int d^4x\,\mathcal A\sqrt{-G}\;G^{\mu\nu}\partial_\mu\delta\phi\,\partial_\nu\delta\phi,
+\qquad
+ds^2_{\rm ac}=-dt^2+\frac{d\mathbf x^2}{c_s^2}
+\]
+\begin{itemize}
+  \item The fluctuations see a ``sound cone'' instead of the light cone.
+  \item $\sqrt{-G}=c_s^{-3}$: the volume of the acoustic geometry is larger by $c_s^{-3}$.
+  \item In practice: \alert{two-body phase space grows as $1/c_s^3$}. For fixed energy, slow quanta have
+        large momenta, $|\mathbf k|=\omega/c_s$, and many more states are available.
+  \item Equivalent to the collider $S$-matrix with $\omega=c_s|\mathbf k|$ (shown explicitly in the paper).
+  \item The background is locally constant: corrections $\sim H_0/E_{\rm coll}\sim10^{-44}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The background also dresses other fields: $Z_a$}
+Any field coupled to $(\partial\phi)^2$ feels the background $\langle(\partial\phi)^2\rangle=-2X$. For a mediator $a$:
+\[
+\tfrac12(\partial a)^2+\frac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a)^2
+\;\to\;\tfrac12\,Z_a\,(\partial a)^2,
+\qquad Z_a=1-\frac{2C_8\,\rho_\phi(1+w)}{\kappa\,\Lambda_8^4}
+\]
+\begin{itemize}
+  \item Like light in a plasma or phonons in a strained lattice: the medium reshapes propagation.
+  \item Canonical field $\hat a=\sqrt{Z_a}\,a$: masses and couplings of $a$ are rescaled.
+  \item On Earth, $Z_a\neq1$ needs a local $X$ different from the cosmological one: treated as a phenomenological parameter.
+\end{itemize}
+\vspace{1mm}
+\alert{Lesson: the medium changes propagation ($c_s$) and normalization ($\kappa$, $Z_a$). Only combinations are physical.}
+\end{frame}
+
+% ==================================================================
+\section{3. A bridge to particles}
+
+\begin{frame}{Why a pseudoscalar mediator?}
+\begin{itemize}
+  \item Dark energy must couple derivatively. The lowest-dimension operator with a scalar singlet:
+        \[\frac{C_5}{\Lambda_5}\,a^0\,(\partial\phi)^2\qquad(\text{dimension 5})\]
+  \item A CP-odd singlet $a^0$ is also the standard portal to \textbf{dark matter}:
+        direct detection is suppressed ($\propto q^4$), annihilation is $s$-wave.
+  \item It needs a home in the visible sector: mixing with the $A^0$ of a \textbf{two-Higgs-doublet model}.
+        This is the 2HDM$+a$, a benchmark model of the LHC dark-matter program.
+  \item 2HDMs are motivated on their own: supersymmetry, axion models, electroweak baryogenesis.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The model at a glance: $a^0$ as the hub}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \node[box=blue, text width=30mm, minimum height=28mm, align=left] (sm) at (0.1,0) {%
+    \textbf{Visible sector}\\ \textbf{(SM + 2HDM)}\\[1mm]
+    $h,H,H^\pm,A^0$ from $H_{1,2}$\\
+    $q,\ell$: type-I or type-II\\
+    $W,Z,\gamma,g$};
+  \node[box=orange, text width=22mm, minimum height=20mm] (a0) at (5.0,0) {%
+    \textbf{Mediator $a^0$}\\ CP-odd\\ gauge singlet};
+  \node[box=violet, text width=33mm, minimum height=13mm, align=left] (dm) at (10.6,1.45) {%
+    \textbf{Dark matter $\chi$} (Dirac)\\ stable ($\mathbb{Z}_2$)};
+  \node[box=teal, text width=37mm, minimum height=16mm, align=left] (de) at (10.6,-1.45) {%
+    \textbf{Dark energy $\phi$}\\
+    shift symmetry $\phi\to\phi+c$\\
+    $P(\phi,X)$: $c_s^2,\ \kappa$};
+  \draw[very thick, <->] (sm.east) -- (a0.west);
+  \node[above, align=center] at (2.75,0.1) {$b_P\,a^0H_1^\dagger H_2$\\ (mixing $\theta$)};
+  \draw[very thick, <->] (a0.east) -- (dm.west);
+  \node[anchor=south, align=center] at (7.2,1.05) {$y_\chi\,a^0\bar\chi\gamma_5\chi$};
+  \draw[very thick, <->, dashed] (a0.east) -- (de.west);
+  \node[anchor=north, align=center] at (7.3,-1.05) {$\tfrac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$\\[1mm] $\tfrac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a^0)^2$};
+\end{tikzpicture}
+\vspace{3mm}
+
+\footnotesize No direct SM--$\chi$ or SM--$\phi$ coupling: every dark-sector effect at colliders passes through $a^0$.
+\end{frame}
+
+\begin{frame}{At the LHC: anatomy of the signal}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,-1.15) -- (-0.3,-0.28);
+  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,1.15) -- (-0.3,0.28);
+  \node[font=\tiny] at (-2.0,1.15) {$g$}; \node[font=\tiny] at (-2.0,-1.15) {$g$};
+  \filldraw (0,0) circle (1.4pt); \node[font=\tiny,above] at (0,0.15) {$a$};
+  \draw[thick] (0,0) -- (1.4,1.0) node[right,font=\tiny]{$t$};
+  \draw[thick] (0,0) -- (1.4,0.3) node[right,font=\tiny]{$\bar t$};
+  \draw[thick,dashed,orange] (0,0) -- (1.4,-0.4) node[right,font=\tiny]{$\chi,\phi$};
+  \draw[thick,dashed,orange] (0,0) -- (1.4,-1.1) node[right,font=\tiny]{$\chi,\phi$};
+\end{tikzpicture}
+
+\small visible: a $t\bar t$ resonance\\ invisible: $E_T^{\rm miss}$
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.4cm, height=3.8cm, xlabel={\tiny $m_{t\bar t}$}, ylabel={\tiny events},
+  xtick=\empty, ytick=\empty, axis lines=left,
+  legend style={font=\tiny,draw=none,fill=none,at={(0.97,0.95)},anchor=north east}]
+  \addplot[orange,dashed,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)}; \addlegendentry{SM}
+  \addplot[blue!70!black,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+1.1*exp(-((x-2.6)^2)/0.05)}; \addlegendentry{SM + $a$}
+  \addplot[teal,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+0.5*exp(-((x-2.6)^2)/0.3)}; \addlegendentry{SM + broad $a$ (small $c_s$)}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\begin{itemize}\small
+  \item ATLAS and CMS report an excess in $t\bar t$ near threshold: a natural place for a pseudoscalar.
+  \item Dark energy opens invisible decays: the bump becomes broader and smaller.
+\end{itemize}
+\end{frame}
+
+% ==================================================================
+\section{4. The collider observable}
+
+\begin{frame}{Two operators, two roles}
+\[
+\Lag_5=\frac{C_5}{\Lambda_5}\,a^0\,(\partial\phi)^2,\qquad
+\Lag_8=\frac{C_8}{\Lambda_8^4}\,(\partial\phi)^2(\partial a^0)^2
+\]
+\begin{itemize}
+  \item $\Lag_5$: \textbf{opens a new decay}, $a\to\phi\phi$. The $\phi$ quanta are stable ($\phi\to-\phi$) and escape: missing energy.
+  \item $\Lag_8$: with the background $X$, \textbf{rescales the kinetic term} of $a^0$ $\Rightarrow$ $Z_a$.
+  \item Both are invariant under $SU(2)\times U(1)$ because $a^0$ is a singlet.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Kinetic normalization and physical parameters}
+Canonical normalization $\hat a^0=\sqrt{Z_a}\,a^0$, $\phi_c=\sqrt\Sigma\,\delta\phi$:
+\begin{center}\small
+\begin{tabular}{lcl}\toprule
+$m_P^2$ & $\to$ & $m_P^2/Z_a$\\
+$b_P,\ y_\chi$ & $\to$ & $b_P/\sqrt{Z_a},\ y_\chi/\sqrt{Z_a}$\\
+$C_5/\Lambda_5$ & $\to$ & $g=\dfrac{C_5}{\Lambda_5}\dfrac{c_s^2}{\kappa}\dfrac{1}{\sqrt{Z_a}}$\\
+SM Yukawas, gauge couplings & & unchanged\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item The ``bare'' parameters of the Lagrangian are not what a collider measures.
+  \item \textbf{Physical} parameters: masses, mixing and couplings of the canonical fields.
+  \item $Z_a$ alone is a reparametrization: it is absorbed into $(m_a,\theta,y_\chi)$.
+        What is \emph{not} absorbed is the dependence on $(c_s,\kappa)$ of the $\phi\phi$ channel.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The sound-speed-dependent width}\small
+$a(p)\to\phi(p_1)\phi(p_2)$ with the derivative vertex and $\omega_i=c_s|\mathbf p_i|$:
+\[
+\mathcal M=2g\,(p_1\!\cdot p_2),\qquad p_1\!\cdot p_2=\frac{m^2}{4}\big(1+c_s^{-2}\big),\qquad
+\int d\Phi_2=\frac{1}{8\pi c_s^3}
+\]
+\[
+\boxed{\ \Gamma(a\to\phi\phi)=\frac{C_5^2}{Z_a\Lambda_5^2}\;\frac{(1+c_s^2)^2}{\kappa^2\,c_s^3}\;\frac{m_a^3}{128\pi}\ }
+\]
+\begin{itemize}
+  \item $m^3$: two derivatives $\Rightarrow$ $|\mathcal M|^2\propto m^4$. Fixed by symmetry, not by a specific $P(X)$.
+  \item $c_s^{-3}$ from phase space (acoustic volume); $(1+c_s^{-2})^2$ from the vertex times $c_s^4/\kappa^2$ from the normalization.
+  \item Small $c_s$ \alert{enhances} the width: a slow sound speed makes dark energy easier to produce.
+\end{itemize}
+\vspace{1mm}
+\scriptsize Normalization: $\mathcal M$ includes the factor 2 from the two identical $\phi$; the numerical prefactor is
+$4\times$ the published one (erratum in preparation). Cross-check: $h\to G^0G^0$ in the SM.
+\end{frame}
+
+\begin{frame}{The enhancement factor $\mathcal G(c_s)$}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\[\mathcal G(c_s)\equiv\frac{(1+c_s^2)^2}{c_s^3},\qquad \mathcal G(1)=4\]
+\begin{itemize}\small
+  \item Two compounding effects as $c_s\to0$: a larger matrix element ($p_1\!\cdot p_2$ grows) and
+        a larger density of states.
+  \item $c_s^2=0.01$: $\mathcal G\approx10^3$, a width $250\times$ the quintessence one.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm, height=4.5cm, xlabel={$c_s^2$}, ylabel={$\mathcal G(c_s)$},
+  xmode=log, ymode=log, xmin=0.005, xmax=1, tick label style={font=\tiny}, label style={font=\small},
+  axis lines=left, thick, no markers]
+  \addplot[orange,domain=0.005:1,samples=60] {(1+x)^2/x^1.5};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{All of dark energy in one number}
+\[
+\Gamma(a\to\phi\phi)=\frac{\xi}{128\pi}\,m_a^3,\qquad
+\boxed{\ \xi\equiv\frac{C_5^2}{Z_a\Lambda_5^2}\,\frac{(1+c_s^2)^2}{\kappa^2c_s^3}\ }
+\]
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Quintessence} ($c_s=\kappa=Z_a=C_5=1$):\\
+$\Lambda_5=2/\sqrt\xi$
+\begin{center}\small
+\begin{tabular}{cc}\toprule
+$\xi$ [GeV$^{-2}$] & $\Lambda_5$\\\midrule
+$10^{-8}$ & 20 TeV\\
+$10^{-6}$ & 2 TeV\\
+$10^{-4}$ & 200 GeV\\\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{$k$-essence}: $\xi\propto c_s^{-3}$\\[1mm]
+\small $\Lambda_5=10$ TeV, $c_s^2=0.01$, $\kappa=0.5$:\\
+$\xi\sim5\times10^{-5}$ GeV$^{-2}$.\\[2mm]
+\normalsize A large width does \emph{not} need a low cutoff: it can be a small sound speed.
+\end{column}
+\end{columns}
+\vspace{2mm}
+\centering\alert{Colliders bound $\xi$; each dark-energy model is a curve $\xi(c_s^2,\kappa)$.}
+\end{frame}
+
+\begin{frame}{How large is the effect? The total width}
+\centering
+\includegraphics[width=0.62\textwidth]{totwidth_cs2Za_onetoten_v2.png}
+
+\footnotesize $\Gamma_{\rm tot}/m_a$ vs $(c_s^2,Z_a)$ for $m_a=365$, 1000 GeV and $\kappa=0.5$, 1.
+For $c_s^2\lesssim0.1$ the mediator becomes a broad resonance. (Figure from arXiv:2606.27441.)
+\end{frame}
+
+\begin{frame}{Visible vs invisible, and the top kinematics}
+\centering
+\begin{tabular}{cc}
+\includegraphics[width=0.44\textwidth]{branchingratios_cs2.pdf} &
+\includegraphics[width=0.44\textwidth]{leadingtopptdist_ma365_v3.pdf}
+\end{tabular}
+\begin{itemize}\small
+  \item As $c_s^2$ decreases, $\phi\phi$ takes over: visible ($t\bar t$) and DM branching ratios drop.
+  \item A broader $a$ near $m_a=365$ GeV changes the $t\bar t$ line shape and the top $p_T$ spectrum.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Reading the kinematics}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Lowering $Z_a$}
+\begin{itemize}\small
+  \item shifts the top $p_T$ to \alert{larger values},
+  \item because the physical mass grows, $m=m_a/\sqrt{Z_a}$.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Lowering $c_s^2$}
+\begin{itemize}\small
+  \item \alert{broadens} the distribution without moving the peak,
+  \item because the invisible width grows.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{4mm}
+\begin{alertblock}{Experimental handle}
+A deficit in the visible $t\bar t$ rate, correlated with a broader line shape, is a falsifiable signature.
+Width and peak position respond differently to $c_s^2$ and $Z_a$.
+\end{alertblock}
+\end{frame}
+
+% ==================================================================
+\section{5. The 2HDM$+a$ in detail \wip}
+
+\begin{frame}{Parameters: from masses and angles to couplings}
+\begin{itemize}
+  \item Two doublets, softly broken $\mathbb{Z}_2$. Type I (all fermions couple to $H_2$) or type II.
+  \item CP-odd sector: $(A^0,a^0)$ mix with angle $\theta$, \ $\tan2\theta=2b_Pv/(M_{A^0}^2-M_P^2)$.
+  \item Physical basis (12 free parameters):
+  \[
+  \tan\beta,\ \cos(\beta-\alpha),\ M_H,\ M_A,\ M_{H^\pm},\ M_a,\ \sin\theta,\ \lambda_5,\ \lambda_{P1},\lambda_{P2},\lambda_a,\ \xi
+  \]
+  \item Quartic couplings solved analytically from the masses; spectrum and decays from SARAH/SPheno;
+        $\Gamma(\phi\phi)$ added to the decay tables of $a$ and $A$.
+  \item The $a$ couples to fermions only through mixing: $g_t^{(a)}\propto\sin\theta\,m_t/(v\tan\beta)$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Constraints}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=2mm]
+  \node[box=blue, text width=19mm] (s2) {theory\\ unitarity, stability, perturbativity};
+  \node[box=blue, text width=20mm, right=of s2] (s3) {electroweak\\ $S,T,U$};
+  \node[box=orange, text width=20mm, right=of s3] (s4) {flavour\\ $B\to X_s\gamma$, $B_s\to\mu\mu$, $\Delta M_s$};
+  \node[box=teal, text width=20mm, right=of s4] (s5) {HiggsBounds\\ direct searches};
+  \node[box=teal, text width=20mm, right=of s5] (s6) {HiggsSignals\\ $h_{125}$ couplings};
+  \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4); \draw[arr] (s4)--(s5); \draw[arr] (s5)--(s6);
+  \node[lab, below=2mm of s5, xshift=12mm] {depend on $\xi$: DE changes the branching ratios};
+\end{tikzpicture}
+\vspace{2mm}
+\begin{itemize}\small
+  \item \textbf{Theory} forces a compressed heavy spectrum, $M_H\simeq M_A\simeq M_{H^\pm}$ (next slide).
+  \item \textbf{Flavour} sets $M_{H^\pm}\gtrsim500$ GeV in type II; in type I only $\tan\beta\gtrsim1.3$.
+  \item \textbf{HiggsSignals} forces alignment, $\cos(\beta-\alpha)\to0$.
+  \item \textbf{Not yet included}: mono-$Z$, mono-$h$, $t\bar t+E_T^{\rm miss}$ searches $\Rightarrow$ $\sin\theta$ is
+        currently unconstrained; relic density and direct detection.
+\end{itemize}
+\end{frame}
+
+% ==================================================================
+\section{6. A global scan \wip}
+
+\begin{frame}{The scan: MCMC through every constraint}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}\small
+\begin{itemize}
+  \item MCMC (\texttt{emcee}), $\sim2\times10^5$ points per run, type I and type II.
+  \item \textbf{Staged}: each constraint applied in turn, to see what each one removes.
+  \item \textbf{Dense}: all constraints in the likelihood, to fill the allowed region.
+  \item The \emph{same} points re-evaluated with and without dark energy ($\xi=0,10^{-8},\dots,10^{-4}$ GeV$^{-2}$).
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\includegraphics[width=0.95\textwidth]{type1/separable_full/stages/2_theory/mA_mHp.pdf}\\
+\scriptsize type I after theory: compressed $M_A\simeq M_{H^\pm}$
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The allowed space}
+\centering
+\begin{tabular}{ccc}
+\fig{type2/separable_full/stages/6_hs/mA_mHp.pdf} &
+\fig{type1/separable_full/stages/6_hs/mA_mHp.pdf} &
+\fig{type1/dense_full/stages/6_hs/cba_tB.pdf}\\[-1mm]
+\scriptsize type II, all constraints & \scriptsize type I, all constraints & \scriptsize type I: alignment
+\end{tabular}
+\begin{itemize}\small
+  \item Type II: flavour pushes the heavy states above $\sim500$ GeV.
+  \item Type I: light heavy Higgses survive; all fermion couplings $\propto1/\tan\beta$.
+  \item Both: narrow window in $\cos(\beta-\alpha)$ around alignment.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dark energy has no threshold}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\centering
+\includegraphics[width=\textwidth]{webinar/threshold.pdf}
+\end{column}
+\begin{column}{0.4\textwidth}\small
+\begin{itemize}
+  \item $\phi$ is massless: $a\to\phi\phi$ is open for \emph{any} $m_a$.
+  \item $a\to\chi\bar\chi$ opens only at $m_a=2m_\chi$.
+  \item Ratio, independent of the mixing:
+  \[\frac{\Gamma_{\phi\phi}}{\Gamma_{\chi\bar\chi}}=\frac{\xi\,m_a^2}{16\,y_\chi^2\beta_\chi}\]
+  \item \alert{Below $2m_\chi$, an invisible $a$ can only be dark energy.}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dark energy reopens excluded regions}
+\centering
+\begin{tabular}{cc}
+\fig[0.34]{type1/separable_full/deformation/hs_rescued_ma_sintheta.pdf} &
+\fig[0.34]{type1/separable_full/deformation/hs_rescued_mA_ma.pdf}
+\end{tabular}
+\begin{itemize}\small
+  \item Points excluded without DE and allowed with it: they sit at \alert{$m_a<2m_\chi$}.
+  \item Mechanism: cascades $H,A\to Z\,a$. Without DE, $a\to b\bar b$ and LHC $Z+b\bar b$ searches exclude them.
+        With DE, $a\to\phi\phi$: the signature becomes $Z+E_T^{\rm miss}$.
+  \item Also: a light $a$ near 125 GeV no longer contaminates the $h_{125}$ rates.
+  \item Repeating with $m_\chi=100$ and 200 GeV: the window moves with the threshold and ends at $m_a=2m_\chi$.
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{Bringing dark matter in: the plan}\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Relic density with dark energy}
+\begin{itemize}
+  \item micrOMEGAs on the same points: $\Omega h^2$ and $\langle\sigma v\rangle$ per channel.
+  \item New channel $\chi\bar\chi\to a^*\to\phi\phi$: invisible, $s$-wave, grows with $m_\chi$.
+        If it dominates, \alert{DE sets the relic abundance} and indirect-detection bounds weaken (to be quantified).
+  \item Free $(m_\chi,y_\chi)$: a statement about DE must hold for \emph{every} DM with the right relic.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Can DM alone mimic it?}\\[1mm]
+\begin{tabular}{p{3.6cm}c}\toprule
+observable & DM alone?\\\midrule
+broader $a$, BR(inv) above $2m_\chi$ & yes\\
+invisible $a$ below $2m_\chi$ & no\\
+BR(inv) of $a$, $A$ growing as $m^3$ & no\\
+relic via an invisible channel & no\\
+harder off-shell tails & no\\\bottomrule
+\end{tabular}
+
+Only the ``no'' rows support ``this is dark energy''.
+\end{column}
+\end{columns}
+\vspace{1mm}
+\footnotesize Controls: same points with $\xi=0$ vs $\xi\neq0$; $t\bar t$ data near 365 GeV as an optional stage (invisible budget).
+\end{frame}
+
+% ==================================================================
+\section{7. Searches, challenges, outlook}
+
+\begin{frame}{Proposed searches}
+\begin{center}\small
+\begin{tabular}{p{4.3cm}p{4.3cm}p{4.2cm}}\toprule
+search & why & what it tells apart\\\midrule
+$Z+E_T^{\rm miss}$ from $H,A\to Z\,a$, with $m_a<2m_\chi$ & the region DE reopens & DE vs DM (no threshold)\\[1mm]
+broad $t\bar t$ resonance, top $p_T$ near $m_a\sim365$ GeV & $\Gamma\propto\xi\,m^3$ & sensitive to $\xi$, hence $c_s^2$\\[1mm]
+mono-$X$, $t\bar t+E_T^{\rm miss}$ (off shell) & missing in the scan; bounds $\sin\theta$ & $\hat s^{3/2}$ growth vs DM\\[1mm]
+invisible tail in $m_{\rm inv}$ across $2m_\chi$ & DM threshold vs none & the cleanest DE signature\\\bottomrule
+\end{tabular}
+\end{center}
+\vspace{2mm}
+\footnotesize On the resonance, $\chi\bar\chi$ and $\phi\phi$ give the same $E_T^{\rm miss}$: the handles are the threshold,
+the $m^3$ scaling and the off-shell kinematics.
+\end{frame}
+
+\begin{frame}{Challenges}
+\begin{itemize}
+  \item \textbf{What is a reasonable $Z_a$?} It needs a local kinetic background on Earth; no mechanism yet.
+  \item \textbf{EFT scales}: strong coupling of the $\phi$ fluctuations ($E_\phi<\Lambda_{\rm SC}$, model dependent through $\bar X$, $P_{XXX}$)
+        and the linear dispersion relation ($m/2c_s<\Lambda_{\rm EFT}$).
+        Off shell, $\sqrt{\hat s}<\Lambda_5$.
+  \item \textbf{Do the fluctuations gravitate?} Yes: a thermal population of $\phi$ from the early Universe
+        is dark radiation $\Rightarrow$ bounds from $\Delta N_{\rm eff}$.
+  \item \textbf{Dark matter vs dark energy}: degenerate on the resonance; needs relic density
+        ($\chi\bar\chi\to\phi\phi$ could set $\Omega h^2$ invisibly) and the handles of the previous slide.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm]
+  \node[box=gray, text width=14mm] (l) {$\Lambda$};
+  \node[box=teal, text width=18mm, right=of l] (k) {$k$-essence\\ $P(\phi,X)$};
+  \node[box=teal, text width=20mm, right=of k] (f) {fluid\\ $\rho,\ p,\ c_s^2$};
+  \node[box=orange, text width=18mm, right=of f] (a) {portal $a^0$};
+  \node[box=blue, text width=26mm, right=of a] (g) {$\Gamma(a\to\phi\phi)\propto\xi\,m^3$};
+  \draw[arr] (l)--(k); \draw[arr] (k)--(f); \draw[arr] (f)--(a); \draw[arr] (a)--(g);
+\end{tikzpicture}
+\vspace{3mm}
+\begin{enumerate}
+  \item \textbf{Dark-energy microphysics becomes a collider observable}: shift symmetry forces derivative couplings,
+        and the mediator width depends on $c_s^2$.
+  \item \textbf{One number}: all dependence on the dark-energy model collapses into $\xi$.
+  \item \textbf{It matters in a realistic model}: in the 2HDM$+a$, DE reopens $m_a<2m_\chi$ and turns
+        $Z+b\bar b$ into $Z+E_T^{\rm miss}$.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Outlook}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Next steps}
+\begin{itemize}\small
+  \item Relic density with $\chi\bar\chi\to\phi\phi$ (micrOMEGAs).
+  \item The $t\bar t$ data near threshold: room for a broad $a$?
+  \item Mono-$X$ searches in the scan.
+  \item Benchmarks and kinematic study.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Open questions}
+\begin{itemize}\small
+  \item Natural values of $Z_a$?
+  \item Where does the EFT break for small $c_s$?
+  \item $\Delta N_{\rm eff}$ from $\phi$ production.
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{6mm}
+\centering
+\Large\alert{If dark energy talks to the dark sector,\\ colliders can hear its sound speed.}
+\end{frame}
+
+\begin{frame}[plain]
+\centering\vfill
+{\Large\textbf{Thank you}}\\[2mm]
+\small arXiv:2606.27441 \quad Phys.\ Dark Univ.\ \textbf{54}, 102483 (2026)
+\vfill
+\end{frame}
+
+\appendix
+\begin{frame}{Backup: bare vs physical parameters}
+In terms of the Lagrangian (bare) parameters, $m_{\rm phys}=m_a/\sqrt{Z_a}$ and $g\propto1/\sqrt{Z_a}$:
+\[
+\Gamma(a\to\phi\phi)=\frac{C_5^2}{128\pi}\,\frac{m_a^3}{\kappa^2\Lambda_5^2}\,Z_a^{-5/2}\,\mathcal G(c_s),
+\qquad
+\Gamma(a\to t\bar t)=\frac{3g_t^2m_a}{8\pi}\,Z_a^{-3/2}\sqrt{1-\frac{4Z_am_t^2}{m_a^2}}
+\]
+\begin{itemize}
+  \item $Z_a^{-5/2}$ vs $Z_a^{-3/2}$: the invisible channel is the most sensitive to $Z_a$.
+  \item In physical parameters, $Z_a$ disappears except inside $\xi$: the two descriptions are the same physics.
+  \item Canonical limit: $\Gamma=C_5^2m^3/(32\pi\Lambda_5^2)$, as $h\to G^0G^0$ in the SM.
+        The published prefactors ($1/128\pi$, $1/512\pi$) miss the factor 2 in $\mathcal M$ (erratum in preparation).
+\end{itemize}
+\end{frame}
+
+\end{document}

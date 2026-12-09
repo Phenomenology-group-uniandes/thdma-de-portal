@@ -29,3 +29,6 @@ legacy/THDM-TII_x/
 
 # Claude Code
 .claude/
+
+# Downloaded papers (arXiv sources)
+papers/
