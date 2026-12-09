@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Probing dark energy microphysics at colliders</title>
+<meta name="claude:search" content="A slide deck for a physics webinar on how the sound speed of dark energy could leave signatures at particle colliders. Navigate slide by slide with arrows or dots; equations, diagrams and plots on white rounded cards over a light blue-grey background. Covers k-essence, fluid analogies, a pseudoscalar mediator in the 2HDM+a and a parameter scan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{renderActions:{addMenu:[]}}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#e7ecf3;--surface:#fff;--fill:#f1f5fa;--fill-2:#e8eef6;
+  --ink:#161e2b;--ink-soft:#52607a;--ink-faint:#8894a8;--rule:#e2e8f1;
+  --l-ink:#3644b4;--l-fill:#e6e9fb;--r-ink:#935511;--r-fill:#faefdf;
+  --flag-ink:#9c2f3e;--flag-fill:#fceef0;--ok-ink:#1f6b52;--ok-fill:#e3f2ec;
+  --dm-ink:#5b47c7;--dm-fill:#eeebfd;
+  --r-pill:999px;--r-card:20px;--r-slide:28px;
+  --f-display:"IBM Plex Serif",Georgia,serif;
+  --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  /* legacy names used in markup */
+  --de:var(--ok-ink);--de-soft:var(--ok-fill);--dm:var(--dm-ink);--sm:var(--l-ink);--med:var(--r-ink);--med-soft:var(--r-fill);--wip:var(--r-ink);--muted:var(--ink-soft);--line:var(--rule)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.deck{max-width:1180px;margin:0 auto;padding:22px 20px 40px;display:flex;flex-direction:column;gap:18px}
+section{background:var(--surface);border-radius:var(--r-slide);padding:40px 50px 46px;display:flex;flex-direction:column;gap:20px;
+  min-height:640px;box-shadow:0 1px 2px rgba(22,30,43,.04),0 12px 32px rgba(22,30,43,.06);position:relative}
+section[hidden]{display:none!important}
+.tag{align-self:flex-start;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);background:var(--fill-2);border-radius:var(--r-pill);padding:5px 14px}
+.tag.wip{color:var(--r-ink);background:var(--r-fill)}
+.tag.wip::after{content:" · work in progress"}
+h1{font-family:var(--f-display);font-weight:600;font-size:46px;line-height:1.12;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:600;font-size:33px;line-height:1.16;margin:-6px 0 0;letter-spacing:-.01em;text-wrap:balance}
+h3{font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px}
+p,li{font-size:19px;line-height:1.55;margin:0}
+ul,ol{margin:0;padding-left:1.15em} li{margin:.3em 0}
+.small p,.small li,p.small,ul.small li{font-size:16.5px}
+.muted{color:var(--ink-soft)}
+.key{color:var(--r-ink);font-weight:600}.de{color:var(--ok-ink);font-weight:600}.dm{color:var(--dm-ink);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.cols.w60{grid-template-columns:1.35fr 1fr}
+.center{align-items:center;justify-content:center;text-align:center}
+.box{background:var(--fill);border-radius:var(--r-card);padding:18px 22px}
+.callout{margin-top:auto;background:var(--r-fill);border-radius:var(--r-card);padding:16px 22px;font-size:18px}
+.callout::before{content:"Key point";display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--r-ink);margin-bottom:6px}
+.callout.de{background:var(--ok-fill)} .callout.de::before{color:var(--ok-ink)}
+.eq,.big-eq{background:var(--fill);border-radius:var(--r-card);padding:14px 22px;overflow-x:auto;text-align:center;font-size:19px}
+.big-eq{font-size:22px;padding:18px 22px}
+mjx-container{color:var(--ink)}
+button.fig{display:flex;flex-direction:column;gap:8px;background:var(--fill);border:none;border-radius:var(--r-card);padding:12px;cursor:zoom-in;font:inherit;color:inherit;width:100%}
+button.fig:hover{background:var(--fill-2)}
+button.fig img{width:100%;max-height:420px;object-fit:contain;display:block;border-radius:12px;background:#fff}
+.cap{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);text-align:center;margin-top:4px}
+table{border-collapse:separate;border-spacing:0 4px;width:100%;font-size:15.5px}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-faint);font-weight:400;text-align:left;padding:0 14px 4px}
+td{padding:9px 14px;background:var(--fill);vertical-align:middle}
+tr td:first-child{border-radius:var(--r-pill) 0 0 var(--r-pill)} tr td:last-child{border-radius:0 var(--r-pill) var(--r-pill) 0}
+td.yes{color:var(--ink-soft)} td.no{color:var(--ok-ink);font-weight:600}
+.title-slide{justify-content:center}
+.title-slide .sub{font-size:23px;color:var(--ink-soft)}
+.title-slide .who{margin-top:40px;font-size:19px}
+.title-slide .bar{display:none}
+.section-slide{justify-content:center}
+.section-slide .n{font-family:var(--f-mono);font-size:15px;letter-spacing:.14em;color:var(--ink-soft);background:var(--fill-2);border-radius:var(--r-pill);padding:5px 16px;align-self:flex-start}
+.section-slide .lead{font-size:21px;color:var(--ink-soft);max-width:60ch}
+.chain{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.chain .c{font-family:var(--f-mono);font-size:14px;padding:8px 16px;border-radius:var(--r-pill);background:var(--fill);border:2px solid var(--rule);text-align:center}
+.chain .arr{color:var(--ink-faint)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 8px}
+.counter{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);background:var(--surface);border-radius:var(--r-pill);padding:6px 14px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.dot{width:14px;height:6px;border-radius:var(--r-pill);background:#cfd8e4;border:none;padding:0;cursor:pointer}
+.dot[aria-current="true"]{background:var(--ink);width:26px}
+.arrows{display:flex;gap:8px}
+button.arrow{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);background:var(--surface);border:none;border-radius:var(--r-pill);padding:7px 16px;cursor:pointer}
+button.arrow:hover{color:var(--ink)}
+.lightbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(16,22,32,.74)}
+.lightbox img{max-width:94vw;max-height:86vh;border-radius:var(--r-card);background:#fff}
+.lightbox[hidden]{display:none}
+section .num{display:none}
+@media print{body{background:#fff}.nav,.lightbox{display:none}section{display:flex!important;break-after:page;box-shadow:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#161e2b"/></marker></defs></svg>
+<div class="deck" id="deck">
+<div class="nav"><span class="counter" id="counter"></span><div class="dots" id="dots"></div><div class="arrows"><button class="arrow" id="prev">← previous</button><button class="arrow" id="next">next →</button></div></div>
+
+<!-- ============ TITLE ============ -->
+<section class="title-slide">
+  <div class="bar"></div>
+  <h1>Probing dark energy<br>microphysics at colliders</h1>
+  <div class="sub">From <i>k</i>-essence to a pseudoscalar portal in the 2HDM+<i>a</i></div>
+  <div class="who">C. Rodríguez<br><span class="muted">with C. Bashyam, A. Gurrola, A. Flórez</span></div>
+  <div class="muted" style="margin-top:22px;font-size:17px">LAWPhysics webinar · 9 December 2026 · arXiv:2606.27441, Phys. Dark Univ. 54, 102483</div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section>
+  <h2>The story in one line</h2>
+  <div class="chain">
+    <span class="c">Λ</span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--de)">a dynamical field</span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--de)">a fluid with a sound speed</span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--med)">a portal to particles</span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--sm)">a collider signature</span>
+  </div>
+  <div class="cols small">
+    <div><h3>Published</h3><ul>
+      <li>From Λ to <i>k</i>-essence and quintessence</li>
+      <li>The field as a fluid: sound speed, acoustic metric</li>
+      <li>The pseudoscalar bridge</li>
+      <li>A sound-speed-dependent width</li></ul></div>
+    <div><h3 style="color:var(--wip)">Work in progress</h3><ul>
+      <li>The full 2HDM+<i>a</i>: parameters and constraints</li>
+      <li>A global scan: how dark energy deforms the allowed space</li>
+      <li>Dark matter, proposed searches, challenges</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section class="section-slide">
+  <div class="n">01</div><h1>From Λ to a dynamical field</h1>
+  <div class="lead">If dark energy evolves, it is a field, and a field has more properties than its equation of state.</div>
+</section>
+
+<section>
+  <div class="tag">01 · From Λ to a field</div>
+  <h2>The simplest answer: a cosmological constant</h2>
+  <ul>
+    <li>ΛCDM: $w\equiv p/\rho=-1$, the same everywhere and always.</li>
+    <li>It fits CMB, BAO and supernovae remarkably well…</li>
+    <li>…but the value of Λ is unexplained, and there is nothing dynamical to test.</li>
+    <li><b>DESI DR2</b> (BAO + CMB + SNe): a 2.8–4σ preference for an evolving $w(z)$. Not conclusive, but it makes dynamical dark energy a serious option.</li>
+  </ul>
+  <div class="callout">If dark energy is dynamical, it is a field. A field has more properties than $w$.</div>
+</section>
+
+<section>
+  <div class="tag">01 · From Λ to a field</div>
+  <h2><i>k</i>-essence: the general shift-symmetric scalar</h2>
+  <div class="big-eq">$S_\phi=\displaystyle\int d^4x\sqrt{-g}\;P(\phi,X),\qquad X\equiv-\tfrac12\,\partial_\mu\phi\,\partial^\mu\phi$</div>
+  <ul>
+    <li>For a homogeneous field the Lagrangian itself gives the fluid: $\;p_\phi=P,\ \rho_\phi=2XP_X-P,\ w=p_\phi/\rho_\phi$.</li>
+    <li><b>Quintessence</b>, $P=X-V$: $p=X-V$, $\rho=X+V$, so $w\simeq-1$ when the field rolls slowly ($X\ll V$).</li>
+    <li>An approximate <b>shift symmetry</b> $\phi\to\phi+c$ keeps the field light and the potential flat.</li>
+    <li>So $\phi$ can only talk to other fields through <span class="key">derivatives</span>, $\partial_\mu\phi$.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">01 · From Λ to a field</div>
+  <h2>Same expansion history, different physics</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>The expansion of the Universe only measures $w(z)$.</li>
+        <li>Many different $P(\phi,X)$ give the same $w(z)$.</li>
+        <li>What tells them apart is how <i>ripples</i> of the field travel.</li>
+        <li>Their speed is the <span class="key">sound speed</span> $c_s$ (defined next), still essentially unconstrained.</li>
+      </ul>
+    </div>
+    <div>
+      <svg viewBox="0 0 460 230" width="100%">
+        <line x1="40" y1="190" x2="440" y2="190" stroke="#161e2b" stroke-width="2"/>
+        <line x1="40" y1="190" x2="40" y2="20" stroke="#161e2b" stroke-width="2"/>
+        <text x="440" y="215" font-size="15" text-anchor="end" fill="#52607a">redshift z (today: z = 0)</text>
+        <text x="8" y="30" font-size="16" fill="#52607a">w(z)</text>
+        <path d="M40 100 L430 100" stroke="#3644b4" stroke-width="3" fill="none"/>
+        <path d="M40 80 C150 125 260 90 430 100" stroke="#935511" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+        <path d="M40 122 C150 78 260 112 430 100" stroke="#1f6b52" stroke-width="3" stroke-dasharray="2 6" fill="none"/>
+        <text x="240" y="165" font-size="15" text-anchor="middle" fill="#52607a">same w(z), different microphysics</text>
+      </svg>
+      <table style="margin-top:8px"><tr><th>model</th><th>$w$</th><th>$c_s^2$</th></tr>
+        <tr><td>Λ</td><td>$-1$</td><td>—</td></tr>
+        <tr><td>quintessence</td><td>$\gtrsim-1$</td><td>1</td></tr>
+        <tr><td><i>k</i>-essence</td><td>$\gtrsim-1$</td><td>$\ll1$ possible</td></tr></table>
+    </div>
+  </div>
+  <div class="callout">Question: can colliders see signatures of $c_s^2$?</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="section-slide">
+  <div class="n">02</div><h1>The field as a fluid</h1>
+  <div class="lead">Start with water. End with dark-energy “particles” whose energy is set by the sound speed.</div>
+</section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>Start with water</h2>
+  <p>Slightly compress the water at one end: it becomes denser and its pressure rises.</p>
+  <div class="cols" style="margin-top:18px">
+    <div>
+      <div class="eq">$\rho(t,x)=\rho_0+\delta\rho(t,x)$</div>
+      <div class="eq">$p(t,x)=p_0+\delta p(t,x)$</div>
+      <div class="eq">$v(t,x)=\delta v(t,x)$</div>
+      <ul class="small" style="margin-top:10px">
+        <li>$\delta\rho$: how much the local density changes</li>
+        <li>$\delta p$: how much the local pressure changes</li>
+        <li>$\delta v$: how fast the fluid elements move</li>
+      </ul>
+    </div>
+    <div>
+      <svg viewBox="0 0 460 150" width="100%" id="waves"></svg>
+      <p style="text-align:center;margin-top:10px">The extra pressure pushes, the water overshoots, and the disturbance travels with</p>
+      <div class="big-eq" style="color:var(--med)">$c_s^2=\dfrac{\delta p}{\delta\rho}$</div>
+    </div>
+  </div>
+  <div class="callout">$w=p/\rho$ compares the <i>totals</i>; $c_s^2$ compares the <i>changes</i>. Same $w$, different sound speed. Λ cannot be disturbed: no sound speed.</div>
+</section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>Every Fourier mode is an oscillator</h2>
+  <div class="eq">$\delta\rho(t,\mathbf x)=\displaystyle\int\frac{d^3k}{(2\pi)^3}\,\delta\rho_{\mathbf k}(t)\,e^{i\mathbf k\cdot\mathbf x}
+  \quad\Longrightarrow\quad \ddot{\delta\rho}_{\mathbf k}+c_s^2k^2\,\delta\rho_{\mathbf k}=0$</div>
+  <div class="big-eq"><span style="border:2px solid var(--med);padding:6px 18px;border-radius:10px">$\omega_k=c_s\,k$</span></div>
+  <ul>
+    <li><span class="key">The sound speed sets the frequency of every mode.</span></li>
+    <li>Quantize each oscillator: quanta with energy $E=c_s k$. These are the dark-energy “particles”.</li>
+    <li>At fixed energy, small $c_s$ means large momentum $k=E/c_s$: many more states. This is where a collider feels $c_s$.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>The scalar field is such a fluid</h2>
+  <p>With $p_\phi=P$ and $\rho_\phi=2XP_X-P$ from the Lagrangian, its sound speed is</p>
+  <div class="big-eq">$c_s^2=\dfrac{\delta p}{\delta\rho}\Big|_{\rm rest}=\dfrac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0$</div>
+  <ul>
+    <li>$w\simeq-1$ means small kinetic energy: $X=\rho_\phi(1+w)/(2\kappa)$.</li>
+    <li>$w$ fixes the <i>size</i> of the background; $c_s^2$ fixes the <i>dynamics</i> of ripples.</li>
+    <li>Quintessence: $P_{XX}=0\Rightarrow c_s^2=1$. Anything non-linear in $X$ moves $c_s$ away from 1.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>Ripples on a slowly rolling background</h2>
+  <div class="cols">
+    <div>
+      <svg viewBox="0 0 470 220" width="100%">
+        <line x1="20" y1="200" x2="450" y2="200" stroke="#161e2b" stroke-width="1.5"/>
+        <line x1="20" y1="200" x2="20" y2="20" stroke="#161e2b" stroke-width="1.5"/>
+        <line x1="20" y1="110" x2="440" y2="110" stroke="#3644b4" stroke-width="2.5" stroke-dasharray="8 6"/>
+        <text x="380" y="100" font-size="16" fill="#3644b4">φ̄(t)</text>
+        <path id="ripple" stroke="#935511" stroke-width="3" fill="none"/>
+        <text x="235" y="40" font-size="16" text-anchor="middle" fill="#935511">φ = φ̄(t) + δφ(t,x)</text>
+      </svg>
+      <p class="small muted" style="text-align:center">The background drives acceleration; the ripples are what a collider could produce.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 420 220" width="100%">
+        <line x1="20" y1="200" x2="400" y2="200" stroke="#161e2b" stroke-width="1.5"/>
+        <line x1="210" y1="200" x2="210" y2="15" stroke="#161e2b" stroke-width="1.5"/>
+        <path d="M210 200 L380 30 M210 200 L40 30" stroke="#3644b4" stroke-width="3"/>
+        <path d="M210 200 L290 30 M210 200 L130 30" stroke="#935511" stroke-width="3"/>
+        <text x="330" y="25" font-size="15" fill="#3644b4">light cone</text>
+        <text x="250" y="110" font-size="15" fill="#935511">sound cone, c_s &lt; 1</text>
+      </svg>
+      <p class="small muted" style="text-align:center">$\omega=c_s|\mathbf k|$: ripples travel inside the light cone.</p>
+    </div>
+  </div>
+  <div class="callout">The ripples $\delta\phi$ are the dark-energy quanta. If a collider produces them they escape unseen, and $c_s$ controls how they carry momentum away.</div>
+</section>
+
+<section>
+  <div class="tag">02 · The field as a fluid</div>
+  <h2>The acoustic metric</h2>
+  <div class="big-eq">$ds^2_{\rm ac}=-dt^2+\dfrac{d\mathbf x^2}{c_s^2},\qquad \sqrt{-G}=c_s^{-3}$</div>
+  <ul>
+    <li>The ripples feel a “sound cone” instead of the light cone.</li>
+    <li>The acoustic volume is larger by $c_s^{-3}$: <span class="key">two-body phase space grows as $1/c_s^3$</span>.</li>
+    <li>Equivalent to ordinary particle physics with $\omega=c_s|\mathbf k|$ (shown explicitly in the paper).</li>
+    <li>The background is locally constant: corrections $\sim H_0/E_{\rm coll}\sim10^{-44}$ ($H_0$: Hubble rate today).</li>
+  </ul>
+</section>
+
+
+<!-- ============ 3 ============ -->
+<section class="section-slide">
+  <div class="n">03</div><h1>A bridge to particles</h1>
+  <div class="lead">Dark energy must couple through derivatives. The simplest partner is a pseudoscalar.</div>
+</section>
+
+<section>
+  <div class="tag">03 · A bridge to particles</div>
+  <h2>Why a pseudoscalar mediator?</h2>
+  <ul>
+    <li>The lowest-dimension derivative coupling to a scalar singlet: $\dfrac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$.</li>
+    <li>A CP-odd singlet is also the standard portal to <span class="dm">dark matter</span>: direct detection suppressed, annihilation in $s$-wave.</li>
+    <li>It mixes with the $A^0$ of a <span style="color:var(--sm);font-weight:650">two-Higgs-doublet model</span>: the 2HDM+$a$, an LHC dark-matter benchmark.</li>
+    <li>2HDMs are motivated on their own: supersymmetry, axion models, electroweak baryogenesis.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">03 · A bridge to particles</div>
+  <h2>The mediator $a^0$ as the hub</h2>
+  <svg viewBox="0 0 1110 400" width="100%">
+    
+    <rect x="10" y="90" width="290" height="220" rx="16" fill="#e6e9fb" stroke="#3644b4" stroke-width="2"/>
+    <text x="30" y="130" font-size="22" font-weight="700" fill="#161e2b">Visible sector</text>
+    <text x="30" y="160" font-size="18" fill="#161e2b">SM + 2HDM</text>
+    <text x="30" y="200" font-size="17" fill="#52607a">h, H, H±, A⁰</text>
+    <text x="30" y="228" font-size="17" fill="#52607a">quarks, leptons</text>
+    <text x="30" y="256" font-size="17" fill="#52607a">type I or type II</text>
+    <rect x="430" y="140" width="220" height="120" rx="16" fill="#faefdf" stroke="#935511" stroke-width="2"/>
+    <text x="540" y="185" font-size="22" font-weight="700" text-anchor="middle">Mediator a⁰</text>
+    <text x="540" y="215" font-size="17" text-anchor="middle" fill="#52607a">CP-odd singlet</text>
+    <rect x="790" y="20" width="310" height="120" rx="16" fill="#eeebfd" stroke="#5b47c7" stroke-width="2"/>
+    <text x="810" y="65" font-size="22" font-weight="700">Dark matter χ</text>
+    <text x="810" y="95" font-size="17" fill="#52607a">Dirac fermion, mass m_χ, stable</text>
+    <rect x="790" y="240" width="310" height="140" rx="16" fill="#e3f2ec" stroke="#1f6b52" stroke-width="2"/>
+    <text x="810" y="285" font-size="22" font-weight="700">Dark energy φ</text>
+    <text x="810" y="315" font-size="17" fill="#52607a">shift symmetry φ → φ + c</text>
+    <text x="810" y="343" font-size="17" fill="#52607a">P(φ, X): c_s², κ</text>
+    <line x1="305" y1="200" x2="425" y2="200" stroke="#161e2b" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <text x="365" y="185" font-size="16" text-anchor="middle">mixing θ</text>
+    <line x1="655" y1="180" x2="785" y2="90" stroke="#161e2b" stroke-width="3" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <text x="690" y="110" font-size="16">y_χ a⁰ χ̄γ₅χ</text>
+    <line x1="655" y1="225" x2="785" y2="305" stroke="#1f6b52" stroke-width="3" stroke-dasharray="9 6" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <text x="660" y="300" font-size="16" fill="#1f6b52">(C₅/Λ₅) a⁰ (∂φ)²</text>
+  </svg>
+  <p class="muted small" style="text-align:center">No direct SM–χ or SM–φ coupling: every dark-sector effect at colliders passes through $a^0$.</p>
+</section>
+
+<section>
+  <div class="tag">03 · A bridge to particles</div>
+  <h2>At the LHC: anatomy of the signal</h2>
+  <div class="cols">
+    <div>
+      <svg viewBox="0 0 420 260" width="100%">
+        <path d="M20 40 Q40 60 60 80 T100 120 T140 130" stroke="#161e2b" stroke-width="2.5" fill="none"/>
+        <path d="M20 220 Q40 200 60 180 T100 140 T140 130" stroke="#161e2b" stroke-width="2.5" fill="none"/>
+        <text x="8" y="35" font-size="17">g</text><text x="8" y="240" font-size="17">g</text>
+        <line x1="140" y1="130" x2="230" y2="130" stroke="#935511" stroke-width="3" stroke-dasharray="7 5"/>
+        <text x="180" y="118" font-size="17" text-anchor="middle" fill="#935511">a</text>
+        <line x1="230" y1="130" x2="360" y2="50" stroke="#3644b4" stroke-width="3"/><text x="368" y="50" font-size="17">t</text>
+        <line x1="230" y1="130" x2="380" y2="105" stroke="#3644b4" stroke-width="3"/><text x="388" y="108" font-size="17">t̄</text>
+        <line x1="230" y1="130" x2="380" y2="165" stroke="#1f6b52" stroke-width="3" stroke-dasharray="6 5"/><text x="388" y="170" font-size="17" fill="#1f6b52">φ, χ</text>
+        <line x1="230" y1="130" x2="360" y2="220" stroke="#1f6b52" stroke-width="3" stroke-dasharray="6 5"/><text x="368" y="228" font-size="17" fill="#1f6b52">φ, χ</text>
+      </svg>
+      <p class="small" style="text-align:center">visible: a $t\bar t$ resonance · invisible: missing transverse energy, $E_T^{\rm miss}$</p>
+    </div>
+    <div><svg viewBox="0 0 460 280" width="100%" id="bump"></svg></div>
+  </div>
+  <ul class="small">
+    <li>ATLAS and CMS report an excess in $t\bar t$ near threshold: a natural place for a pseudoscalar.</li>
+    <li>Dark energy opens invisible decays: the bump becomes <span class="de">broader and smaller</span>.</li>
+  </ul>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="section-slide">
+  <div class="n">04</div><h1>The collider observable</h1>
+  <div class="lead">A width that depends on the sound speed, and one number that carries all of dark energy.</div>
+</section>
+
+<section>
+  <div class="tag">04 · The observable</div>
+  <h2>Two operators, two roles</h2>
+  <div class="cols">
+    <div class="box"><h3 class="de">Dimension 5: a new decay</h3>
+      <div class="eq">$\dfrac{C_5}{\Lambda_5}\,a^0(\partial\phi)^2$</div>
+      <p class="small">Opens $a\to\phi\phi$. The quanta are stable and escape: missing energy.</p></div>
+    <div class="box"><h3 style="color:var(--med)">Dimension 8: a dressed mediator</h3>
+      <div class="eq">$\dfrac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a^0)^2$</div>
+      <p class="small">With the background, rescales the kinetic term of $a^0$: $Z_a$.</p></div>
+  </div>
+  <div class="callout">The bare Lagrangian parameters are not what a collider measures. Physical parameters are those of the canonical fields: $Z_a$ alone is absorbed into $(m_a,\theta,y_\chi)$, the $(c_s,\kappa)$ dependence of $\phi\phi$ is not.</div>
+</section>
+
+<section>
+  <div class="tag">04 · The observable</div>
+  <h2>The background also dresses the mediator: $Z_a$</h2>
+  <div class="eq">$\tfrac12(\partial a)^2+\dfrac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a)^2\;\to\;\tfrac12\,Z_a(\partial a)^2,\qquad Z_a=1-\dfrac{2C_8\rho_\phi(1+w)}{\kappa\Lambda_8^4}$</div>
+  <ul>
+    <li>Like light in a plasma, or phonons in a strained crystal: the medium reshapes propagation.</li>
+    <li>Canonical field $\hat a=\sqrt{Z_a}\,a$: masses and couplings of $a$ are rescaled.</li>
+    <li>On Earth, $Z_a\neq1$ needs a local background different from the cosmological one: a phenomenological parameter.</li>
+  </ul>
+  <div class="callout">The medium changes propagation ($c_s$) and normalization ($\kappa$, $Z_a$). Only combinations are physical.</div>
+</section>
+<section>
+  <div class="tag">04 · The observable</div>
+  <h2>The sound-speed-dependent width</h2>
+  <div class="big-eq">$\Gamma(a\to\phi\phi)=\dfrac{C_5^2}{Z_a\Lambda_5^2}\;\dfrac{1}{\kappa^2}\;\underbrace{\dfrac{(1+c_s^2)^2}{c_s^3}}_{\mathcal G(c_s)}\;\dfrac{m_a^3}{128\pi}$</div>
+  <div class="cols small">
+    <ul>
+      <li>$m^3$: two derivatives. Fixed by the symmetry, not by a specific $P(X)$.</li>
+      <li>$c_s^{-3}$: the acoustic phase space.</li>
+      <li>Small $c_s$ <span class="key">enhances</span> the width: slow sound makes dark energy easier to produce.</li>
+    </ul>
+    <div><svg viewBox="0 0 440 250" width="100%" id="gplot"></svg></div>
+  </div>
+  <p class="muted" style="font-size:14px">$\mathcal M=2g\,(p_1\!\cdot p_2)$ with two identical $\phi$: the prefactor is 4× the published one (erratum in preparation). Cross-check: $h\to G^0G^0$ in the SM.</p>
+</section>
+
+<section>
+  <div class="tag">04 · The observable</div>
+  <h2>All of dark energy in one number</h2>
+  <div class="big-eq">$\Gamma(a\to\phi\phi)=\dfrac{\xi}{128\pi}\,m_a^3,\qquad \xi\equiv\dfrac{C_5^2}{Z_a\Lambda_5^2}\,\dfrac{(1+c_s^2)^2}{\kappa^2c_s^3}$</div>
+  <div class="cols">
+    <div class="box"><h3>Quintessence</h3><p class="small">$c_s=\kappa=Z_a=C_5=1\Rightarrow\Lambda_5=2/\sqrt\xi$</p>
+      <table><tr><th>$\xi$ [GeV$^{-2}$]</th><th>$\Lambda_5$</th></tr><tr><td>$10^{-8}$</td><td>20 TeV</td></tr><tr><td>$10^{-6}$</td><td>2 TeV</td></tr><tr><td>$10^{-4}$</td><td>200 GeV</td></tr></table></div>
+    <div class="box"><h3><i>k</i>-essence</h3><p class="small">$\xi\propto c_s^{-3}$. With $\Lambda_5=10$ TeV, $c_s^2=0.01$, $\kappa=0.5$: $\xi\sim5\times10^{-5}$ GeV$^{-2}$.</p>
+      <p style="margin-top:14px">A large width does <b>not</b> need a low cutoff: it can be a small sound speed.</p></div>
+  </div>
+  <div class="callout">Colliders are sensitive to $\xi$; each dark-energy model is a curve $\xi(c_s^2,\kappa)$.</div>
+</section>
+
+<section>
+  <div class="tag">04 · The observable</div>
+  <h2>How large is the effect?</h2>
+  <button class="fig" data-src="figs/totwidth.png"><img src="figs/totwidth.png" alt=""></button>
+  <div class="cap">$\Gamma_{\rm tot}/m_a$ vs $(c_s^2,Z_a)$, $m_a=365,1000$ GeV, $\kappa=0.5,1$. For $c_s^2\lesssim0.1$ the mediator becomes a broad resonance. From arXiv:2606.27441.</div>
+</section>
+
+<section>
+  <div class="tag">04 · The observable</div>
+  <h2>Visible vs invisible, and the top kinematics</h2>
+  <div class="cols">
+    <div><button class="fig" data-src="figs/br_cs2.png"><img src="figs/br_cs2.png" alt=""></button><div class="cap">As $c_s^2$ drops, $\phi\phi$ takes over.</div></div>
+    <div><button class="fig" data-src="figs/toppt.png"><img src="figs/toppt.png" alt=""></button><div class="cap">Top $p_T$, $m_a=365$ GeV.</div></div>
+  </div>
+  <div class="cols small" style="margin-top:6px">
+    <div><b>Lowering $Z_a$</b>: the $p_T$ shifts up (heavier physical mass).</div>
+    <div><b>Lowering $c_s^2$</b>: the distribution broadens, the peak stays.</div>
+  </div>
+</section>
+
+<!-- ============ 5-6 WIP ============ -->
+<section class="section-slide">
+  <div class="n">05</div><h1>The full 2HDM+<i>a</i></h1>
+  <div class="lead"><span style="color:var(--wip)">Work in progress.</span> Put the portal in a complete model and ask what survives every constraint.</div>
+</section>
+
+<section>
+  <div class="tag wip">05 · The 2HDM+a</div>
+  <h2>Parameters and constraints</h2>
+  <p class="small">12 free parameters: $\tan\beta,\ \cos(\beta-\alpha),\ M_H,M_A,M_{H^\pm},M_a,\ \sin\theta,\ \lambda_5,\lambda_{P1},\lambda_{P2},\lambda_a,\ \xi$. Spectrum from SARAH/SPheno, $\Gamma(\phi\phi)$ added to the decays of $a$ and $A$.</p>
+  <div class="chain" style="margin:22px 0">
+    <span class="c" style="border-color:var(--sm)">theory<br><span class="muted" style="font-size:14px">unitarity, stability</span></span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--sm)">electroweak<br><span class="muted" style="font-size:14px">S, T, U</span></span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--med)">flavour<br><span class="muted" style="font-size:14px">B → X_s γ, B_s → μμ</span></span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--de)">HiggsBounds<br><span class="muted" style="font-size:14px">direct searches</span></span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--de)">HiggsSignals<br><span class="muted" style="font-size:14px">h(125) couplings</span></span>
+  </div>
+  <ul class="small">
+    <li><b>Theory</b> compresses the heavy spectrum: $M_H\simeq M_A\simeq M_{H^\pm}$.</li>
+    <li><b>Flavour</b>: $M_{H^\pm}\gtrsim500$ GeV in type II; only $\tan\beta\gtrsim1.3$ in type I.</li>
+    <li><b>HiggsSignals</b> forces alignment, $\cos(\beta-\alpha)\to0$. The last two depend on $\xi$.</li>
+    <li><b>Not yet included</b>: mono-$Z$, mono-$h$, $t\bar t+E_T^{\rm miss}$ (so $\sin\theta$ is free), relic density, direct detection.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag wip">06 · The scan</div>
+  <h2>A global scan</h2>
+  <div class="cols w60">
+    <div><div class="cols" style="gap:10px">
+      <div><button class="fig" data-src="figs/type2_6_hs_mA_mHp.png"><img src="figs/type2_6_hs_mA_mHp.png" alt=""></button><div class="cap">type II, all constraints</div></div>
+      <div><button class="fig" data-src="figs/type1_6_hs_mA_mHp.png"><img src="figs/type1_6_hs_mA_mHp.png" alt=""></button><div class="cap">type I, all constraints</div></div></div></div>
+    <ul class="small">
+      <li>MCMC through every constraint, type I and type II.</li>
+      <li>The <i>same</i> points re-evaluated with and without dark energy: any change is due to DE.</li>
+      <li>Type II: flavour pushes the heavy states above ~500 GeV.</li>
+      <li>Type I: light heavy Higgses survive.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="tag wip">06 · The scan</div>
+  <h2>Dark energy has no threshold</h2>
+  <div class="cols w60">
+    <button class="fig" data-src="figs/threshold.png"><img src="figs/threshold.png" alt=""></button>
+    <ul class="small">
+      <li>$\phi$ is massless: $a\to\phi\phi$ is open for <i>any</i> $m_a$.</li>
+      <li>$a\to\chi\bar\chi$ only opens at $m_a=2m_\chi$.</li>
+      <li>The ratio does not depend on the mixing: $\dfrac{\Gamma_{\phi\phi}}{\Gamma_{\chi\bar\chi}}=\dfrac{\xi m_a^2}{16y_\chi^2\beta_\chi}$</li>
+    </ul>
+  </div>
+  <div class="callout de">Below $2m_\chi$, an invisible $a$ can only be dark energy.</div>
+</section>
+
+<section>
+  <div class="tag wip">06 · The scan</div>
+  <h2>Dark energy reopens excluded regions</h2>
+  <div class="cols">
+    <button class="fig" data-src="figs/type1_hs_rescued_ma_sintheta.png"><img src="figs/type1_hs_rescued_ma_sintheta.png" alt=""></button>
+    <button class="fig" data-src="figs/type1_hs_rescued_mA_ma.png"><img src="figs/type1_hs_rescued_mA_ma.png" alt=""></button>
+  </div>
+  <ul class="small" style="margin-top:10px">
+    <li>Points excluded without DE and allowed with it sit at <span class="de">$m_a<2m_\chi$</span>; with $m_\chi=100$ or 200 GeV the window moves with the threshold.</li>
+    <li>Mechanism: cascades $H,A\to Z\,a$. Without DE, $a\to b\bar b$ and $Z+b\bar b$ searches exclude them. With DE the signature becomes $Z+E_T^{\rm miss}$.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag wip">06 · Dark matter</div>
+  <h2>Bringing dark matter in</h2>
+  <div class="cols">
+    <div class="small">
+      <h3>Relic density with dark energy</h3>
+      <ul>
+        <li>micrOMEGAs on the same points: $\Omega h^2$ and $\langle\sigma v\rangle$ per channel.</li>
+        <li>New channel $\chi\bar\chi\to a^*\to\phi\phi$: invisible, $s$-wave, grows with $m_\chi$. If it dominates, DE sets the relic abundance and indirect-detection bounds weaken (to be quantified).</li>
+        <li>Free $(m_\chi,y_\chi)$: a statement about DE must hold for <i>every</i> DM with the right relic.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Can dark matter alone mimic it?</h3>
+      <table>
+        <tr><th>observable</th><th>DM alone?</th></tr>
+        <tr><td>broader $a$, more invisible above $2m_\chi$</td><td class="yes">yes</td></tr>
+        <tr><td>invisible $a$ below $2m_\chi$</td><td class="no">no</td></tr>
+        <tr><td>invisible fraction of $a$, $A$ growing as $m^3$</td><td class="no">no</td></tr>
+        <tr><td>relic through an invisible channel</td><td class="no">no</td></tr>
+        <tr><td>harder off-shell tails</td><td class="no">no</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="muted" style="font-size:15px">Controls: same points with $\xi=0$ vs $\xi\neq0$; $t\bar t$ data near 365 GeV as an optional stage (an “invisible budget”).</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="section-slide">
+  <div class="n">07</div><h1>Where to look, and what is hard</h1>
+</section>
+
+<section>
+  <div class="tag">07 · Searches</div>
+  <h2>Proposed searches</h2>
+  <table>
+    <tr><th>search</th><th>why</th><th>what it tells apart</th></tr>
+    <tr><td>$Z+E_T^{\rm miss}$ from $H,A\to Z\,a$, with $m_a<2m_\chi$</td><td>the region DE reopens</td><td class="no">DE vs DM: no threshold</td></tr>
+    <tr><td>broad $t\bar t$ resonance, top $p_T$ near 365 GeV</td><td>$\Gamma\propto\xi\,m^3$</td><td>sensitive to $\xi$, hence $c_s^2$</td></tr>
+    <tr><td>mono-$X$, $t\bar t+E_T^{\rm miss}$ (off shell)</td><td>missing in the scan; bounds $\sin\theta$</td><td>$\hat s^{3/2}$ growth vs DM</td></tr>
+    <tr><td>invisible tail across $2m_\chi$</td><td>DM threshold vs none</td><td class="no">the cleanest DE signature</td></tr>
+  </table>
+  <div class="callout">On the resonance, $\chi\bar\chi$ and $\phi\phi$ give the same missing energy: the handles are the threshold, the $m^3$ scaling and the off-shell kinematics.</div>
+</section>
+
+<section>
+  <div class="tag">07 · Challenges</div>
+  <h2>Challenges</h2>
+  <ul>
+    <li><b>What is a reasonable $Z_a$?</b> It needs a local kinetic background on Earth; no mechanism yet.</li>
+    <li><b>EFT scales.</b> Strong coupling of the ripples ($E_\phi<\Lambda_{\rm SC}$, model dependent) and the linear dispersion ($m/2c_s<\Lambda_{\rm EFT}$). Off shell, $\sqrt{\hat s}<\Lambda_5$.</li>
+    <li><b>Do the ripples gravitate?</b> Yes: a thermal population of $\phi$ in the early Universe is dark radiation, bounded by $\Delta N_{\rm eff}$.</li>
+    <li><b>Dark matter vs dark energy</b>: degenerate on the resonance; needs the relic density and the handles above.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">Summary</div>
+  <h2>Summary</h2>
+  <div class="chain">
+    <span class="c">Λ</span><span class="arr">→</span><span class="c" style="border-color:var(--de)"><i>k</i>-essence</span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--de)">fluid: $\rho,p,c_s^2$</span><span class="arr">→</span><span class="c" style="border-color:var(--med)">portal $a^0$</span><span class="arr">→</span>
+    <span class="c" style="border-color:var(--sm)">$\Gamma\propto\xi\,m^3$</span>
+  </div>
+  <ol style="padding-left:1.2em">
+    <li><b>Dark-energy microphysics leaves collider signatures</b>: the shift symmetry forces derivative couplings, and the mediator width depends on $c_s^2$.</li>
+    <li><b>One number</b>: all dependence on the dark-energy model collapses into $\xi$.</li>
+    <li><b>It matters in a realistic model</b>: in the 2HDM+$a$, dark energy reopens $m_a<2m_\chi$ and turns $Z+b\bar b$ into $Z+E_T^{\rm miss}$.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="tag">Outlook</div>
+  <h2>Outlook</h2>
+  <div class="cols">
+    <div class="box"><h3>Next steps</h3><ul class="small">
+      <li>Relic density with $\chi\bar\chi\to\phi\phi$ (micrOMEGAs)</li>
+      <li>$t\bar t$ data near threshold: room for a broad $a$?</li>
+      <li>Mono-$X$ searches in the scan</li>
+      <li>Benchmarks and a kinematic study</li></ul></div>
+    <div class="box"><h3>Open questions</h3><ul class="small">
+      <li>Natural values of $Z_a$?</li>
+      <li>Where does the EFT break for small $c_s$?</li>
+      <li>$\Delta N_{\rm eff}$ from $\phi$ production</li></ul></div>
+  </div>
+  <p style="text-align:center;font-size:32px;font-weight:650;color:var(--med);margin-top:36px">If dark energy talks to the dark sector,<br>colliders can hear its sound speed.</p>
+</section>
+
+<section class="center">
+  <h1>Thank you</h1>
+  <p class="muted" style="margin-top:16px">arXiv:2606.27441 · Phys. Dark Univ. 54, 102483 (2026)</p>
+</section>
+
+<section>
+  <div class="tag">Backup</div>
+  <h2>Bare vs physical parameters</h2>
+  <p>In bare parameters, $m_{\rm phys}=m_a/\sqrt{Z_a}$ and $g\propto1/\sqrt{Z_a}$:</p>
+  <div class="eq">$\Gamma(a\to\phi\phi)=\dfrac{C_5^2}{128\pi}\dfrac{m_a^3}{\kappa^2\Lambda_5^2}Z_a^{-5/2}\mathcal G(c_s),\qquad
+  \Gamma(a\to t\bar t)=\dfrac{3g_t^2m_a}{8\pi}Z_a^{-3/2}\sqrt{1-\dfrac{4Z_am_t^2}{m_a^2}}$</div>
+  <ul class="small">
+    <li>$Z_a^{-5/2}$ vs $Z_a^{-3/2}$: the invisible channel is the most sensitive to $Z_a$.</li>
+    <li>In physical parameters $Z_a$ only survives inside $\xi$: the same physics.</li>
+    <li>Canonical limit: $\Gamma=C_5^2m^3/(32\pi\Lambda_5^2)$, as $h\to G^0G^0$. The published prefactors miss the factor 2 in $\mathcal M$.</li>
+  </ul>
+</section>
+
+</div>
+<div class="lightbox" id="lb" hidden><img id="lbimg" alt=""></div>
+
+<script>
+const slides=[...document.querySelectorAll('section')];
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+const dots=document.getElementById('dots');
+slides.forEach((s,k)=>{const d=document.createElement('button');d.className='dot';d.onclick=()=>{i=k;show()};dots.appendChild(d)});
+const pad=n=>String(n).padStart(2,'0');
+function show(){slides.forEach((s,k)=>s.hidden=k!==i);
+  [...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===i));
+  document.getElementById('counter').textContent=pad(i+1)+' / '+pad(slides.length);history.replaceState(null,'','#'+(i+1))}
+const go=d=>{i=Math.max(0,Math.min(slides.length-1,i+d));show()};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+const lb=document.getElementById('lb');
+document.querySelectorAll('button.fig').forEach(b=>b.onclick=()=>{document.getElementById('lbimg').src=b.dataset.src;lb.hidden=false});
+lb.onclick=()=>lb.hidden=true;
+addEventListener('keydown',e=>{if(!lb.hidden){if(e.key==='Escape')lb.hidden=true;return}
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key))go(-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+
+// --- drawings ---
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+// compression waves
+(()=>{const s=document.getElementById('waves');let x=10;
+  for(let k=0;k<44;k++){const dens=0.5+0.5*Math.cos(k/44*4*Math.PI);x+=6+10*(1-dens);
+    el('line',{x1:x,y1:30,x2:x,y2:125,stroke:dens>0.6?'#3644b4':'#b7bfef','stroke-width':dens>0.6?3:2},s)}
+  el('line',{x1:60,y1:15,x2:300,y2:15,stroke:'#935511','stroke-width':3,'marker-end':'url(#ah)'},s);
+  el('text',{x:180,y:12,'font-size':16,'text-anchor':'middle',fill:'#935511'},s).textContent='c_s';
+  el('text',{x:230,y:145,'font-size':13,'text-anchor':'middle',fill:'#52607a'},s).textContent='compressions and rarefactions';})();
+// ripple
+(()=>{let d='';for(let k=0;k<=420;k+=2){const x=20+k,y=110-22*Math.sin(k/420*2*Math.PI*6.5)-7*Math.sin(k/420*2*Math.PI*15);d+=(k?'L':'M')+x+' '+y}
+  document.getElementById('ripple').setAttribute('d',d)})();
+// t tbar bump
+(()=>{const s=document.getElementById('bump'),X=x=>40+x*80,Y=y=>240-y*70;
+  el('line',{x1:40,y1:240,x2:450,y2:240,stroke:'#161e2b','stroke-width':1.5},s);el('line',{x1:40,y1:240,x2:40,y2:20,stroke:'#161e2b','stroke-width':1.5},s);
+  el('text',{x:440,y:262,'font-size':15,'text-anchor':'end',fill:'#52607a'},s).textContent='m(t t̄)';
+  el('text',{x:48,y:30,'font-size':15,fill:'#52607a'},s).textContent='events';
+  const curves=[[x=>2.6*Math.exp(-.55*x),'#935511','6 5','SM'],[x=>2.6*Math.exp(-.55*x)+1.1*Math.exp(-((x-2.6)**2)/.05),'#3644b4','','SM + narrow a'],[x=>2.6*Math.exp(-.55*x)+.5*Math.exp(-((x-2.6)**2)/.3),'#1f6b52','','SM + broad a (small c_s)']];
+  curves.forEach(([f,c,da,lab],k)=>{let d='';for(let x=.1;x<=5;x+=.02)d+=(d?'L':'M')+X(x)+' '+Y(f(x));
+    el('path',{d,stroke:c,'stroke-width':3,fill:'none','stroke-dasharray':da},s);
+    el('line',{x1:250,y1:40+k*24,x2:275,y2:40+k*24,stroke:c,'stroke-width':3,'stroke-dasharray':da},s);
+    el('text',{x:282,y:45+k*24,'font-size':14,fill:'#161e2b'},s).textContent=lab});})();
+// G(c_s) log-log
+(()=>{const s=document.getElementById('gplot'),L=(v,a,b,p,q)=>p+(Math.log10(v)-a)/(b-a)*(q-p);
+  const X=c=>L(c,-2.3,0,60,420),Y=g=>L(g,0.3,4.2,210,20);
+  el('line',{x1:60,y1:210,x2:425,y2:210,stroke:'#161e2b'},s);el('line',{x1:60,y1:210,x2:60,y2:15,stroke:'#161e2b'},s);
+  let d='';for(let e=-2.3;e<=0;e+=.02){const c=10**e,g=(1+c)**2/c**1.5;d+=(d?'L':'M')+X(c)+' '+Y(g)}
+  el('path',{d,stroke:'#935511','stroke-width':3.5,fill:'none'},s);
+  [[0.01,'0.01'],[0.1,'0.1'],[1,'1']].forEach(([c,t])=>{el('text',{x:X(c),y:232,'font-size':14,'text-anchor':'middle',fill:'#52607a'},s).textContent=t});
+  [[10,'10'],[100,'10²'],[1000,'10³'],[10000,'10⁴']].forEach(([g,t])=>{el('text',{x:52,y:Y(g)+5,'font-size':14,'text-anchor':'end',fill:'#52607a'},s).textContent=t});
+  el('text',{x:240,y:250,'font-size':15,'text-anchor':'middle'},s).textContent='c_s²';
+  el('text',{x:300,y:60,'font-size':17,fill:'#935511'},s).textContent='𝒢(c_s)';
+  el('circle',{cx:X(1),cy:Y(4),r:5,fill:'#161e2b'},s);el('text',{x:X(1)-8,y:Y(4)-10,'font-size':14,'text-anchor':'end'},s).textContent='𝒢(1)=4';})();
+
+show();
+</script>
+</body>
+</html>

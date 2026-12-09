@@ -62,9 +62,12 @@
 \[
 S_\phi=\int d^4x\sqrt{-g}\;P(\phi,X),\qquad X\equiv-\tfrac12\,g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi
 \]
+For a homogeneous field $\bar\phi(t)$, the Lagrangian itself gives pressure and density:
+\[
+p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad w=\frac{p_\phi}{\rho_\phi}
+\]
 \begin{itemize}
-  \item The most general Lagrangian with at most first derivatives of $\phi$.
-  \item \textbf{Quintessence} is the special case $P=X-V(\phi)$: canonical kinetic term plus a potential.
+  \item \textbf{Quintessence}, $P=X-V$: $\ p=X-V$, $\rho=X+V$ $\Rightarrow$ $w\simeq-1$ when the field rolls slowly ($X\ll V$).
   \item An approximate \textbf{shift symmetry} $\phi\to\phi+c$ protects the tiny mass and the flat potential.
   \item Consequence for us: $\phi$ can only couple to other fields through \alert{derivatives}, $\partial_\mu\phi$.
 \end{itemize}
@@ -76,14 +79,14 @@ S_\phi=\int d^4x\sqrt{-g}\;P(\phi,X),\qquad X\equiv-\tfrac12\,g^{\mu\nu}\partial
 \begin{itemize}
   \item The background expansion only measures $w(z)$.
   \item Many different $P(\phi,X)$ give the same $w(z)$.
-  \item What distinguishes them: how \emph{fluctuations} of the field propagate.
-  \item That is controlled by the \alert{sound speed} $c_s^2$, which is still essentially unconstrained.
+  \item What distinguishes them: how \emph{ripples} of the field travel.
+  \item Their speed is the \alert{sound speed} $c_s$ (defined next), still essentially unconstrained.
 \end{itemize}
 \end{column}
 \begin{column}{0.42\textwidth}
 \centering
 \begin{tikzpicture}[scale=0.6]
-  \draw[->,thick] (0,0) -- (4.2,0) node[right]{\scriptsize $z$};
+  \draw[->,thick] (0,0) -- (4.2,0) node[below left]{\tiny redshift $z$ (today $z=0$)};
   \draw[->,thick] (0,0) -- (0,2.4) node[above]{\scriptsize $w(z)$};
   \draw[blue!70!black,thick] (0,1.2) -- (4,1.2);
   \draw[orange,thick,dashed] (0,1.4) .. controls (1.5,1.0) and (2.5,1.3) .. (4,1.2);
@@ -99,7 +102,7 @@ $k$-essence & $\gtrsim-1$ & $\ll1$ possible\\\bottomrule
 \end{tabular}
 \end{center}
 \vspace{2mm}
-\small $c_s^2\ll1$: dark energy clusters and takes part in structure formation.
+\footnotesize $c_s^2\ll1$: dark energy clusters.
 \end{column}
 \end{columns}
 \vspace{3mm}
@@ -166,10 +169,7 @@ A harmonic oscillator for each $\mathbf k$, with frequency
 \end{frame}
 
 \begin{frame}{Pressure, density and sound speed}
-The scalar field is such a fluid. For a homogeneous background $\bar\phi(t)$, $P(\phi,X)$ behaves as a perfect fluid:
-\[
-p_\phi=P,\qquad \rho_\phi=2XP_X-P,\qquad \rho_\phi+p_\phi=2XP_X
-\]
+The scalar field is such a fluid: with $p_\phi=P$ and $\rho_\phi=2XP_X-P$, its sound speed is
 \[
 c_s^2\equiv\frac{\delta p}{\delta\rho}\Big|_{\rm rest}=\frac{P_X}{P_X+2XP_{XX}},\qquad \kappa\equiv P_X>0\ \ (\text{no ghost})
 \]
@@ -228,8 +228,8 @@ Expand $\phi=\bar\phi(t)+\delta\phi$ and keep the quadratic terms:
 \end{columns}
 \vspace{2mm}
 \begin{alertblock}{The picture to keep}
-\small The ripples $\delta\phi$ are the $\phi$ quanta that escape as missing momentum in $a\to\phi\phi$,
-and $c_s$ controls how they carry that momentum away.
+\small The ripples $\delta\phi$ are the dark-energy quanta. If a collider produces them, they escape unseen,
+and $c_s$ controls how they carry momentum away.
 \end{alertblock}
 \end{frame}
 
@@ -245,26 +245,11 @@ ds^2_{\rm ac}=-dt^2+\frac{d\mathbf x^2}{c_s^2}
   \item $\sqrt{-G}=c_s^{-3}$: the volume of the acoustic geometry is larger by $c_s^{-3}$.
   \item In practice: \alert{two-body phase space grows as $1/c_s^3$}. For fixed energy, slow quanta have
         large momenta, $|\mathbf k|=\omega/c_s$, and many more states are available.
-  \item Equivalent to the collider $S$-matrix with $\omega=c_s|\mathbf k|$ (shown explicitly in the paper).
-  \item The background is locally constant: corrections $\sim H_0/E_{\rm coll}\sim10^{-44}$.
+  \item Equivalent to ordinary particle physics with $\omega=c_s|\mathbf k|$ (shown explicitly in the paper).
+  \item The background is locally constant: corrections $\sim H_0/E_{\rm coll}\sim10^{-44}$ ($H_0$: Hubble rate today).
 \end{itemize}
 \end{frame}
 
-\begin{frame}{The background also dresses other fields: $Z_a$}
-Any field coupled to $(\partial\phi)^2$ feels the background $\langle(\partial\phi)^2\rangle=-2X$. For a mediator $a$:
-\[
-\tfrac12(\partial a)^2+\frac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a)^2
-\;\to\;\tfrac12\,Z_a\,(\partial a)^2,
-\qquad Z_a=1-\frac{2C_8\,\rho_\phi(1+w)}{\kappa\,\Lambda_8^4}
-\]
-\begin{itemize}
-  \item Like light in a plasma or phonons in a strained lattice: the medium reshapes propagation.
-  \item Canonical field $\hat a=\sqrt{Z_a}\,a$: masses and couplings of $a$ are rescaled.
-  \item On Earth, $Z_a\neq1$ needs a local $X$ different from the cosmological one: treated as a phenomenological parameter.
-\end{itemize}
-\vspace{1mm}
-\alert{Lesson: the medium changes propagation ($c_s$) and normalization ($\kappa$, $Z_a$). Only combinations are physical.}
-\end{frame}
 
 % ==================================================================
 \section{3. A bridge to particles}
@@ -292,7 +277,7 @@ Any field coupled to $(\partial\phi)^2$ feels the background $\langle(\partial\p
   \node[box=orange, text width=22mm, minimum height=20mm] (a0) at (5.0,0) {%
     \textbf{Mediator $a^0$}\\ CP-odd\\ gauge singlet};
   \node[box=violet, text width=33mm, minimum height=13mm, align=left] (dm) at (10.6,1.45) {%
-    \textbf{Dark matter $\chi$} (Dirac)\\ stable ($\mathbb{Z}_2$)};
+    \textbf{Dark matter $\chi$} (Dirac, mass $m_\chi$)\\ stable ($\mathbb{Z}_2$)};
   \node[box=teal, text width=37mm, minimum height=16mm, align=left] (de) at (10.6,-1.45) {%
     \textbf{Dark energy $\phi$}\\
     shift symmetry $\phi\to\phi+c$\\
@@ -324,7 +309,7 @@ Any field coupled to $(\partial\phi)^2$ feels the background $\langle(\partial\p
   \draw[thick,dashed,orange] (0,0) -- (1.4,-1.1) node[right,font=\tiny]{$\chi,\phi$};
 \end{tikzpicture}
 
-\small visible: a $t\bar t$ resonance\\ invisible: $E_T^{\rm miss}$
+\small visible: a $t\bar t$ resonance\\ invisible: missing transverse energy, $E_T^{\rm miss}$
 \end{column}
 \begin{column}{0.54\textwidth}
 \centering
@@ -359,6 +344,22 @@ Any field coupled to $(\partial\phi)^2$ feels the background $\langle(\partial\p
   \item $\Lag_8$: with the background $X$, \textbf{rescales the kinetic term} of $a^0$ $\Rightarrow$ $Z_a$.
   \item Both are invariant under $SU(2)\times U(1)$ because $a^0$ is a singlet.
 \end{itemize}
+\end{frame}
+
+\begin{frame}{The background also dresses the mediator: $Z_a$}
+Through $\Lag_8$, the mediator feels the background $\langle(\partial\phi)^2\rangle=-2X$:
+\[
+\tfrac12(\partial a)^2+\frac{C_8}{\Lambda_8^4}(\partial\phi)^2(\partial a)^2
+\;\to\;\tfrac12\,Z_a\,(\partial a)^2,
+\qquad Z_a=1-\frac{2C_8\,\rho_\phi(1+w)}{\kappa\,\Lambda_8^4}
+\]
+\begin{itemize}
+  \item Like light in a plasma or phonons in a strained lattice: the medium reshapes propagation.
+  \item Canonical field $\hat a=\sqrt{Z_a}\,a$: masses and couplings of $a$ are rescaled.
+  \item On Earth, $Z_a\neq1$ needs a local $X$ different from the cosmological one: treated as a phenomenological parameter.
+\end{itemize}
+\vspace{1mm}
+\alert{Lesson: the medium changes propagation ($c_s$) and normalization ($\kappa$, $Z_a$). Only combinations are physical.}
 \end{frame}
 
 \begin{frame}{Kinetic normalization and physical parameters}
