@@ -8,12 +8,9 @@ ParameterDefinitions = {
 {Gf,      {Description -> "Fermi's constant"}},
 {aEWinv,  {Description -> "inverse weak coupling constant at mZ"}},
 
-{Yu, {Description -> "Up-Yukawa-Coupling",
-      DependenceNum -> Sqrt[2]/v2*{{Mass[Fu,1],0,0},{0,Mass[Fu,2],0},{0,0,Mass[Fu,3]}}}},
-{Yd, {Description -> "Down-Yukawa-Coupling",
-      DependenceNum -> Sqrt[2]/v2*{{Mass[Fd,1],0,0},{0,Mass[Fd,2],0},{0,0,Mass[Fd,3]}}}},
-{Ye, {Description -> "Lepton-Yukawa-Coupling",
-      DependenceNum -> Sqrt[2]/v2*{{Mass[Fe,1],0,0},{0,Mass[Fe,2],0},{0,0,Mass[Fe,3]}}}},
+{Yu, {Description -> "Up-Yukawa-Coupling"}},
+{Yd, {Description -> "Down-Yukawa-Coupling"}},
+{Ye, {Description -> "Lepton-Yukawa-Coupling"}},
 
 (* 2HDM potential, arXiv:2212.14788 conventions *)
 {Lambda1, {LaTeX -> "\\lambda_1", OutputName -> Lam1, LesHouches -> {HMIX,31}}},
