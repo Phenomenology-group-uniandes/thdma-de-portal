@@ -207,43 +207,6 @@ Quanta with $E=c_s|\mathbf k|$: \alert{ordinary particles with a different cone}
 \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{At the LHC: anatomy of the signal}
-\begin{columns}[T]
-\begin{column}{0.46\textwidth}
-\centering
-\begin{tikzpicture}[scale=0.85]
-  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,-1.15) -- (-0.3,-0.28);
-  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,1.15) -- (-0.3,0.28);
-  \node[font=\tiny] at (-2.0,1.15) {$g$}; \node[font=\tiny] at (-2.0,-1.15) {$g$};
-  \filldraw (0,0) circle (1.4pt); \node[font=\tiny,above] at (0,0.15) {$a$};
-  \draw[thick] (0,0) -- (1.4,1.0) node[right,font=\tiny]{$t$};
-  \draw[thick] (0,0) -- (1.4,0.3) node[right,font=\tiny]{$\bar t$};
-  \draw[thick,dashed,orange] (0,0) -- (1.4,-0.4) node[right,font=\tiny]{$\chi,\phi$};
-  \draw[thick,dashed,orange] (0,0) -- (1.4,-1.1) node[right,font=\tiny]{$\chi,\phi$};
-\end{tikzpicture}
-
-\small visible: a $t\bar t$ resonance\\ invisible: missing transverse energy, $E_T^{\rm miss}$
-\end{column}
-\begin{column}{0.54\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=5.4cm, height=3.8cm, xlabel={\tiny $m_{t\bar t}$}, ylabel={\tiny events},
-  xtick=\empty, ytick=\empty, axis lines=left,
-  legend style={font=\tiny,draw=none,fill=none,at={(0.97,0.95)},anchor=north east}]
-  \addplot[orange,dashed,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)}; \addlegendentry{SM}
-  \addplot[blue!70!black,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+1.1*exp(-((x-2.6)^2)/0.05)}; \addlegendentry{SM + $a$}
-  \addplot[teal,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+0.5*exp(-((x-2.6)^2)/0.3)}; \addlegendentry{SM + broad $a$ (small $c_s$)}
-\end{axis}
-\end{tikzpicture}
-\end{column}
-\end{columns}
-\vspace{1mm}
-\begin{itemize}\small
-  \item ATLAS and CMS report an excess in $t\bar t$ near threshold: a natural place for a pseudoscalar.
-  \item Dark energy opens invisible decays: the bump becomes broader and smaller.
-\end{itemize}
-\end{frame}
-
 % ==================================================================
 \section{4. The collider observable}
 
@@ -370,6 +333,43 @@ $\xi\sim5\times10^{-5}$ GeV$^{-2}$.\\[2mm]
 
 \footnotesize $\Gamma_{\rm tot}/m_a$ vs $(c_s^2,Z_a)$ for $m_a=365$, 1000 GeV and $\kappa=0.5$, 1.
 For $c_s^2\lesssim0.1$ the mediator becomes a broad resonance. (Figure from arXiv:2606.27441.)
+\end{frame}
+
+\begin{frame}{At the LHC: anatomy of the signal}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,-1.15) -- (-0.3,-0.28);
+  \draw[thick,decorate,decoration={coil,aspect=0.55,segment length=3.2pt,amplitude=2pt}] (-1.7,1.15) -- (-0.3,0.28);
+  \node[font=\tiny] at (-2.0,1.15) {$g$}; \node[font=\tiny] at (-2.0,-1.15) {$g$};
+  \filldraw (0,0) circle (1.4pt); \node[font=\tiny,above] at (0,0.15) {$a$};
+  \draw[thick] (0,0) -- (1.4,1.0) node[right,font=\tiny]{$t$};
+  \draw[thick] (0,0) -- (1.4,0.3) node[right,font=\tiny]{$\bar t$};
+  \draw[thick,dashed,orange] (0,0) -- (1.4,-0.4) node[right,font=\tiny]{$\chi,\phi$};
+  \draw[thick,dashed,orange] (0,0) -- (1.4,-1.1) node[right,font=\tiny]{$\chi,\phi$};
+\end{tikzpicture}
+
+\small visible: a $t\bar t$ resonance\\ invisible: missing transverse energy, $E_T^{\rm miss}$
+\end{column}
+\begin{column}{0.54\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.4cm, height=3.8cm, xlabel={\tiny $m_{t\bar t}$}, ylabel={\tiny events},
+  xtick=\empty, ytick=\empty, axis lines=left,
+  legend style={font=\tiny,draw=none,fill=none,at={(0.97,0.95)},anchor=north east}]
+  \addplot[orange,dashed,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)}; \addlegendentry{SM}
+  \addplot[blue!70!black,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+1.1*exp(-((x-2.6)^2)/0.05)}; \addlegendentry{SM + $a$}
+  \addplot[teal,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)+0.5*exp(-((x-2.6)^2)/0.3)}; \addlegendentry{SM + broad $a$ (small $c_s$)}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{1mm}
+\begin{itemize}\small
+  \item ATLAS and CMS report an excess in $t\bar t$ near threshold: a natural place for a pseudoscalar.
+  \item Dark energy opens invisible decays: the bump becomes broader and smaller.
+\end{itemize}
 \end{frame}
 
 \begin{frame}{Visible vs invisible, and the top kinematics}
