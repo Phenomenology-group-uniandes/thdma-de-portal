@@ -30,17 +30,19 @@ C, Z = np.meshgrid(cs2, za)
 W = width_over_m(C, Z)
 
 levels = [0, 0.01, 0.02, 0.04, 0.07, 0.1, 0.2, 1.0]
-cmap = LinearSegmentedColormap.from_list("seq", ["#eef4fd", "#9dc8f7", "#519ced", "#2370cd", "#1757ac", "#0e3d7e", "#081f45"], N=7)
+# discrete palette of the paper's figure (same bins)
+from matplotlib.colors import ListedColormap
+cmap = ListedColormap(["#d8bfd8", "#9370db", "#6495ed", "#66cdaa", "#eee8aa", "#deb887", "#c0c0c0"])
 norm = BoundaryNorm(levels, cmap.N)
 INK, INK2 = "#1f1f1f", "#5f5f5f"
 plt.rcParams.update({"font.size": 12, "axes.edgecolor": INK2, "axes.labelcolor": INK,
                      "xtick.color": INK2, "ytick.color": INK2})
 fig, ax = plt.subplots(figsize=(7.2, 4.4), constrained_layout=True)
 pc = ax.pcolormesh(C, Z, W, cmap=cmap, norm=norm, shading="auto")
-cs = ax.contour(C, Z, W, levels=[0.01, 0.1], colors="#e8512a", linewidths=2)
-ax.text(0.15, 0.62, r"$\Gamma/m=0.01$", color="#e8512a", fontsize=11, ha="center",
+cs = ax.contour(C, Z, W, levels=[0.01, 0.1], colors="red", linewidths=2)
+ax.text(0.15, 0.62, r"$\Gamma/m=0.01$", color="red", fontsize=11, ha="center",
         bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
-ax.text(2.6e-3, 0.33, r"$\Gamma/m=0.1$", color="#e8512a", fontsize=11, ha="left",
+ax.text(2.6e-3, 0.33, r"$\Gamma/m=0.1$", color="red", fontsize=11, ha="left",
         bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel(r"dark-energy sound speed $c_s^2$")
