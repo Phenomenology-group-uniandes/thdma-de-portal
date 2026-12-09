@@ -209,11 +209,11 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 ---
 
-## Slide 6 — Same expansion history, different physics
+## Slide 6 — What w(z) cannot see: the ripples
 
 **Say**
 
-> Let me connect this with cosmology.
+> What can cosmology tell us about all this? Let me show what the expansion history can see, and what it cannot.
 > An equation of state close to minus one means a small kinetic energy.
 > In fact, X is fixed by the density and by how far w is from minus one.
 >
@@ -229,7 +229,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > Quintessence has w close to minus one, and c s equal to one.
 > k-essence can have the same w, but a sound speed much smaller than one.
 >
-> Finally, the ripples themselves.
+> So what the expansion cannot see are the ripples. Let me write them down.
 > We write the field as the background plus a small fluctuation, delta phi.
 > Keeping the quadratic terms, time derivatives come with Sigma, and space derivatives with kappa.
 > Sigma is P-sub-X plus two X P-sub-X-X, which is kappa over c s squared.
