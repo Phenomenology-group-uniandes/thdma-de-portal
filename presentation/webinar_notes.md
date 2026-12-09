@@ -400,8 +400,8 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > The c s to the minus three comes from the phase space, the acoustic volume.
 > The one plus c s squared, squared, comes from the vertex, combined with the field normalization, c s to the fourth over kappa squared.
 >
-> The main consequence: a small sound speed enhances the width.
-> A slow sound speed makes dark energy easier to produce.
+> We call this c s factor G of c s. For quintessence, G equals four.
+> A small sound speed enhances the width: for c s squared equal to 0.01, the width is 250 times the quintessence one.
 >
 > One technical remark. The numerical prefactor is four times the one in the published paper. We are preparing an erratum. We cross-checked the normalization with the Standard Model decay of the Higgs boson into two Goldstone bosons.
 
@@ -411,6 +411,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - ℳ = 2g (p₁·p₂): "M equals two g, p-one dot p-two".
 - Γ(a → φφ) = (C₅²/(Z_a Λ₅²)) ((1+c_s²)²/(κ² c_s³)) (m_a³/128π): "Gamma of a to phi phi equals C-five squared over Z-a Lambda-five squared, times one plus c s squared, squared, over kappa squared c s cubed, times m-a cubed over one hundred twenty-eight pi".
 - |ℳ|² ∝ m⁴: "M squared goes like m to the fourth".
+- 𝒢(c_s) = (1+c_s²)²/c_s³: "G of c s equals one plus c s squared, squared, over c s cubed".
 - h → G⁰G⁰: "h to G-zero G-zero", the Higgs decay into two neutral Goldstone bosons.
 
 

@@ -248,39 +248,16 @@ $a(p)\to\phi(p_1)\phi(p_2)$ with the derivative vertex and $\omega_i=c_s|\mathbf
 \int d\Phi_2=\frac{1}{8\pi c_s^3}
 \]
 \[
-\boxed{\ \Gamma(a\to\phi\phi)=\frac{C_5^2}{Z_a\Lambda_5^2}\;\frac{(1+c_s^2)^2}{\kappa^2\,c_s^3}\;\frac{m_a^3}{128\pi}\ }
+\boxed{\ \Gamma(a\to\phi\phi)=\frac{C_5^2}{Z_a\Lambda_5^2}\;\frac{\mathcal G(c_s)}{\kappa^2}\;\frac{m_a^3}{128\pi}\ },\qquad
+\mathcal G(c_s)\equiv\frac{(1+c_s^2)^2}{c_s^3}
 \]
 \begin{itemize}
   \item $m^3$: two derivatives $\Rightarrow$ $|\mathcal M|^2\propto m^4$. Fixed by symmetry, not by a specific $P(X)$.
   \item $c_s^{-3}$ from phase space (acoustic volume); $(1+c_s^{-2})^2$ from the vertex times $c_s^4/\kappa^2$ from the normalization.
-  \item Small $c_s$ \alert{enhances} the width: a slow sound speed makes dark energy easier to produce.
+  \item Small $c_s$ \alert{enhances} the width: for $c_s^2=0.01$ it is $250\times$ the quintessence one ($\mathcal G(1)=4$).
 \end{itemize}
-\vspace{1mm}
 \scriptsize Normalization: $\mathcal M$ includes the factor 2 from the two identical $\phi$; the numerical prefactor is
 $4\times$ the published one (erratum in preparation). Cross-check: $h\to G^0G^0$ in the SM.
-\end{frame}
-
-\begin{frame}{The enhancement factor $\mathcal G(c_s)$}
-\begin{columns}[T]
-\begin{column}{0.5\textwidth}
-\[\mathcal G(c_s)\equiv\frac{(1+c_s^2)^2}{c_s^3},\qquad \mathcal G(1)=4\]
-\begin{itemize}\small
-  \item Two compounding effects as $c_s\to0$: a larger matrix element ($p_1\!\cdot p_2$ grows) and
-        a larger density of states.
-  \item $c_s^2=0.01$: $\mathcal G\approx10^3$, a width $250\times$ the quintessence one.
-\end{itemize}
-\end{column}
-\begin{column}{0.46\textwidth}
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=6cm, height=4.5cm, xlabel={$c_s^2$}, ylabel={$\mathcal G(c_s)$},
-  xmode=log, ymode=log, xmin=0.005, xmax=1, tick label style={font=\tiny}, label style={font=\small},
-  axis lines=left, thick, no markers]
-  \addplot[orange,domain=0.005:1,samples=60] {(1+x)^2/x^1.5};
-\end{axis}
-\end{tikzpicture}
-\end{column}
-\end{columns}
 \end{frame}
 
 \begin{frame}{All of dark energy in one number}

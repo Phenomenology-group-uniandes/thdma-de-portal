@@ -285,14 +285,11 @@ section .num{display:none}
   <div class="tag">04 · The observable</div>
   <h2>The sound-speed-dependent width</h2>
   <div class="big-eq">$\Gamma(a\to\phi\phi)=\dfrac{C_5^2}{Z_a\Lambda_5^2}\;\dfrac{1}{\kappa^2}\;\underbrace{\dfrac{(1+c_s^2)^2}{c_s^3}}_{\mathcal G(c_s)}\;\dfrac{m_a^3}{128\pi}$</div>
-  <div class="cols small">
-    <ul>
-      <li>$m^3$: two derivatives. Fixed by the symmetry, not by a specific $P(X)$.</li>
-      <li>$c_s^{-3}$: the acoustic phase space.</li>
-      <li>Small $c_s$ <span class="key">enhances</span> the width: slow sound makes dark energy easier to produce.</li>
-    </ul>
-    <div><svg viewBox="0 0 440 250" width="100%" id="gplot"></svg></div>
-  </div>
+  <ul class="small">
+    <li>$m^3$: two derivatives $\Rightarrow$ $|\mathcal M|^2\propto m^4$. Fixed by the symmetry, not by a specific $P(X)$.</li>
+    <li>$c_s^{-3}$ from phase space (acoustic volume); $(1+c_s^{-2})^2$ from the vertex times $c_s^4/\kappa^2$ from the normalization.</li>
+    <li>Small $c_s$ <span class="key">enhances</span> the width: for $c_s^2=0.01$ it is $250\times$ the quintessence one ($\mathcal G(1)=4$).</li>
+  </ul>
   <p class="muted" style="font-size:14px">$\mathcal M=2g\,(p_1\!\cdot p_2)$ with two identical $\phi$: the prefactor is 4× the published one (erratum in preparation). Cross-check: $h\to G^0G^0$ in the SM.</p>
 </section>
 
@@ -568,7 +565,7 @@ function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const
     el('line',{x1:250,y1:40+k*24,x2:275,y2:40+k*24,stroke:c,'stroke-width':3,'stroke-dasharray':da},s);
     el('text',{x:282,y:45+k*24,'font-size':14,fill:'#161e2b'},s).textContent=lab});})();
 // G(c_s) log-log
-(()=>{const s=document.getElementById('gplot'),L=(v,a,b,p,q)=>p+(Math.log10(v)-a)/(b-a)*(q-p);
+(()=>{const s=document.getElementById('gplot');if(!s)return;const L=(v,a,b,p,q)=>p+(Math.log10(v)-a)/(b-a)*(q-p);
   const X=c=>L(c,-2.3,0,60,420),Y=g=>L(g,0.3,4.2,210,20);
   el('line',{x1:60,y1:210,x2:425,y2:210,stroke:'#161e2b'},s);el('line',{x1:60,y1:210,x2:60,y2:15,stroke:'#161e2b'},s);
   let d='';for(let e=-2.3;e<=0;e+=.02){const c=10**e,g=(1+c)**2/c**1.5;d+=(d?'L':'M')+X(c)+' '+Y(g)}
