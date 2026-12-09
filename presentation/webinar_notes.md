@@ -513,31 +513,36 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 > This plot shows how much of the decay of a is invisible, as a function of c s squared.
 > Invisible means dark matter plus dark-energy quanta.
-> The benchmark is the same as before, with four combinations of kappa and Z_a.
+> Here m_a is the physical mass, 365 GeV.
 >
-> For c s squared close to one, the invisible fraction is set by dark matter: about forty-five percent for Z_a equal to one.
-> As c s squared decreases, the phi phi channel takes over.
-> For kappa and Z_a equal to one, the invisible branching ratio is about seventy percent at c s squared of ten to the minus two, and above ninety percent below three times ten to the minus three.
+> In physical parameters, kappa, Z_a and C five never appear alone.
+> They enter only through one effective coupling, g_eff squared equal to C five squared over Z_a kappa squared Lambda five squared.
+> So the phi phi width depends on two numbers: g_eff and c s squared.
+> This is a real degeneracy of the model, not a weakness of the analysis.
+> Kappa alone is not even physical: if we rescale the field, kappa and C five change together and g_eff stays the same.
+>
+> The curves are labelled by g_eff. The orange one, ten to the minus four per GeV, is the paper benchmark with kappa and Z_a equal to one.
+> For c s squared close to one, the invisible fraction is set by dark matter, about forty-six percent.
+> As c s squared decreases, phi phi takes over. For the benchmark, the invisible branching ratio is about seventy percent at ten to the minus two, and ninety percent at three times ten to the minus three.
 > Below ten to the minus three, the mediator is almost fully invisible.
+> A larger g_eff moves the curve to larger c s squared.
 >
-> Smaller kappa moves the curves to larger c s squared, because the phi phi width grows like one over kappa squared.
->
-> Z_a works differently. The mass m_a equal to 365 GeV on the plot is the bare mass. The physical mass is m_a over square root of Z_a, so for Z_a equal to one half the mediator really weighs 516 GeV.
-> That is further above the top-pair threshold, where the top channel has much more phase space.
-> So for smaller Z_a the visible channel grows, and the invisible plateau drops from about forty-five to about thirty percent.
-> The extra factor one over Z_a in the phi phi width is compensated by this larger top-pair width.
+> One measurement of the width or of this ratio fixes only xi. A slightly smaller c s can be compensated by a slightly smaller g_eff.
+> Cosmology breaks this. Each dark-energy model predicts kappa and c s from the same function P, and they are tied to w. So a model is a curve in the plane of c s squared and g_eff, not a free point.
 >
 > For the collider, this is the other side of the bump: the visible top-pair rate drops, and the missing-energy rate grows.
 
 **Read the math as**
 
+- g_eff² = C₅²/(Z_a κ² Λ₅²): "g eff squared equals C five squared over Z a kappa squared Lambda five squared".
 - BR(a → invisible) = BR(χχ̄) + BR(φφ): "the invisible branching ratio is the branching ratio to chi chi-bar plus the one to phi phi".
-- c_s² ~ 10⁻³: "c s squared around ten to the minus three".
 
 **If someone asks**
 
-- *Γ(φφ) goes like Z_a^{-5/2}, so why is BR(invisible) smaller for Z_a = 0.5?* Because m_a is the bare mass. The physical mass is m_a/√Z_a = 516 GeV. At 365 GeV the tops are near threshold, velocity β ≈ 0.33; at 516 GeV, β ≈ 0.74, so Γ(tt̄) ∝ β more than doubles. The common factor Z_a^{-3/2} of tt̄ and χχ̄ cancels in the ratios. The extra 1/Z_a = 2 of the φφ channel is compensated by the larger tt̄ width. Far above threshold (m_a = 1000 GeV) β ≈ 1 and the extra 1/Z_a of φφ would show.
-- *Is this the paper's figure?* It is the right panel of the paper's branching-ratio figure, recomputed with the width formula of slide 10, with the same benchmark and curves.
-- *Numbers for κ = Z_a = 1:* BR(invisible) = 0.46 at c_s² = 1, 0.69 at 10⁻², 0.90 at 3×10⁻³, 0.98 at 10⁻³.
+- *Why not show curves for κ and Z_a?* With physical parameters, (κ = 0.5, Z_a = 1) and (κ = 1, Z_a = 0.25) give the same curve. Under φ → λφ, κ → λ²κ and C₅ compensates. Only g_eff is measurable.
+- *And Z_a itself?* With the cosmological X, Z_a ≈ 1. The remaining degeneracy is between κ and C₅, which is a choice of normalization.
+- *How do you separate c_s from g_eff?* With an observable with a different c_s dependence. Off shell, the vertex grows like s(1 + c_s⁻²), with an energy dependence different from the width. Or with cosmology, through X = ρ(1+w)/(2κ).
+- *Numbers:* g_eff = 10⁻⁴ GeV⁻¹: BR(invisible) = 0.46 at c_s² = 1, 0.69 at 10⁻², 0.90 at 3×10⁻³, 0.98 at 10⁻³. Doubling g_eff moves the curve by a factor 2^{4/3} ≈ 2.5 in c_s².
+- *Is this the paper's figure?* No. The paper shows bare parameters with curves for κ and Z_a. Here m_a is physical and the width formula is the one of slide 10.
 
-**Idea clave**: al bajar c_s², φφ domina y a se vuelve casi totalmente invisible (BR_inv > 90 % para c_s² ≲ 3×10⁻³ con κ = Z_a = 1). m_a es la masa desnuda; con Z_a < 1 la masa física sube, se abre t t̄ y el plateau invisible baja.
+**Idea clave**: en parámetros físicos κ, Z_a y C₅ solo entran vía g_eff; el BR invisible depende de g_eff y c_s². Una medida fija solo ξ; cada modelo de DE es una curva en el plano (c_s², g_eff).
