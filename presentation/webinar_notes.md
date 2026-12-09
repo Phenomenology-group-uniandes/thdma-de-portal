@@ -15,8 +15,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 **Say**
 
 > Thank you for the invitation, and thank you all for being here.
-> Today I want to tell you how we can use colliders to learn something about dark energy.
-> Not only whether it exists, but what it is made of: its microphysics.
+> In this talk I show how colliders can constrain the microphysics of dark energy, in particular its sound speed.
 > This is work done together with Bashyam, Gurrola and Flórez.
 
 **Idea clave**: la pregunta es *qué es* la energía oscura, no solo si existe.
@@ -31,7 +30,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > In the first part, I go from the cosmological constant to a dark-energy field.
 > I describe this field as a fluid, with a pressure, a density and a sound speed.
 > Then I build a bridge to particle physics, through a pseudoscalar particle.
-> And I show the main result: a decay width that depends on the sound speed of dark energy.
+> The result is a decay width that depends on the sound speed of dark energy.
 >
 > The second part is work in progress.
 > I put this idea inside a concrete model, the two-Higgs-doublet model plus a pseudoscalar.
@@ -55,7 +54,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > Lambda-CDM, with a cosmological constant, fits the data very well.
 > Its equation of state is exactly w equal to minus one.
 > But the latest DESI results hint that w may change with time, at between 2.8 and 4 sigma.
-> If dark energy is dynamical, the simplest explanation is a field.
+> If dark energy is dynamical, the minimal description is a scalar field.
 >
 > The most general description, with first derivatives only, is k-essence.
 > The action is a function P of the field and of X, which is the kinetic term.
@@ -72,8 +71,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > We also assume an approximate shift symmetry: phi goes to phi plus a constant.
 > This symmetry protects the flat potential, and it implies a tiny mass.
 >
-> The consequence for us is important.
-> Because of this symmetry, phi can only couple to other fields through its derivatives.
+> As a result, phi couples to other fields only through its derivatives.
 
 **Read the math as**
 
@@ -102,7 +100,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 **Say**
 
-> Now let me build some intuition with an ordinary fluid.
+> Consider first an ordinary fluid.
 > Compress a fluid slightly at one point. It becomes denser, and its pressure rises.
 > We write the density and the pressure as a background value plus a small perturbation.
 >
@@ -123,7 +121,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > For dark energy, these quanta are the dark-energy "particles".
 >
 > At fixed energy, a small sound speed means a large momentum, k equals E over c s.
-> So there are many more states available. Colliders can feel this.
+> So more states are available, and rates with these quanta in the final state are enhanced.
 
 **Read the math as**
 
@@ -142,19 +140,19 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 **Say**
 
-> The dark-energy field behaves exactly like such a fluid.
+> The scalar field is a fluid of this kind.
 > We already have its pressure and its density from the Lagrangian.
 > So we can compute its sound speed in the same way.
 >
 > The result is c s squared equal to P-sub-X, divided by P-sub-X plus two X P-sub-X-X.
-> Here kappa, which is P-sub-X, must be positive. Otherwise the field is a ghost, and the theory is unstable.
+> Here kappa, which is P-sub-X, must be positive for stability.
 >
 > For quintessence, P is linear in X, so the second derivative vanishes, and c s is exactly one.
 > The ripples travel at the speed of light.
 >
 > Any dependence on X beyond linear moves c s away from one.
 >
-> And notice: c s is a property of the medium. It is set by the background field.
+> c s is a property of the medium: the background field sets it.
 
 **Read the math as**
 
@@ -175,8 +173,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 **Say**
 
 > The ripples obey omega equal to c s times k.
-> We can write this in a very geometric way.
-> It is the same as a light cone, but in a different geometry: the acoustic metric.
+> This dispersion relation is a light cone in a different geometry: the acoustic metric.
 > The time part is the usual one, and the space part is divided by c s squared.
 >
 > Signals of the field travel where this interval vanishes. That means they move at speed c s.
@@ -190,8 +187,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > For ordinary particles, c s is one, and we get the usual one over eight pi.
 > For small c s, the phase space grows like one over c s cubed.
 >
-> This factor carries the c s dependence of every rate that follows.
-> Keep it in mind: it will come back when we compute the decay width.
+> This factor carries the c s dependence of every rate that follows, including the decay width.
 
 **Read the math as**
 
