@@ -90,6 +90,8 @@ def main():
     ap.add_argument("--random", type=int, default=0,
                     help="if > 0: this many random (m_chi, y) per point instead of the grid")
     ap.add_argument("--ratio", default="0.42,1.2", help="m_chi/m_a range for --random")
+    ap.add_argument("--mchi-range", default="",
+                    help="if set (lo,hi in GeV): m_chi uniform in this range, independent of m_a (overrides --ratio)")
     ap.add_argument("--yrange", default="0.01,3.5", help="y range (log-uniform) for --random")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -106,7 +108,9 @@ def main():
     ylo, yhi = (float(x) for x in a.yrange.split(","))
     for pid, r in enumerate(base):
         if a.random > 0:
-            pairs = zip(rng.uniform(rlo, rhi, a.random) * r["ma"],
+            mc = (rng.uniform(*(float(x) for x in a.mchi_range.split(",")), a.random) if a.mchi_range
+                  else rng.uniform(rlo, rhi, a.random) * r["ma"])
+            pairs = zip(mc,
                         10**rng.uniform(np.log10(ylo), np.log10(yhi), a.random))
         else:
             pairs = itertools.product(mchis, ys)
