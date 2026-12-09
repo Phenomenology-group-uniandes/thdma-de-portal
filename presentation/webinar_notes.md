@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 9.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 10.
 
 ---
 
@@ -382,10 +382,43 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 ## Slide 10 — The sound-speed-dependent width
 
-*(Script pending. Prepared answers only.)*
+**Say**
+
+> Now we compute the new decay, a goes to phi phi.
+> The vertex comes from the derivative coupling, and the phi quanta have the phonon dispersion, omega equal to c s times k.
+>
+> The amplitude is two g times p1 dot p2.
+> The factor two comes from the two identical phi in the final state.
+> In the rest frame of a, p1 dot p2 is m squared over four, times one plus one over c s squared.
+> And the phase space is the acoustic one from before: one over eight pi c s cubed.
+>
+> Putting everything together, we get the width in the box.
+> It is C5 squared over Z_a Lambda5 squared, times one plus c s squared, squared, over kappa squared c s cubed, times m cubed over one hundred twenty-eight pi.
+>
+> Each factor has a clear origin.
+> The m cubed comes from the two derivatives: the squared amplitude grows like m to the fourth. This is fixed by the shift symmetry, not by a particular choice of P.
+> The c s to the minus three comes from the phase space, the acoustic volume.
+> The one plus c s squared, squared, comes from the vertex, combined with the field normalization, c s to the fourth over kappa squared.
+>
+> The main consequence: a small sound speed enhances the width.
+> A slow sound speed makes dark energy easier to produce.
+>
+> One technical remark. The numerical prefactor is four times the one in the published paper. We are preparing an erratum. We cross-checked the normalization with the Standard Model decay of the Higgs boson into two Goldstone bosons.
+
+**Read the math as**
+
+- a(p) → φ(p₁)φ(p₂): "a of p goes to phi of p-one, phi of p-two".
+- ℳ = 2g (p₁·p₂): "M equals two g, p-one dot p-two".
+- Γ(a → φφ) = (C₅²/(Z_a Λ₅²)) ((1+c_s²)²/(κ² c_s³)) (m_a³/128π): "Gamma of a to phi phi equals C-five squared over Z-a Lambda-five squared, times one plus c s squared, squared, over kappa squared c s cubed, times m-a cubed over one hundred twenty-eight pi".
+- |ℳ|² ∝ m⁴: "M squared goes like m to the fourth".
+- h → G⁰G⁰: "h to G-zero G-zero", the Higgs decay into two neutral Goldstone bosons.
+
 
 **If someone asks**
 
 - *Where does p₁·p₂ = (m²/4)(1 + c_s⁻²) come from?* In the rest frame of a, energy conservation splits the energy equally, so each phi has omega equal to m over two. The phonon dispersion then fixes the momentum, |p| = m/(2 c_s), and the two momenta are opposite. The Minkowski product is omega squared plus p squared, which gives m squared over four, times one plus one over c s squared. For c s equal to one this is m squared over two, the usual massless result.
 - *Is that an average over directions?* No. In a two-body decay at rest, conservation fixes the energies and the size of the momenta; only the direction is free, and p₁·p₂ does not depend on it. The result is exact for every decay.
 - *Which frame is this?* The rest frame of a, assuming that it coincides with the rest frame of the dark-energy background. The dispersion omega = c_s |k| is not Lorentz invariant: the background selects a preferred frame, as air does for sound. In the paper we state two assumptions. First, the background is constant over the region of the interaction; this is fine because the Solar System moves at about ten to the minus three with respect to the CMB. Second, a is not boosted with respect to the preferred frame. If a moves with velocity beta-rel, a correction proportional to beta-rel dot k appears at leading order. It is negligible for beta-rel much smaller than one, for example when a is produced near threshold, as in the dominant production of the Higgs boson.
+- *Where does the factor 4 come from?* The published formula misses the factor two in the amplitude from the two identical phi; squared, it gives four. The cross-check is h → G⁰G⁰, which has the same derivative structure: the corrected formula reproduces Γ = m_h³/(32π v²).
+
+**Idea clave**: Γ ∝ m³ (simetría), ∝ c_s⁻³ (espacio de fases) y ∝ (1+c_s²)²/κ² (vértice y normalización). c_s pequeño aumenta el ancho.
