@@ -229,6 +229,14 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > Quintessence has w close to minus one, and c s equal to one.
 > k-essence can have the same w, but a sound speed much smaller than one.
 >
+> Finally, the ripples themselves.
+> We write the field as the background plus a small fluctuation, delta phi.
+> Keeping the quadratic terms, time derivatives come with Sigma, and space derivatives with kappa.
+> Sigma is P-sub-X plus two X P-sub-X-X, which is kappa over c s squared.
+> So the ratio of the two gives exactly the sound speed, and the quanta have energy c s times k.
+> They are ordinary particles, with a different cone.
+> And Sigma will matter later: it sets the normalization of the field.
+>
 > This brings us to the question of this talk: can colliders see signatures of the sound speed?
 
 **Read the math as**
@@ -236,10 +244,12 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - X = ρ_φ(1+w)/(2κ): "X equals rho phi times one plus w, over two kappa".
 - w(z): "w of z".
 - c_s² ≪ 1: "c s squared much smaller than one".
+- ℒ⁽²⁾ = ½Σ(∂ₜδφ)² − ½κ(∇δφ)²: "L-two equals one half Sigma, times d-t delta phi squared, minus one half kappa, times gradient of delta phi squared".
+- Σ ≡ P_X + 2XP_XX = κ/c_s²: "Sigma is P-sub-X plus two X P-sub-X-X, which equals kappa over c s squared".
 
 **If someone asks**
 
 - *Why is the background constant at a collider?* The field changes on the time scale of the age of the Universe, one over H-zero. A collision lasts about one over the collision energy. The ratio is ten to the minus forty-four.
 - *What does c_s ≪ 1 do in cosmology?* Dark energy can cluster, like matter does, on scales larger than its sound horizon.
 
-**Idea clave**: w(z) no distingue los modelos; c_s sí.
+**Idea clave**: w(z) no distingue los modelos; c_s sí. Las ondulaciones son partículas normales con otro cono; Σ fija su normalización.
