@@ -401,8 +401,6 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 >
 > We call this c s factor G of c s. For quintessence, G equals four.
 > A small sound speed enhances the width: for c s squared equal to 0.01, the width is 250 times the quintessence one.
->
-> One technical remark. The numerical prefactor is four times the one in the published paper. We are preparing an erratum.
 
 **Read the math as**
 
