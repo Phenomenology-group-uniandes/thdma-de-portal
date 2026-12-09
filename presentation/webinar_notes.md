@@ -407,7 +407,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > For k-essence with Lambda5 equal to 10 TeV, c s squared equal to 0.01 and kappa equal to one half, xi is about five times ten to the minus five.
 > So a large width does not need a low cutoff. It can come from a small sound speed.
 >
-> Colliders bound xi, and each dark-energy model is a curve in the plane of c s squared and kappa.
+> Colliders could bound xi, and each dark-energy model is a curve in the plane of c s squared and kappa.
 
 **Read the math as**
 
