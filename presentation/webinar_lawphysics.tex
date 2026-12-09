@@ -288,16 +288,15 @@ A narrow resonance, $\Gamma/m_a\lesssim5\%$, requires \alert{$c_s^2\gtrsim2\time
 
 \begin{frame}{At the LHC: anatomy of the signal}
 \begin{columns}[T]
-\begin{column}{0.46\textwidth}
+\begin{column}{0.30\textwidth}
 \centering
-\includegraphics[width=0.85\textwidth]{feynman/ttF_a.pdf}
-
-\small visible: a $t\bar t$ resonance\\ invisible: missing transverse energy, $E_T^{\rm miss}$
+\includegraphics[width=\textwidth]{feynman/ggF_a.pdf}\\[1mm]
+\footnotesize gluon fusion: $a\to t\bar t$ is a \textbf{resonance} in $m_{t\bar t}$
 \end{column}
-\begin{column}{0.54\textwidth}
+\begin{column}{0.36\textwidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=5.4cm, height=3.8cm, xlabel={\tiny $m_{t\bar t}$}, ylabel={\tiny events},
+\begin{axis}[width=4.9cm, height=3.5cm, xlabel={\tiny $m_{t\bar t}$}, ylabel={\tiny events},
   xtick=\empty, ytick=\empty, axis lines=left,
   legend style={font=\tiny,draw=none,fill=none,at={(0.5,-0.22)},anchor=north,legend columns=1,cells={anchor=west}}]
   \addplot[orange,dashed,thick,domain=0.1:5,samples=80] {2.6*exp(-0.55*x)}; \addlegendentry{SM}
@@ -306,11 +305,16 @@ A narrow resonance, $\Gamma/m_a\lesssim5\%$, requires \alert{$c_s^2\gtrsim2\time
 \end{axis}
 \end{tikzpicture}
 \end{column}
+\begin{column}{0.30\textwidth}
+\centering
+\includegraphics[width=\textwidth]{feynman/ttF_a.pdf}\\[1mm]
+\footnotesize $t\bar t$ fusion: $a\to\chi\bar\chi,\phi\phi$ gives $t\bar t+E_T^{\rm miss}$
+\end{column}
 \end{columns}
-\vspace{1mm}
+\vspace{2mm}
 \begin{itemize}\small
   \item ATLAS and CMS report an excess in $t\bar t$ near threshold: a natural place for a pseudoscalar.
-  \item Dark energy opens invisible decays: the bump becomes broader and smaller.
+  \item Dark energy opens invisible decays: the bump becomes broader and smaller, and $t\bar t+E_T^{\rm miss}$ grows.
 \end{itemize}
 \end{frame}
 

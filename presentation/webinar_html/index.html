@@ -314,16 +314,20 @@ section .num{display:none}
 <section>
   <div class="tag">04 · The collider observable</div>
   <h2>At the LHC: anatomy of the signal</h2>
-  <div class="cols">
+  <div style="display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:18px;align-items:start">
     <div>
-      <img src="figs/ttF_a.png" alt="t tbar fusion: gluons split into top pairs, a top and an anti-top fuse into a, which decays to chi chibar or phi phi" style="width:100%">
-      <p class="small" style="text-align:center">visible: a $t\bar t$ resonance · invisible: missing transverse energy, $E_T^{\rm miss}$</p>
+      <img src="figs/ggF_a.png" alt="gluon fusion through a top loop into a, decaying to t tbar, chi chibar or phi phi" style="width:100%">
+      <p class="small" style="text-align:center">gluon fusion: $a\to t\bar t$ is a <b>resonance</b> in $m_{t\bar t}$</p>
     </div>
     <div><svg viewBox="0 0 460 280" width="100%" id="bump"></svg></div>
+    <div>
+      <img src="figs/ttF_a.png" alt="t tbar fusion: gluons split into top pairs, a top and an anti-top fuse into a, which decays to chi chibar or phi phi" style="width:100%">
+      <p class="small" style="text-align:center">$t\bar t$ fusion: $a\to\chi\bar\chi,\phi\phi$ gives $t\bar t+E_T^{\rm miss}$</p>
+    </div>
   </div>
   <ul class="small">
     <li>ATLAS and CMS report an excess in $t\bar t$ near threshold: a natural place for a pseudoscalar.</li>
-    <li>Dark energy opens invisible decays: the bump becomes <span class="de">broader and smaller</span>.</li>
+    <li>Dark energy opens invisible decays: the bump becomes <span class="de">broader and smaller</span>, and $t\bar t+E_T^{\rm miss}$ grows.</li>
   </ul>
 </section>
 
