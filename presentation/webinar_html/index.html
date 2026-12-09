@@ -347,6 +347,64 @@ section .num{display:none}
 <!-- ============ 5-6 WIP ============ -->
 
 <section>
+  <div class="tag">05 · The 2HDM+a</div>
+  <h2>Two Higgs doublets</h2>
+  <p class="small">Two doublets $H_{1,2}$ with hypercharge $1/2$. Each neutral component gets a vev:</p>
+  \[H_i=\begin{pmatrix}H_i^+\\ \tfrac{1}{\sqrt2}(v_i+\phi_i+i\sigma_i)\end{pmatrix},\qquad v_1^2+v_2^2=v^2=(246\ \text{GeV})^2,\qquad \tan\beta=\frac{v_2}{v_1}\]
+  <ul class="small">
+    <li>Only the sum $v$ is fixed by $m_W$; how it is shared between the doublets is a new parameter, $\tan\beta$.</li>
+    <li>Potential with a $\mathbb{Z}_2$ symmetry $H_1\to-H_1$, broken only softly by $m_{12}^2$:</li>
+  </ul>
+  \[\begin{aligned}V&=m_{11}^2|H_1|^2+m_{22}^2|H_2|^2-m_{12}^2(H_1^\dagger H_2+\text{h.c.})+\tfrac{\lambda_1}{2}|H_1|^4+\tfrac{\lambda_2}{2}|H_2|^4\\&\quad+\lambda_3|H_1|^2|H_2|^2+\lambda_4|H_1^\dagger H_2|^2+\tfrac{\lambda_5}{2}\big[(H_1^\dagger H_2)^2+\text{h.c.}\big]\end{aligned}\]
+</section>
+
+<section>
+  <div class="tag">05 · The 2HDM+a</div>
+  <h2>The physical states</h2>
+  <p class="small">Eight real fields: $H_1^\pm,H_2^\pm,\phi_{1,2},\sigma_{1,2}$. Three are eaten by $W^\pm$ and $Z$.</p>
+  <table>
+    <tr><th>CP-even</th><td>$(\phi_1,\phi_2)\xrightarrow{\ \alpha\ }(H,h)$</td><td>$h$ = the 125 GeV Higgs</td></tr>
+    <tr><th>CP-odd</th><td>$(\sigma_1,\sigma_2)\xrightarrow{\ \beta\ }(G^0,A)$</td><td>$G^0$ eaten by $Z$</td></tr>
+    <tr><th>charged</th><td>$(H_1^\pm,H_2^\pm)\xrightarrow{\ \beta\ }(G^\pm,H^\pm)$</td><td>$G^\pm$ eaten by $W^\pm$</td></tr>
+  </table>
+  <ul class="small">
+    <li>Five physical scalars: $h,\ H,\ A,\ H^\pm$.</li>
+    <li>$A$ is the combination orthogonal to the Goldstone: $A=-s_\beta\sigma_1+c_\beta\sigma_2$.</li>
+    <li><b>Alignment</b>: for $\cos(\beta-\alpha)=0$, $h$ has exactly the SM couplings. The LHC Higgs data push us there.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">05 · The 2HDM+a</div>
+  <h2>Type I and type II</h2>
+  <p class="small">With both doublets coupled to the same fermion, flavour-changing neutral currents appear at tree level. The $\mathbb{Z}_2$ assigns each fermion type to one doublet:</p>
+  <table>
+    <tr><th></th><th>$u$</th><th>$d$</th><th>$\ell$</th><th>$A\bar uu$</th><th>$A\bar dd$</th><th>$A\bar\ell\ell$</th></tr>
+    <tr><th>Type I</th><td>$H_2$</td><td>$H_2$</td><td>$H_2$</td><td>$\cot\beta$</td><td>$-\cot\beta$</td><td>$-\cot\beta$</td></tr>
+    <tr><th>Type II</th><td>$H_2$</td><td>$H_1$</td><td>$H_1$</td><td>$\cot\beta$</td><td>$\tan\beta$</td><td>$\tan\beta$</td></tr>
+  </table>
+  <p class="small muted">Coupling of $A$ in units of the SM Yukawa $m_f/v$: $\mathcal{L}\supset -i\,\xi_f\frac{m_f}{v}A\bar f\gamma_5 f$.</p>
+  <ul class="small">
+    <li>Top coupling $\propto\cot\beta$ in both types: small $\tan\beta$ means a large $t\bar t$ rate.</li>
+    <li>Type I: every coupling falls with $\tan\beta$; the model hides at large $\tan\beta$. Weak flavour bounds.</li>
+    <li>Type II: bottom and $\tau$ grow with $\tan\beta$. $B\to X_s\gamma$ forces $M_{H^\pm}\gtrsim500$ GeV.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="tag">05 · The 2HDM+a</div>
+  <h2>Adding the pseudoscalar singlet $a^0$</h2>
+  \[V_a=\tfrac12 m_P^2(a^0)^2+\tfrac{\lambda_a}{4}(a^0)^4+(a^0)^2(\lambda_{P1}|H_1|^2+\lambda_{P2}|H_2|^2)+(i\,b_P\,a^0H_1^\dagger H_2+\text{h.c.})\]
+  \[\mathcal{L}_\chi=\bar\chi(i\gamma^\mu\partial_\mu-m_\chi)\chi+i\,y_\chi\,a^0\bar\chi\gamma_5\chi\]
+  <ul class="small">
+    <li>$a^0$ is a gauge singlet: it has no vev and no coupling to fermions.</li>
+    <li>After EWSB, $b_P$ mixes it with $A^0$ by an angle $\theta$: $a=c_\theta a^0+s_\theta A^0$, $\ \tan2\theta=2b_Pv/(M_{A^0}^2-M_P^2)$.</li>
+    <li>$a$ inherits the couplings of $A$ times $s_\theta$: $g_t^{(a)}=s_\theta\cot\beta\,m_t/v$, and $\chi$ and $\phi$ through $c_\theta$.</li>
+    <li>The light state $a$ is the portal of the previous slides.</li>
+  </ul>
+</section>
+
+<section>
   <div class="tag wip">05 · The 2HDM+a</div>
   <h2>Parameters and constraints</h2>
   <p class="small">12 free parameters: $\tan\beta,\ \cos(\beta-\alpha),\ M_H,M_A,M_{H^\pm},M_a,\ \sin\theta,\ \lambda_5,\lambda_{P1},\lambda_{P2},\lambda_a,\ \xi$. Spectrum from SARAH/SPheno, $\Gamma(\phi\phi)$ added to the decays of $a$ and $A$.</p>
