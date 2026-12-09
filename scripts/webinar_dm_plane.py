@@ -53,7 +53,8 @@ for ax, om, title in [(axes[0], omega(0.0), "No dark energy"),
         ax.spines[sp].set_visible(False)
 axes[0].set_ylabel(r"$m_\chi$ [GeV]")
 axes[0].text(0.97, 0.06, r"$m_a=2m_\chi$", transform=axes[0].transAxes, ha="right", color=INK2, fontsize=9.5)
-axes[0].text(360, axes[0].get_ylim()[1] * 0.97, "di-top", ha="center", va="top", color=INK2, fontsize=9.5)
+axes[0].text(360, axes[0].get_ylim()[1] * 0.97, "di-top", ha="center", va="top", color=INK2, fontsize=9.5,
+             bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
 cb = fig.colorbar(sc, ax=axes, shrink=0.9, pad=0.01)
 cb.set_label(r"$y_\chi$ (points with $\Omega h^2\leq0.12$)")
 fig.savefig("docs/figs/webinar/dm_plane.pdf")

@@ -1,0 +1,208 @@
+# Webinar script: Probing dark energy microphysics at colliders
+
+Speaker notes, slide by slide. Each slide has:
+
+- **Say**: text you can read aloud as it is. Short sentences, one idea each.
+- **Read the math as**: how to pronounce the formulas.
+- **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
+
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 5.
+
+---
+
+## Title slide
+
+**Say**
+
+> Thank you for the invitation, and thank you all for being here.
+> Today I want to tell you how we can use colliders to learn something about dark energy.
+> Not only whether it exists, but what it is made of: its microphysics.
+> This is work done together with Bashyam, Gurrola and Flórez.
+
+**Idea clave**: la pregunta es *qué es* la energía oscura, no solo si existe.
+
+---
+
+## Slide 1 — Outline
+
+**Say**
+
+> The talk has two parts.
+> In the first part, I go from the cosmological constant to a dark-energy field.
+> I describe this field as a fluid, with a pressure, a density and a sound speed.
+> Then I build a bridge to particle physics, through a pseudoscalar particle.
+> And I show the main result: a decay width that depends on the sound speed of dark energy.
+>
+> The second part is work in progress.
+> I put this idea inside a concrete model, the two-Higgs-doublet model plus a pseudoscalar.
+> I show what is still allowed by the data, and how dark energy changes that picture.
+> I finish with the searches we propose.
+>
+> Everything in the first part is in our paper in Physics of the Dark Universe.
+
+**Read the math as**
+
+- 2HDM+a: "two-Higgs-doublet model plus a" (or "two H D M plus a").
+
+**Idea clave**: parte 1 es el paper publicado; parte 2 es trabajo en curso.
+
+---
+
+## Slide 2 — k-essence: the general shift-symmetric scalar
+
+**Say**
+
+> Lambda-CDM, with a cosmological constant, fits the data very well.
+> Its equation of state is exactly w equal to minus one.
+> But the latest DESI results hint that w may change with time, at between 2.8 and 4 sigma.
+> If dark energy is dynamical, the simplest explanation is a field.
+>
+> The most general description, with first derivatives only, is k-essence.
+> The action is a function P of the field and of X, which is the kinetic term.
+>
+> For a field that is the same everywhere in space and only changes in time,
+> the Lagrangian itself gives us the pressure and the energy density.
+> The pressure is just P. The density is two X times the derivative of P with respect to X, minus P.
+> And w is the ratio of the two.
+>
+> A familiar special case is quintessence: P equals X minus V.
+> Then the pressure is X minus V and the density is X plus V.
+> If the field rolls slowly, X is much smaller than V, and w is close to minus one.
+>
+> We also assume an approximate shift symmetry: phi goes to phi plus a constant.
+> This symmetry protects the flat potential, and it implies a tiny mass.
+>
+> The consequence for us is important.
+> Because of this symmetry, phi can only couple to other fields through its derivatives.
+
+**Read the math as**
+
+- S_φ = ∫ d⁴x √−g P(φ, X): "S phi equals the integral of d-four-x, square root of minus g, times P of phi and X".
+- X ≡ −½ g^{μν} ∂_μφ ∂_νφ: "X is minus one half of the gradient of phi squared".
+- p_φ = P: "p phi equals P".
+- ρ_φ = 2XP_X − P: "rho phi equals two X P-sub-X minus P" ("P-sub-X" = derivative of P with respect to X).
+- w = p/ρ: "w equals p over rho".
+- X ≪ V: "X much smaller than V".
+- φ → φ + c: "phi goes to phi plus c".
+- ∂_μφ: "d-mu phi".
+
+**If someone asks**
+
+- *Why do we want a flat potential?* For w close to −1 the kinetic energy must be small,
+  so the field must roll slowly: the slope must be small. And the mass must be below
+  the Hubble rate today, or the field would have rolled down and oscillated long ago.
+- *Is phi the inflaton?* No. Phi is a late-time field. Inflation is a separate sector,
+  at a much higher energy scale.
+
+**Idea clave**: la energía oscura como campo; la simetría de desplazamiento obliga a acoplos derivativos.
+
+---
+
+## Slide 3 — Sound in a fluid
+
+**Say**
+
+> Now let me build some intuition with an ordinary fluid.
+> Compress a fluid slightly at one point. It becomes denser, and its pressure rises.
+> We write the density and the pressure as a background value plus a small perturbation.
+>
+> The fluid starts to move, with a small velocity delta v.
+> Two equations control this motion.
+> The first is the continuity equation: the density changes when the fluid flows in or out.
+> The second is the momentum equation, the Euler equation: a pressure gradient accelerates the fluid.
+> And the sound speed squared is the derivative of the pressure with respect to the density.
+> So a change in density gives a change in pressure, delta p equals c s squared delta rho.
+>
+> Combining the three, we get a wave equation for the density.
+> The disturbance travels as a wave, with speed c s.
+>
+> In Fourier modes, each wave number k is a harmonic oscillator,
+> with frequency omega equal to c s times k.
+>
+> If we quantize these waves, we get quanta with energy c s times k.
+> For dark energy, these quanta are the dark-energy "particles".
+>
+> And here is the key point: at fixed energy, a small sound speed means a large momentum, k equals E over c s.
+> So there are many more states available. Colliders can feel this.
+
+**Read the math as**
+
+- ρ = ρ₀ + δρ: "rho equals rho-zero plus delta rho".
+- ∂_t δρ = −ρ₀ ∇·δv: "d-t delta rho equals minus rho-zero times the divergence of delta v".
+- ρ₀ ∂_t δv = −∇δp: "rho-zero d-t delta v equals minus the gradient of delta p".
+- c_s² ≡ dp/dρ: "c s squared is d-p d-rho".
+- ∂_t² δρ = c_s² ∇² δρ: "the second time derivative of delta rho equals c s squared times the Laplacian of delta rho".
+- ω_k = c_s k: "omega k equals c s times k".
+
+**Idea clave**: c_s es la velocidad a la que viaja una perturbación; c_s pequeño implica momentos grandes y más estados.
+
+---
+
+## Slide 4 — The scalar field is such a fluid
+
+**Say**
+
+> The dark-energy field behaves exactly like such a fluid.
+> We already have its pressure and its density from the Lagrangian.
+> So we can compute its sound speed in the same way.
+>
+> The result is c s squared equal to P-sub-X, divided by P-sub-X plus two X P-sub-X-X.
+> Here kappa, which is P-sub-X, must be positive. Otherwise the field is a ghost, and the theory is unstable.
+>
+> For quintessence, P is linear in X, so the second derivative vanishes, and c s is exactly one.
+> The ripples travel at the speed of light.
+>
+> Any dependence on X beyond linear moves c s away from one.
+>
+> And notice: c s is a property of the medium. It is set by the background field.
+
+**Read the math as**
+
+- c_s² = P_X / (P_X + 2X P_XX): "c s squared equals P-sub-X over P-sub-X plus two X P-sub-X-X".
+- κ ≡ P_X > 0: "kappa, defined as P-sub-X, is positive".
+- P_XX ≠ 0: "P-sub-X-X different from zero".
+
+**If someone asks**
+
+- *Why "at rest"?* The sound speed is defined in the rest frame of the fluid, the frame where the background field is homogeneous.
+
+**Idea clave**: el mismo P(X) que da la presión da la velocidad del sonido; quintaesencia es el caso c_s = 1.
+
+---
+
+## Slide 5 — The acoustic metric: a narrower cone
+
+**Say**
+
+> The ripples obey omega equal to c s times k.
+> We can write this in a very geometric way.
+> It is the same as a light cone, but in a different geometry: the acoustic metric.
+> The time part is the usual one, and the space part is divided by c s squared.
+>
+> Signals of the field travel where this interval vanishes. That means they move at speed c s.
+>
+> So the fluctuations only see the region inside the sound cone.
+> When c s is smaller than one, this cone is narrower than the light cone.
+> c s is the opening of the cone. When c s goes to one, we recover the light cone.
+>
+> Now, the most important consequence for us is the two-body phase space of these quanta.
+> It is one over eight pi c s cubed.
+> For ordinary particles, c s is one, and we get the usual one over eight pi.
+> For small c s, the phase space grows like one over c s cubed.
+>
+> This factor carries the c s dependence of every rate that follows.
+> Keep it in mind: it will come back when we compute the decay width.
+
+**Read the math as**
+
+- ds²_ac = −dt² + dx²/c_s²: "d-s squared acoustic equals minus d-t squared plus d-x squared over c s squared".
+- |dx|/dt = c_s: "the speed, d-x over d-t, equals c s".
+- c_s → 1: "c s goes to one".
+- ∫ dΦ₂ = 1/(8π c_s³): "the two-body phase space is one over eight pi c s cubed".
+
+**If someone asks**
+
+- *Why "metric"?* Because the equation for the fluctuations is exactly the wave equation of a field on this effective geometry. The physical spacetime is still the usual one; only the ripples feel the acoustic one.
+- *Where does 1/c_s³ come from?* At fixed energy E, each quantum has momentum E/c_s. Phase space counts momentum states. Two powers of 1/c_s come from the area of the momentum sphere, k squared, and one more from turning the energy constraint into a momentum constraint, since dE = c_s dk.
+
+**Idea clave**: las fluctuaciones viven en un cono más estrecho; el espacio de fases 1/(8π c_s³) es lo que lleva c_s a los observables.
