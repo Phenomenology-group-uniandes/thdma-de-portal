@@ -1,0 +1,32 @@
+\documentclass[border={10pt 14pt 40pt 16pt}]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[force]{feynmp-auto}
+\begin{document}
+\begin{fmffile}{ttFa}
+\begin{fmfgraph*}(150,95)
+  \fmfleft{g1,g2}
+  \fmfright{tb,x1,x2,t}
+  \fmflabel{$g$}{g1}
+  \fmflabel{$g$}{g2}
+  \fmflabel{$t$}{t}
+  \fmflabel{$\bar t$}{tb}
+  \fmflabel{$\chi,\ \phi$}{x2}
+  \fmflabel{$\bar\chi,\ \phi$}{x1}
+  % gluons split into top pairs
+  \fmf{gluon,tension=1}{g2,v2}
+  \fmf{gluon,tension=1}{g1,v1}
+  \fmf{fermion,tension=1}{v2,t}
+  \fmf{fermion,tension=1}{tb,v1}
+  % the internal top and anti-top fuse into a
+  \fmf{fermion,label=$t$,label.side=left,tension=0.8}{va,v2}
+  \fmf{fermion,label=$t$,label.side=left,tension=0.8}{v1,va}
+  % mediator and invisible decay
+  \fmf{dashes,label=$a$,label.side=left,tension=1.2}{va,vd}
+  \fmf{plain}{vd,x1}
+  \fmf{plain}{vd,x2}
+  \fmfdot{v1,v2,va,vd}
+\end{fmfgraph*}
+\end{fmffile}
+\end{document}
