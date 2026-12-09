@@ -122,7 +122,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > If we quantize these waves, we get quanta with energy c s times k.
 > For dark energy, these quanta are the dark-energy "particles".
 >
-> And here is the key point: at fixed energy, a small sound speed means a large momentum, k equals E over c s.
+> At fixed energy, a small sound speed means a large momentum, k equals E over c s.
 > So there are many more states available. Colliders can feel this.
 
 **Read the math as**
@@ -185,7 +185,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > When c s is smaller than one, this cone is narrower than the light cone.
 > c s is the opening of the cone. When c s goes to one, we recover the light cone.
 >
-> Now, the most important consequence for us is the two-body phase space of these quanta.
+> The relevant consequence is the two-body phase space of these quanta.
 > It is one over eight pi c s cubed.
 > For ordinary particles, c s is one, and we get the usual one over eight pi.
 > For small c s, the phase space grows like one over c s cubed.
@@ -240,7 +240,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > They are ordinary particles, with a different cone.
 > And Sigma will matter later: it sets the normalization of the field.
 >
-> This leads to the central idea of this talk: colliders can look for signatures of the sound speed, and the rest of the talk shows how.
+> Next, I show how c s enters collider observables.
 
 **Read the math as**
 
