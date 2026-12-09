@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 10.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 11.
 
 ---
 
@@ -425,3 +425,40 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Which frame is this?* The rest frame of a, assuming that it coincides with the rest frame of the dark-energy background. The dispersion omega = c_s |k| is not Lorentz invariant: the background selects a preferred frame, as air does for sound. In the paper we state two assumptions. First, the background is constant over the region of the interaction; this is fine because the Solar System moves at about ten to the minus three with respect to the CMB. Second, a is not boosted with respect to the preferred frame. If a moves with velocity beta-rel, a correction proportional to beta-rel dot k appears at leading order. It is negligible for beta-rel much smaller than one, for example when a is produced near threshold, as in the dominant production of the Higgs boson.
 
 **Idea clave**: Γ = ξ m³/(128π). Toda la DE entra por un número, ξ; c_s pequeño lo aumenta (×250 para c_s² = 0.01). Un ancho grande no requiere un cutoff bajo.
+
+---
+
+## Slide 11 — Size of the effect: the total width
+
+**Say**
+
+> This plot shows the size of the effect for one benchmark.
+> The mediator mass is 365 GeV, close to the top-pair threshold, with kappa equal to one and the couplings of the paper.
+> The color is the total width over the mass. The horizontal axis is c s squared, and the vertical axis is Z_a.
+>
+> The width grows when c s squared decreases, and also when Z_a decreases.
+> For c s squared close to one, the contours are flat: there the width depends only on Z_a.
+> Below c s squared of about ten to the minus two, the contours become steep: the width grows very fast with smaller c s.
+>
+> Now, Z_a different from one needs a local dark-energy background on Earth, and we have no mechanism for that.
+> With the cosmological background, Z_a is one to very high precision.
+> So the relevant line is the top edge of the plot. Along that line, the width depends only on c s squared.
+>
+> On that line, a narrow resonance, with a width below five percent of the mass, requires c s squared above about two times ten to the minus three.
+> This holds for these couplings. In general, the bound is on xi.
+
+**Read the math as**
+
+- Γ_tot/m_a: "the total width over the mass".
+- Z_a ≃ 1: "Z-a approximately one".
+- Γ/m_a ≲ 5%: "width over mass below five percent".
+- c_s² ≳ 2×10⁻³: "c s squared above two times ten to the minus three".
+
+**If someone asks**
+
+- *How close to one is Z_a with the cosmological background?* Z_a − 1 is proportional to the background kinetic energy, of order the dark-energy density, (meV)⁴. So Z_a − 1 is of order C8 (meV/Λ8)⁴, negligible for any reasonable Λ8.
+- *Is this plot the one in the paper?* It is the same benchmark as the lower-left panel of the paper's figure, recomputed with the width formula of the previous slide.
+- *What are the exact numbers on the line Z_a = 1?* For these couplings, Γ/m = 1% at c_s² ≈ 7×10⁻³, 5% at c_s² ≈ 1.7×10⁻³, and 10% at c_s² ≈ 1.1×10⁻³. Without the phi phi channel, the width is 0.45% of the mass (top pairs and dark matter).
+- *Does a narrow width also bound Z_a?* Yes: small Z_a broadens the resonance too. But the width alone cannot separate c_s² and Z_a; each contour is a degenerate line. The visible/invisible split and the top kinematics help to break this.
+
+**Idea clave**: con Z_a ≃ 1 (fondo cosmológico), el ancho solo depende de c_s². Una resonancia estrecha (Γ/m ≲ 5 %) exige c_s² ≳ 2×10⁻³ para estos acoplos.
