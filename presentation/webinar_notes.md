@@ -403,7 +403,7 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 > We call this c s factor G of c s. For quintessence, G equals four.
 > A small sound speed enhances the width: for c s squared equal to 0.01, the width is 250 times the quintessence one.
 >
-> One technical remark. The numerical prefactor is four times the one in the published paper. We are preparing an erratum. We cross-checked the normalization with the Standard Model decay of the Higgs boson into two Goldstone bosons.
+> One technical remark. The numerical prefactor is four times the one in the published paper. We are preparing an erratum.
 
 **Read the math as**
 
@@ -412,7 +412,6 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - Γ(a → φφ) = (C₅²/(Z_a Λ₅²)) ((1+c_s²)²/(κ² c_s³)) (m_a³/128π): "Gamma of a to phi phi equals C-five squared over Z-a Lambda-five squared, times one plus c s squared, squared, over kappa squared c s cubed, times m-a cubed over one hundred twenty-eight pi".
 - |ℳ|² ∝ m⁴: "M squared goes like m to the fourth".
 - 𝒢(c_s) = (1+c_s²)²/c_s³: "G of c s equals one plus c s squared, squared, over c s cubed".
-- h → G⁰G⁰: "h to G-zero G-zero", the Higgs decay into two neutral Goldstone bosons.
 
 
 **If someone asks**
@@ -420,6 +419,6 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Where does p₁·p₂ = (m²/4)(1 + c_s⁻²) come from?* In the rest frame of a, energy conservation splits the energy equally, so each phi has omega equal to m over two. The phonon dispersion then fixes the momentum, |p| = m/(2 c_s), and the two momenta are opposite. The Minkowski product is omega squared plus p squared, which gives m squared over four, times one plus one over c s squared. For c s equal to one this is m squared over two, the usual massless result.
 - *Is that an average over directions?* No. In a two-body decay at rest, conservation fixes the energies and the size of the momenta; only the direction is free, and p₁·p₂ does not depend on it. The result is exact for every decay.
 - *Which frame is this?* The rest frame of a, assuming that it coincides with the rest frame of the dark-energy background. The dispersion omega = c_s |k| is not Lorentz invariant: the background selects a preferred frame, as air does for sound. In the paper we state two assumptions. First, the background is constant over the region of the interaction; this is fine because the Solar System moves at about ten to the minus three with respect to the CMB. Second, a is not boosted with respect to the preferred frame. If a moves with velocity beta-rel, a correction proportional to beta-rel dot k appears at leading order. It is negligible for beta-rel much smaller than one, for example when a is produced near threshold, as in the dominant production of the Higgs boson.
-- *Where does the factor 4 come from?* The published formula misses the factor two in the amplitude from the two identical phi; squared, it gives four. The cross-check is h → G⁰G⁰, which has the same derivative structure: the corrected formula reproduces Γ = m_h³/(32π v²).
+- *Where does the factor 4 come from?* The published formula misses the factor two in the amplitude from the two identical phi; squared, it gives four.
 
 **Idea clave**: Γ ∝ m³ (simetría), ∝ c_s⁻³ (espacio de fases) y ∝ (1+c_s²)²/κ² (vértice y normalización). c_s pequeño aumenta el ancho.
