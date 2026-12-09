@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 18.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 19.
 
 ---
 
@@ -689,3 +689,36 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Dark-matter parameters?* m_χ and y_χ are added for the relic density; they do not change the visible spectrum.
 
 **Idea clave**: base física de 12 parámetros (incluye ξ); las cuárticas se obtienen de las masas; espectro y decaimientos de SARAH/SPheno con Γ(φφ) añadido.
+
+---
+
+## Slide 19 — Constraints
+
+**Say**
+
+> Every point of the scan goes through this chain of constraints.
+> First theory: unitarity, stability of the potential, and perturbativity. This forces a compressed heavy spectrum, with M H, M A and the charged Higgs mass close to each other. You see it on both plots: the points lie near the diagonal.
+> Then the electroweak precision parameters S, T and U.
+> Then flavour: B to X s gamma, B s to mu mu, and the B s mixing.
+> Then HiggsBounds, for direct searches, and HiggsSignals, for the couplings of the 125 GeV Higgs. HiggsSignals forces alignment, cos of beta minus alpha close to zero.
+> The last two depend on xi: dark energy changes the branching ratios, so it changes what the searches exclude.
+>
+> The plots show the points that pass everything, in the plane of M A and the charged Higgs mass.
+> On the left, type two. Flavour pushes the heavy states above about 500 GeV.
+> On the right, type one. Light heavy Higgses survive, because all fermion couplings fall like one over tan beta. Flavour only asks tan beta above about 1.3.
+> We scan with a Markov chain, about two hundred thousand points per run, for both types. The same points are evaluated with and without dark energy, so any difference comes from dark energy.
+>
+> Some searches are not included yet: mono Z, mono h, and top pair plus missing energy. So sine theta is still free. The relic density and direct detection are also not in this scan.
+
+**Read the math as**
+
+- B_s → μμ: "B s to mu mu". ΔM_s: "delta M s, the B s mixing".
+- M_A ≃ M_H±: "M A close to the charged Higgs mass".
+
+**If someone asks**
+
+- *How is the scan done?* MCMC with emcee. A staged run applies each constraint in turn, to see what each one removes. A dense run puts all of them in the likelihood, to fill the allowed region. ξ = 0, 10⁻⁸, …, 10⁻⁴ GeV⁻².
+- *Why is the spectrum compressed?* The mass splittings come from quartic couplings times v². Unitarity bounds the quartics, so the splittings cannot be large. T also favours M_H± close to M_A or M_H.
+- *What is the colour?* tan β.
+
+**Idea clave**: cadena teoría → EW → flavour → HiggsBounds → HiggsSignals. Tipo II: flavour empuja los estados pesados sobre ~500 GeV; tipo I sobreviven Higgs pesados ligeros. Mismos puntos con y sin DE.

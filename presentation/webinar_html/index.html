@@ -408,7 +408,7 @@ section .num{display:none}
 
 <section>
   <div class="tag wip">05 · The 2HDM+a</div>
-  <h2>Parameters and constraints</h2>
+  <h2>Constraints</h2>
   <p class="small">12 free parameters: $\tan\beta,\ \cos(\beta-\alpha),\ M_H,M_A,M_{H^\pm},M_a,\ \sin\theta,\ \lambda_5,\lambda_{P1},\lambda_{P2},\lambda_a,\ \xi$. Spectrum from SARAH/SPheno, $\Gamma(\phi\phi)$ added to the decays of $a$ and $A$.</p>
   <div class="chain" style="margin:22px 0">
     <span class="c" style="border-color:var(--sm)">theory<br><span class="muted" style="font-size:14px">unitarity, stability</span></span><span class="arr">→</span>
@@ -417,27 +417,9 @@ section .num{display:none}
     <span class="c" style="border-color:var(--de)">HiggsBounds<br><span class="muted" style="font-size:14px">direct searches</span></span><span class="arr">→</span>
     <span class="c" style="border-color:var(--de)">HiggsSignals<br><span class="muted" style="font-size:14px">h(125) couplings</span></span>
   </div>
-  <ul class="small">
-    <li><b>Theory</b> compresses the heavy spectrum: $M_H\simeq M_A\simeq M_{H^\pm}$.</li>
-    <li><b>Flavour</b>: $M_{H^\pm}\gtrsim500$ GeV in type II; only $\tan\beta\gtrsim1.3$ in type I.</li>
-    <li><b>HiggsSignals</b> forces alignment, $\cos(\beta-\alpha)\to0$. The last two depend on $\xi$.</li>
-    <li><b>Not yet included</b>: mono-$Z$, mono-$h$, $t\bar t+E_T^{\rm miss}$ (so $\sin\theta$ is free), relic density, direct detection.</li>
-  </ul>
-</section>
-
-<section>
-  <div class="tag wip">06 · The scan</div>
-  <h2>A global scan</h2>
-  <div class="cols w60">
-    <div><div class="cols" style="gap:10px">
-      <div><button class="fig" data-src="figs/type2_6_hs_mA_mHp.png"><img src="figs/type2_6_hs_mA_mHp.png" alt=""></button><div class="cap">type II, all constraints</div></div>
-      <div><button class="fig" data-src="figs/type1_6_hs_mA_mHp.png"><img src="figs/type1_6_hs_mA_mHp.png" alt=""></button><div class="cap">type I, all constraints</div></div></div></div>
-    <ul class="small">
-      <li>MCMC through every constraint, type I and type II.</li>
-      <li>The <i>same</i> points re-evaluated with and without dark energy: any change is due to DE.</li>
-      <li>Type II: flavour pushes the heavy states above ~500 GeV.</li>
-      <li>Type I: light heavy Higgses survive.</li>
-    </ul>
+  <div class="cols">
+    <div><button class="fig" data-src="figs/type2_6_hs_mA_mHp.png"><img src="figs/type2_6_hs_mA_mHp.png" alt=""></button><div class="cap">type II, all constraints</div></div>
+    <div><button class="fig" data-src="figs/type1_6_hs_mA_mHp.png"><img src="figs/type1_6_hs_mA_mHp.png" alt=""></button><div class="cap">type I, all constraints</div></div>
   </div>
 </section>
 

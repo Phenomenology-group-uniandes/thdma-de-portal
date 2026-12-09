@@ -433,49 +433,23 @@ V_a=\tfrac12 m_P^2 (a^0)^2+\tfrac{\lambda_a}{4}(a^0)^4+(a^0)^2\big(\lambda_{P1}|
   \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4); \draw[arr] (s4)--(s5); \draw[arr] (s5)--(s6);
   \node[lab, below=2mm of s5, xshift=12mm] {depend on $\xi$: DE changes the branching ratios};
 \end{tikzpicture}
-\vspace{2mm}
-\begin{itemize}\small
-  \item \textbf{Theory} forces a compressed heavy spectrum, $M_H\simeq M_A\simeq M_{H^\pm}$ (next slide).
-  \item \textbf{Flavour} sets $M_{H^\pm}\gtrsim500$ GeV in type II; in type I only $\tan\beta\gtrsim1.3$.
-  \item \textbf{HiggsSignals} forces alignment, $\cos(\beta-\alpha)\to0$.
-  \item \textbf{Not yet included}: mono-$Z$, mono-$h$, $t\bar t+E_T^{\rm miss}$ searches $\Rightarrow$ $\sin\theta$ is
-        currently unconstrained; relic density and direct detection.
-\end{itemize}
+\vspace{3mm}
+\begin{tabular}{cc}
+\includegraphics[width=0.36\textwidth]{type2/separable_full/stages/6_hs/mA_mHp.pdf} &
+\includegraphics[width=0.36\textwidth]{type1/separable_full/stages/6_hs/mA_mHp.pdf}\\[-1mm]
+\scriptsize type II, all constraints & \scriptsize type I, all constraints
+\end{tabular}
 \end{frame}
 
 % ==================================================================
 \section{6. A global scan \wip}
 
-\begin{frame}{The scan: MCMC through every constraint\wip}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}\small
-\begin{itemize}
-  \item MCMC (\texttt{emcee}), $\sim2\times10^5$ points per run, type I and type II.
-  \item \textbf{Staged}: each constraint applied in turn, to see what each one removes.
-  \item \textbf{Dense}: all constraints in the likelihood, to fill the allowed region.
-  \item The \emph{same} points re-evaluated with and without dark energy ($\xi=0,10^{-8},\dots,10^{-4}$ GeV$^{-2}$).
-\end{itemize}
-\end{column}
-\begin{column}{0.5\textwidth}
+\begin{frame}{Alignment\wip}
 \centering
-\includegraphics[width=0.95\textwidth]{type1/separable_full/stages/2_theory/mA_mHp.pdf}\\
-\scriptsize type I after theory: compressed $M_A\simeq M_{H^\pm}$
-\end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}{The allowed space\wip}
-\centering
-\begin{tabular}{ccc}
-\fig{type2/separable_full/stages/6_hs/mA_mHp.pdf} &
-\fig{type1/separable_full/stages/6_hs/mA_mHp.pdf} &
-\fig{type1/dense_full/stages/6_hs/cba_tB.pdf}\\[-1mm]
-\scriptsize type II, all constraints & \scriptsize type I, all constraints & \scriptsize type I: alignment
-\end{tabular}
+\includegraphics[width=0.45\textwidth]{type1/dense_full/stages/6_hs/cba_tB.pdf}\\
+\scriptsize type I, all constraints
 \begin{itemize}\small
-  \item Type II: flavour pushes the heavy states above $\sim500$ GeV.
-  \item Type I: light heavy Higgses survive; all fermion couplings $\propto1/\tan\beta$.
-  \item Both: narrow window in $\cos(\beta-\alpha)$ around alignment.
+  \item Both types: narrow window in $\cos(\beta-\alpha)$ around alignment.
 \end{itemize}
 \end{frame}
 
