@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 8.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 9.
 
 ---
 
@@ -337,3 +337,43 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *How large is Z_a − 1 with the cosmological X?* Tiny: X is of order the dark-energy density, (meV)⁴, so Z_a − 1 ~ C8 (meV/Λ8)⁴. A sizeable effect needs a local background, which is why Z_a is kept as a free parameter.
 
 **Idea clave**: ℒ₅ abre a → φφ (energía faltante); ℒ₈ viste al mediador con Z_a. Z_a ≠ 1 en la Tierra es fenomenológico.
+
+---
+
+## Slide 9 — Kinetic normalization and physical parameters
+
+**Say**
+
+> To compute anything, we first normalize the fields canonically.
+> The mediator becomes a-hat equals square root of Z_a times a-zero.
+> The dark-energy fluctuation becomes phi-c equals square root of Sigma times delta phi.
+>
+> The table shows what happens to the parameters.
+> The mass parameter of a-zero is divided by Z_a.
+> The mixing parameter b_P and the dark-matter coupling y chi are divided by square root of Z_a.
+> The coupling to dark energy becomes g: C5 over Lambda5, times c s squared over kappa, divided by square root of Z_a.
+> The c s squared over kappa comes from one over Sigma.
+> The Standard Model Yukawas and gauge couplings do not change.
+>
+> So the parameters written in the Lagrangian, the bare parameters, are not what a collider measures.
+> The physical parameters are the masses, the mixing and the couplings of the canonical fields.
+>
+> Z_a on its own is only a reparametrization. It is absorbed into the physical mass, the mixing angle and y chi.
+> What is not absorbed is the dependence on c s and kappa of the phi phi channel.
+> That dependence is what the decay width carries, in the next slide.
+
+**Read the math as**
+
+- â⁰ = √Z_a a⁰: "a-hat equals square root of Z-a, times a-zero".
+- φ_c = √Σ δφ: "phi-c equals square root of Sigma, times delta phi".
+- m_P² → m_P²/Z_a: "m-P squared goes to m-P squared over Z-a".
+- b_P, y_χ → b_P/√Z_a, y_χ/√Z_a: "b-P and y-chi are divided by square root of Z-a".
+- g = (C₅/Λ₅)(c_s²/κ)(1/√Z_a): "g equals C-five over Lambda-five, times c s squared over kappa, over square root of Z-a".
+
+**If someone asks**
+
+- *What are m_P and b_P?* m_P is the mass parameter of the singlet a-zero, and b_P is the coefficient of the term a-zero H1-dagger H2 that mixes it with the A-zero of the 2HDM.
+- *Why is Z_a not observable by itself?* After the rescaling, every quantity that involves only a-hat (its mass, its mixing, its coupling to chi) is expressed in physical parameters. Z_a only survives in combination with the dark-energy parameters, in the phi phi channel.
+- *Why c_s²/κ in g?* The derivative coupling contains (∂δφ)². In terms of the canonical field this is (∂φ_c)²/Σ, and 1/Σ = c_s²/κ.
+
+**Idea clave**: Z_a solo es una reparametrización; lo que el colisionador ve de la DE es la dependencia en (c_s, κ) del canal φφ.
