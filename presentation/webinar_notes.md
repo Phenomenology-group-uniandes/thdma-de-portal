@@ -522,6 +522,11 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 >
 > Smaller kappa moves the curves to larger c s squared, because the phi phi width grows like one over kappa squared.
 >
+> Z_a works differently. The mass m_a equal to 365 GeV on the plot is the bare mass. The physical mass is m_a over square root of Z_a, so for Z_a equal to one half the mediator really weighs 516 GeV.
+> That is further above the top-pair threshold, where the top channel has much more phase space.
+> So for smaller Z_a the visible channel grows, and the invisible plateau drops from about forty-five to about thirty percent.
+> The extra factor one over Z_a in the phi phi width is compensated by this larger top-pair width.
+>
 > For the collider, this is the other side of the bump: the visible top-pair rate drops, and the missing-energy rate grows.
 
 **Read the math as**
@@ -531,8 +536,8 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 
 **If someone asks**
 
-- *Why does Z_a change the plateau at c_s² = 1?* Z_a rescales the physical mass, m = m_a/√Z_a. For Z_a = 0.5 the physical mass is larger, the top-pair channel has more phase space, and the visible fraction grows; the invisible plateau drops to about thirty percent.
+- *Γ(φφ) goes like Z_a^{-5/2}, so why is BR(invisible) smaller for Z_a = 0.5?* Because m_a is the bare mass. The physical mass is m_a/√Z_a = 516 GeV. At 365 GeV the tops are near threshold, velocity β ≈ 0.33; at 516 GeV, β ≈ 0.74, so Γ(tt̄) ∝ β more than doubles. The common factor Z_a^{-3/2} of tt̄ and χχ̄ cancels in the ratios. The extra 1/Z_a = 2 of the φφ channel is compensated by the larger tt̄ width. Far above threshold (m_a = 1000 GeV) β ≈ 1 and the extra 1/Z_a of φφ would show.
 - *Is this the paper's figure?* It is the right panel of the paper's branching-ratio figure, recomputed with the width formula of slide 10, with the same benchmark and curves.
 - *Numbers for κ = Z_a = 1:* BR(invisible) = 0.46 at c_s² = 1, 0.69 at 10⁻², 0.90 at 3×10⁻³, 0.98 at 10⁻³.
 
-**Idea clave**: al bajar c_s², φφ domina y a se vuelve casi totalmente invisible (BR_inv > 90 % para c_s² ≲ 3×10⁻³ con κ = Z_a = 1).
+**Idea clave**: al bajar c_s², φφ domina y a se vuelve casi totalmente invisible (BR_inv > 90 % para c_s² ≲ 3×10⁻³ con κ = Z_a = 1). m_a es la masa desnuda; con Z_a < 1 la masa física sube, se abre t t̄ y el plateau invisible baja.
