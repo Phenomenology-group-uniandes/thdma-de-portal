@@ -6,7 +6,7 @@ Speaker notes, slide by slide. Each slide has:
 - **Read the math as**: how to pronounce the formulas.
 - **Idea clave**: the one point the slide must leave, in Spanish, to keep in mind.
 
-Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 13.
+Slide numbers follow the number at the bottom right of each slide. Reviewed up to slide 18.
 
 ---
 
@@ -546,3 +546,146 @@ Slide numbers follow the number at the bottom right of each slide. Reviewed up t
 - *Is this the paper's figure?* No. The paper shows bare parameters with curves for κ and Z_a. Here m_a is physical and the width formula is the one of slide 10.
 
 **Idea clave**: en parámetros físicos κ, Z_a y C₅ solo entran vía g_eff; el BR invisible depende de g_eff y c_s². Una medida fija solo ξ; cada modelo de DE es una curva en el plano (c_s², g_eff).
+
+---
+
+## Slide 14 — Two Higgs doublets
+
+**Say**
+
+> Now the model behind the mediator, step by step.
+> In the Standard Model there is one Higgs doublet. Here there are two, H one and H two, with the same quantum numbers.
+> Each neutral component gets a vacuum expectation value, v one and v two.
+> The W mass fixes only the sum of their squares, v squared, with v equal to 246 GeV.
+> How v is shared between the two doublets is a new free parameter, tan beta, the ratio v two over v one.
+>
+> The potential is the most general one with a Z two symmetry, H one goes to minus H one.
+> The term m one two squared breaks it softly, only through a mass term. This keeps the heavy states free to be heavy without large quartic couplings.
+> Lambda one to lambda five are the quartic couplings.
+
+**Read the math as**
+
+- tan β = v₂/v₁: "tan beta equals v two over v one".
+- m₁₂²: "m one two squared".
+
+**If someone asks**
+
+- *Why softly broken?* An exact Z₂ forbids m₁₂², and then all heavy masses come from quartics times v, which hits unitarity. A soft breaking keeps the Yukawa structure protected and lets M_H, M_A, M_H± be large.
+- *CP violation?* We take all parameters real: no CP violation in the scalar sector.
+
+**Idea clave**: dos doublets, dos vevs; v está fijo, el reparto tan β es libre. Potencial con ℤ₂ rota suavemente por m₁₂².
+
+---
+
+## Slide 15 — The physical states
+
+**Say**
+
+> Two complex doublets give eight real fields.
+> Three of them are Goldstone bosons, eaten by the W and Z, as in the Standard Model.
+> The other five are physical.
+>
+> The two neutral CP-even fields mix with an angle alpha, and give h and H. The light one, h, is the 125 GeV Higgs.
+> The two CP-odd fields rotate with the angle beta. One combination is the Goldstone eaten by the Z. The orthogonal one is the pseudoscalar A.
+> The charged fields also rotate with beta, and give the charged Higgs.
+> So the spectrum is h, H, A and H plus minus.
+>
+> The couplings of h depend on beta minus alpha. When cos of beta minus alpha is zero, h has exactly the Standard Model couplings. This is the alignment limit, and the Higgs measurements at the LHC push us there.
+
+**Read the math as**
+
+- cos(β−α) = 0: "cos of beta minus alpha equals zero".
+- A = −s_β σ₁ + c_β σ₂: "A is minus sine beta sigma one plus cosine beta sigma two".
+
+**If someone asks**
+
+- *Why is A a mixture with angle β?* The Goldstone points along the vevs, G⁰ ∝ v₁σ₁ + v₂σ₂. A is the orthogonal direction, so the angle is β.
+- *Is alignment a decoupling?* Not necessarily. Alignment can happen with light H, A, H±; decoupling is one way to reach it.
+
+**Idea clave**: 8 campos reales, 3 Goldstones, 5 escalares físicos (h, H, A, H±). En el límite de alineamiento h es el Higgs del SM.
+
+---
+
+## Slide 16 — Type I and type II
+
+**Say**
+
+> If a fermion couples to both doublets, its mass matrix and its Yukawa matrices are not diagonal at the same time. The neutral scalars then change flavour at tree level, which is excluded.
+> The Z two solves this: each type of fermion couples to only one doublet.
+>
+> In type one, all fermions couple to H two.
+> In type two, up quarks couple to H two, and down quarks and leptons to H one.
+>
+> The table shows the coupling of A to each fermion, in units of the Standard Model Yukawa.
+> The top coupling goes like cot beta in both types. So small tan beta gives a large top-pair rate. This is why the di-top signal lives at small tan beta.
+> In type one, every coupling falls with tan beta. At large tan beta the extra states are hidden, and flavour bounds are weak.
+> In type two, the couplings to bottom and tau grow with tan beta. B to X s gamma then forces the charged Higgs above about 500 GeV.
+
+**Read the math as**
+
+- ξ_f m_f/v: "xi f times m f over v".
+- B → X_s γ: "B to X s gamma".
+
+**If someone asks**
+
+- *Other types?* Lepton-specific and flipped also exist. For the top coupling they are the same; we use types I and II.
+- *Why is M_H± ≳ 500 GeV in type II for any tan β?* The charged Higgs loop in b → sγ has a piece independent of tan β. It adds to the SM amplitude.
+- *Signs in type I?* The relative sign between up and down couplings depends on the phase convention of A. It does not change rates.
+
+**Idea clave**: la ℤ₂ evita FCNC; tipo I: todo a H₂; tipo II: d y ℓ a H₁. El acople al top va como cot β en ambos; en tipo II el flavour fija M_H± ≳ 500 GeV.
+
+---
+
+## Slide 17 — Adding the pseudoscalar singlet a⁰
+
+**Say**
+
+> Now we add the new field, a zero. It is a pseudoscalar and a gauge singlet.
+> Its potential has a mass term, a quartic, portal couplings to the two doublets, and the term b P. The term b P is the only one that mixes a zero with the doublets.
+> Dark matter is a Dirac fermion chi, coupled to a zero with a Yukawa y chi.
+>
+> A singlet has no vacuum expectation value here and no coupling to Standard Model fermions.
+> After electroweak symmetry breaking, b P mixes a zero with the pseudoscalar A zero of the doublets, with an angle theta.
+> The light mass state a is mostly a zero, with a piece of A zero of size sine theta.
+> So a takes the fermion couplings of A, times sine theta. For the top, g t equals sine theta cot beta m t over v.
+> And it takes the dark couplings, to chi and to phi, times cosine theta.
+>
+> This light state a is the portal we used in the previous slides.
+
+**Read the math as**
+
+- a = c_θ a⁰ + s_θ A⁰: "a equals cosine theta a zero plus sine theta A zero".
+- tan 2θ = 2 b_P v/(M_A0² − M_P²): "tan two theta equals two b P v over the difference of the masses squared".
+
+**If someone asks**
+
+- *Why a pseudoscalar and not a scalar singlet?* A pseudoscalar coupling to χ gives s-wave annihilation and a spin-dependent, velocity-suppressed direct-detection rate. Direct detection is weak, and the relic density works.
+- *Does a⁰ get a vev?* No. ⟨a⁰⟩ = 0 keeps CP conserved.
+- *Where does φ enter?* Through the operators of slide 8, written with a⁰. They reach the mass states through the same cos θ.
+
+**Idea clave**: a⁰ es un singlete pseudoescalar sin acople a fermiones; b_P lo mezcla con A⁰ (ángulo θ). El estado ligero a hereda los acoples al SM con sin θ y al sector oscuro con cos θ.
+
+---
+
+## Slide 18 — Parameters: from masses and angles to couplings
+
+**Say**
+
+> To scan the model we use a physical basis.
+> Instead of the Lagrangian couplings, we choose twelve inputs: tan beta, cos of beta minus alpha, the masses of H, A, the charged Higgs and a, the mixing sine theta, and the quartics lambda five, lambda P one, lambda P two and lambda a. The twelfth is xi, which carries all of dark energy.
+> The quartic couplings of the potential are solved analytically from these masses.
+> SARAH and SPheno give the spectrum and the decays. We add the phi phi width to the decay tables of a and A.
+>
+> The a couples to fermions only through mixing. Its top coupling is sine theta m t over v tan beta.
+
+**Read the math as**
+
+- g_t^(a) ∝ sin θ m_t/(v tan β): "g t of a goes like sine theta m t over v tan beta".
+
+**If someone asks**
+
+- *Why a physical basis?* Masses and mixings are what experiments bound. It also avoids scanning points with the wrong spectrum.
+- *Why is λ₅ an input?* With soft breaking, λ₅ and m₁₂² are not fixed by the masses alone; one of them must be chosen.
+- *Dark-matter parameters?* m_χ and y_χ are added for the relic density; they do not change the visible spectrum.
+
+**Idea clave**: base física de 12 parámetros (incluye ξ); las cuárticas se obtienen de las masas; espectro y decaimientos de SARAH/SPheno con Γ(φφ) añadido.
